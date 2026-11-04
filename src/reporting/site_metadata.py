@@ -14,6 +14,7 @@ from typing import Any
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 METADATA_PATH = PROJECT_ROOT / "data" / "knowledge_base" / "site_metadata.json"
 LAST_CHECK_PATH = PROJECT_ROOT / "data" / "knowledge_base" / "last_check.json"
+KNOWLEDGE_BASE_PATH = PROJECT_ROOT / "data" / "knowledge_base" / "clinical_programs.json"
 DEFAULT_SUCCESS_RATE_CAP = 0.85
 
 
@@ -30,7 +31,7 @@ def _parse_datetime(value: str | None) -> datetime | None:
         return None
     try:
         return datetime.fromisoformat(value)
-    except ValueError:
+    except (TypeError, ValueError):
         return None
 
 
@@ -59,12 +60,19 @@ def create_build_metadata(now: datetime | None = None) -> dict[str, Any]:
     """ビルド時刻をSSOTとして保存する。"""
     build_dt = (now or datetime.now()).astimezone()
     last_check = _load_last_check()
+    # 検索失敗・ローカル一覧表示は、情報を確認できた日時ではない。
+    check_type = last_check.get("check_type", "")
+    verified_check = check_type in {"web_search", "manual_primary_source_verification"}
+    kb = (json.loads(KNOWLEDGE_BASE_PATH.read_text(encoding="utf-8"))
+          if KNOWLEDGE_BASE_PATH.exists() else {})
+    kb_dt = _parse_datetime(kb.get("last_updated"))
 
     metadata = {
         "build_datetime": build_dt.isoformat(timespec="seconds"),
         "site_last_updated": _format_date_jp(build_dt),
         "site_last_updated_datetime": _format_datetime_jp(build_dt),
-        "data_check_datetime": last_check.get("last_check_date"),
+        "knowledge_base_updated_date": _format_date_jp(kb_dt) if kb_dt else None,
+        "data_check_datetime": last_check.get("last_check_date") if verified_check else None,
         "data_check_date": None,
         "clinical_trials_snapshot_date": _latest_snapshot_date("clinical_trials"),
         "pubmed_snapshot_date": _latest_snapshot_date("literature"),
@@ -105,7 +113,7 @@ def render_metadata_placeholders(text: str, metadata: dict[str, Any] | None = No
         "{{ pubmed_snapshot_date }}": pubmed_snapshot,
     }
     for key, value in replacements.items():
-        text = text.replace(key, value)
+        text = text.replace(key, value or "未記録")
     return text
 
 
