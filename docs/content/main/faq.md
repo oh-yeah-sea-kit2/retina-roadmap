@@ -1,5 +1,21 @@
 # よくある質問
 
+<h2 id="glossary">このサイトで使う言葉</h2>
+
+| 言葉 | 意味 |
+|---|---|
+| モンテカルロシミュレーション | 条件を変えた多数のシナリオを計算し、結果の幅や確率を見積もる方法。未来の予定を確定するものではありません。 |
+| Phase 1（第1相） | 主に安全性や用量を調べる臨床試験の段階。 |
+| Phase 2（第2相） | 有効性や副作用を調べる段階。 |
+| Phase 3（第3相） | より多くの人で有効性や安全性を確認する段階。承認が決まったという意味ではありません。 |
+| Phase 1/2、Phase 2/3 | 複数の段階を組み合わせた試験。試験ごとの目的や対象は登録情報で確認します。 |
+| BLA | 生物学的製剤の販売承認を米国食品医薬品局（FDA）に求める申請。申請と承認は別です。 |
+| Fast Track | 重大な病気の未充足の医療ニーズに向け、開発や審査を効率化するFDAの制度。承認や利用時期を保証するものではありません。 |
+| 遺伝子治療 | 遺伝子を補う・働きを調整するなどして治療を目指す方法。対象や仕組みは治療ごとに違います。 |
+| 光遺伝学治療 | 細胞に光に反応する仕組みを持たせ、視覚の働きを補うことを目指す方法。効果や対象は試験ごとに確認が必要です。 |
+
+用語の出典：[FDA：臨床試験の段階](https://www.fda.gov/patients/drug-development-process/step-3-clinical-research)、[FDA：Fast Track・BLA](https://www.fda.gov/patients/fast-track-breakthrough-therapy-accelerated-approval-priority-review/fast-track)、[FDA：遺伝子治療](https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/what-gene-therapy)。光遺伝学の個別プログラムの根拠は[詳細レポート](report.html)に掲載しています。
+
 ## 治療時期について
 
 <details open>
