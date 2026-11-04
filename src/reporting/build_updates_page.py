@@ -398,6 +398,7 @@ def generate_html(kb, last_check):
 
         <main id="main">
             <h1>更新履歴</h1>
+            {'<p><a href="update_report.html">ローカルファイルの変更・再生成レポート</a></p>' if Path('docs/public/update_report.html').is_file() else ''}
 
             <div class="update-meta">
                 最終更新: <strong>{site_last_updated}</strong> |
