@@ -448,6 +448,7 @@ def generate_html(site_metadata: dict[str, Any] | None = None) -> str:
                 </div>
             </section>
 
+            <p>予測の幅は確定した承認予定ではありません。到達しない場合もあります。<a href="report.html">承認に到達した場合の年の幅と、失敗を含む確率を見る</a></p>
             {timeline_html}
 
             <section class="content-wrapper">

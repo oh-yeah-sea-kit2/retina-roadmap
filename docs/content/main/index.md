@@ -38,13 +38,13 @@ OCU400や光遺伝学（MCO-010/RV-001など）は、進行抑制と機能改善
 
 ### 予測年の読み方（米国FDA承認基準）
 
-- **早い候補の中央値**: 2027年（MCO-010を含む。視覚再建・中間分類の候補を含む）
+- **早い候補の予測の幅**: 2027年頃（モデルの10〜90%点は同年）（MCO-010を含む。視覚再建・中間分類の候補を含む）
 - **少なくとも1つ届く確率**: 上の帯グラフを参照（失敗する場合も含む）
 - **現在アクティブな臨床試験**: 57件（重要な完了試験含む）
 - **フェーズ平均の過去成功率**: Phase 1: 71.6%, Phase 2: 35.5%, Phase 3: 51.2%（表示・計算上限 91%）
 
 ⚠️ **重要**: 上記の予測は**米国FDA承認**を基準としています。
-- **日本での承認**: 通常FDA承認の**3-7年後**（過去実績より）
+- **日本での承認**: プログラムごとの審査状況と、モデルの遅れの仮定に基づき別途推定
 - **欧州での承認**: 通常FDA承認の**1-2年後**
 - 詳細は[地域別承認予測タイムライン](regional_approval_timeline.html)をご覧ください。
 
@@ -81,18 +81,18 @@ OCU400や光遺伝学（MCO-010/RV-001など）は、進行抑制と機能改善
 
 ### 最も有望な治療プログラム（米国FDA承認予測年順）
 
-| 試験ID | 治療法名 | 治療の読み方 | 対象 | フェーズ | スポンサー | フェーズ平均の過去成功率 | 累積承認確率（残フェーズ） | FDA承認予測（中央値） | 日本承認予測（中央値） | 10〜90%幅（FDA） |
+| 試験ID | 治療法名 | 治療の読み方 | 対象 | フェーズ | スポンサー | フェーズ平均の過去成功率 | 累積承認確率（残フェーズ） | FDA承認予測の幅 | 日本承認予測の幅 | 10〜90%幅（FDA） |
 |--------|----------|--------------|------|----------|------------|----------------------|---------------------------|---------------------|---------------------|------------------|
-| NCT04945772 | Efficacy and Safety of MCO-010 Optogenet... | B寄り/中間（光遺伝学による視覚再建） | 型不問 | PHASE2 | Nanoscope Therapeutics Inc. | 35.5% | 91.1% | 2027年 | 2027年 | [2027, 2027] |
-| NCT07174726 | A Phase 2 Open-label Study to Evaluate t... | B（遺伝子補充） | 型特異 | PHASE2 | Beacon Therapeutics | 35.5% | 77.4% | 2028年 | 2033年 | [2028, 2028] |
-| NCT06388200 | A Phase 3 Study Of OCU400 Gene Therapy f... | A/B中間（進行抑制＋低照度視機能改善） | 型不問 | PHASE3 | Ocugen | 46.1% | 42.0% | 2028年 | 2033年 | [2028, 2028] |
-| NCT04850118 | A Clinical Trial Evaluating the Safety a... | B（遺伝子補充） | 型特異 | PHASE2, PHASE3 | Beacon Therapeutics | 35.5% | 77.4% | 2028年 | 2033年 | [2028, 2028] |
-| NCT06333249 | A Study Comparing Two Doses of AGTC-501 ... | B（遺伝子補充） | 型特異 | PHASE2 | Beacon Therapeutics | 35.5% | 77.4% | 2028年 | 2033年 | [2028, 2028] |
-| NCT06646289 | A Follow-on Study for Second-Eye Treatme... | B（遺伝子補充） | 型特異 | PHASE2 | MeiraGTx Ocular UK Ltd | 35.5% | 77.4% | 2028年 | 2033年 | [2027, 2028] |
-| NCT05203939 | Study to Assess the Safety and Efficacy ... | A/B中間（進行抑制＋低照度視機能改善） | 型不問 | PHASE1, PHASE2 | Ocugen | 71.6% | 10.7% | 2028年 | 2033年 | [2028, 2028] |
-| NCT04794101 | Follow-up Gene Therapy Trial for the Tre... | B（遺伝子補充） | 型特異 | PHASE3 | MeiraGTx Ocular UK Ltd | 46.1% | 45.6% | 2028年 | 2033年 | [2027, 2028] |
-| NCT06275620 | A Study Comparing Two Doses of AGTC-501 ... | B（遺伝子補充） | 型特異 | PHASE2 | Beacon Therapeutics | 35.5% | 77.4% | 2028年 | 2033年 | [2028, 2028] |
-| NCT05926583 | A Study of AAV5-hRKp.RPGR for the Treatm... | B（遺伝子補充） | 型特異 | PHASE3 | MeiraGTx Ocular UK Ltd | 46.1% | 45.6% | 2028年 | 2033年 | [2027, 2028] |
+| NCT04945772 | Efficacy and Safety of MCO-010 Optogenet... | B寄り/中間（光遺伝学による視覚再建） | 型不問 | PHASE2 | Nanoscope Therapeutics Inc. | 35.5% | 91.1% | 2027年頃（モデルの10〜90%点は同年） | 2027〜2028年頃 | [2027, 2027] |
+| NCT07174726 | A Phase 2 Open-label Study to Evaluate t... | B（遺伝子補充） | 型特異 | PHASE2 | Beacon Therapeutics | 35.5% | 77.4% | 2028年頃（モデルの10〜90%点は同年） | 2032〜2034年頃 | [2028, 2028] |
+| NCT06388200 | A Phase 3 Study Of OCU400 Gene Therapy f... | A/B中間（進行抑制＋低照度視機能改善） | 型不問 | PHASE3 | Ocugen | 46.1% | 42.0% | 2028年頃（モデルの10〜90%点は同年） | 2032〜2034年頃 | [2028, 2028] |
+| NCT04850118 | A Clinical Trial Evaluating the Safety a... | B（遺伝子補充） | 型特異 | PHASE2, PHASE3 | Beacon Therapeutics | 35.5% | 77.4% | 2028年頃（モデルの10〜90%点は同年） | 2032〜2034年頃 | [2028, 2028] |
+| NCT06333249 | A Study Comparing Two Doses of AGTC-501 ... | B（遺伝子補充） | 型特異 | PHASE2 | Beacon Therapeutics | 35.5% | 77.4% | 2028年頃（モデルの10〜90%点は同年） | 2032〜2034年頃 | [2028, 2028] |
+| NCT06646289 | A Follow-on Study for Second-Eye Treatme... | B（遺伝子補充） | 型特異 | PHASE2 | MeiraGTx Ocular UK Ltd | 35.5% | 77.4% | 2027〜2028年頃 | 2031〜2034年頃 | [2027, 2028] |
+| NCT05203939 | Study to Assess the Safety and Efficacy ... | A/B中間（進行抑制＋低照度視機能改善） | 型不問 | PHASE1, PHASE2 | Ocugen | 71.6% | 10.7% | 2028年頃（モデルの10〜90%点は同年） | 2032〜2034年頃 | [2028, 2028] |
+| NCT04794101 | Follow-up Gene Therapy Trial for the Tre... | B（遺伝子補充） | 型特異 | PHASE3 | MeiraGTx Ocular UK Ltd | 46.1% | 45.6% | 2027〜2028年頃 | 2031〜2034年頃 | [2027, 2028] |
+| NCT06275620 | A Study Comparing Two Doses of AGTC-501 ... | B（遺伝子補充） | 型特異 | PHASE2 | Beacon Therapeutics | 35.5% | 77.4% | 2028年頃（モデルの10〜90%点は同年） | 2032〜2034年頃 | [2028, 2028] |
+| NCT05926583 | A Study of AAV5-hRKp.RPGR for the Treatm... | B（遺伝子補充） | 型特異 | PHASE3 | MeiraGTx Ocular UK Ltd | 46.1% | 45.6% | 2027〜2028年頃 | 2031〜2034年頃 | [2027, 2028] |
 
 
 表の成功確率は [BIO Clinical Development Success Rates 2011–2020（眼科）](https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf) の段階通過率と、申請→承認91.1%に基づく眼科平均シナリオです。遺伝子治療は最終試験×0.9。NACは最終試験陽性までの到達確率・到達年で、承認確率ではありません。年の中央値と10〜90%幅は到達した場合のみです。

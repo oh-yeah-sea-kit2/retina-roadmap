@@ -26,6 +26,8 @@ from src.reporting.site_metadata import (
 
 from src.reporting.arrival_visualization import render_arrival_probability, arrival_chart_css
 
+from src.reporting.forecast_wording import forecast_window
+
 logger = logging.getLogger(__name__)
 
 
@@ -77,7 +79,7 @@ def generate_markdown_report(data):
     forecasts_by_year = data['forecasts'].sort_values("median_approval_year")
     earliest = forecasts_by_year.iloc[0] if len(forecasts_by_year) else None
     earliest_year = (
-        f"{earliest['median_approval_year']:.0f}年"
+        forecast_window(earliest.to_dict())
         if earliest is not None else "未算出"
     )
     earliest_program = (
@@ -124,13 +126,13 @@ OCU400や光遺伝学（MCO-010/RV-001など）は、進行抑制と機能改善
 
 ### 予測年の読み方（米国FDA承認基準）
 
-- **早い候補の中央値**: {earliest_year}（{earliest_label}を含む。視覚再建・中間分類の候補を含む）
+- **早い候補の予測の幅**: {earliest_year}（{earliest_label}を含む。視覚再建・中間分類の候補を含む）
 - **少なくとも1つ届く確率**: 上の帯グラフを参照（失敗する場合も含む）
 - **現在アクティブな臨床試験**: {len(active_trials)}件（重要な完了試験含む）
 - **フェーズ平均の過去成功率**: {phase_rate_summary}（表示・計算上限 {data['parameters'].get('success_rate_policy', {}).get('display_cap', 0.911):.0%}）
 
 ⚠️ **重要**: 上記の予測は**米国FDA承認**を基準としています。
-- **日本での承認**: 通常FDA承認の**3-7年後**（過去実績より）
+- **日本での承認**: プログラムごとの審査状況と、モデルの遅れの仮定に基づき別途推定
 - **欧州での承認**: 通常FDA承認の**1-2年後**
 - 詳細は[地域別承認予測タイムライン](regional_approval_timeline.html)をご覧ください。
 
@@ -170,7 +172,7 @@ OCU400や光遺伝学（MCO-010/RV-001など）は、進行抑制と機能改善
 
 ### 最も有望な治療プログラム（米国FDA承認予測年順）
 
-| 試験ID | 治療法名 | 治療の読み方 | 対象 | フェーズ | スポンサー | フェーズ平均の過去成功率 | 累積承認確率（残フェーズ） | FDA承認予測（中央値） | 日本承認予測（中央値） | 10〜90%幅（FDA） |
+| 試験ID | 治療法名 | 治療の読み方 | 対象 | フェーズ | スポンサー | フェーズ平均の過去成功率 | 累積承認確率（残フェーズ） | FDA承認予測の幅 | 日本承認予測の幅 | 10〜90%幅（FDA） |
 |--------|----------|--------------|------|----------|------------|----------------------|---------------------------|---------------------|---------------------|------------------|
 """
 
@@ -179,7 +181,7 @@ OCU400や光遺伝学（MCO-010/RV-001など）は、進行抑制と機能改善
     for _, row in top_programs.iterrows():
         # 日本承認予測があるかチェック
         if 'japan_median_approval_year' in row:
-            japan_approval = f"{row['japan_median_approval_year']:.0f}年"
+            japan_approval = forecast_window(row.to_dict(), "japan_")
         else:
             japan_approval = "N/A"
         phase_rate = row.get('phase_historical_success_rate', row['success_rate'])
@@ -189,7 +191,7 @@ OCU400や光遺伝学（MCO-010/RV-001など）は、進行抑制と機能改善
             "axis_label": "分類未設定",
             "genotype_scope": "未分類",
         }
-        content += f"| {row['NCTId']} | {row['BriefTitle'][:40]}... | {design['axis_label']} | {design['genotype_scope']} | {row['Phase']} | {row['SponsorName']} | {phase_rate:.1%} | {cumulative_probability:.1%} | {row['median_approval_year']:.0f}年 | {japan_approval} | [{row['pct10_approval_year']:.0f}, {row['pct90_approval_year']:.0f}] |\n"
+        content += f"| {row['NCTId']} | {row['BriefTitle'][:40]}... | {design['axis_label']} | {design['genotype_scope']} | {row['Phase']} | {row['SponsorName']} | {phase_rate:.1%} | {cumulative_probability:.1%} | {forecast_window(row.to_dict())} | {japan_approval} | [{row['pct10_approval_year']:.0f}, {row['pct90_approval_year']:.0f}] |\n"
 
     content += f"""
 
@@ -212,11 +214,7 @@ OCU400や光遺伝学（MCO-010/RV-001など）は、進行抑制と機能改善
                 delay_years = row.get('japan_median_delay_years', 5.0)
                 content += f"| {row['NCTId']} | {row['median_approval_year']:.0f}年 | **{row['japan_median_approval_year']:.0f}年** | {japan_ci} | +{delay_years:.1f}年 |\n"
     else:
-        # フォールバック（日本承認データがない場合）
-        content += """| 治療法 | FDA承認予測 | 日本承認予測（楽観的） | 日本承認予測（標準） | 日本承認予測（保守的） |
-|--------|------------|---------------------|-------------------|---------------------|
-| MCO-010 | 2026年 | **2029年**（+3年） | **2031年**（+5年） | **2033年**（+7年） |
-| OCU400 | 2027年 | **2030年**（+3年） | **2032年**（+5年） | **2034年**（+7年） |"""
+        content += "日本向けの計算結果がないため、予測年の幅は未算出です。\n"
 
     content += f"""
 
