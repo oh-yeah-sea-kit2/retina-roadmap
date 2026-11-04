@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>データ更新・再生成ガイド</title><style>
+:root{color-scheme:light dark;--bg:#f2f6f9;--surface:#fff;--fg:#1d3042;--muted:#43566b;--link:#075d91;--line:#b2c3d1;--code:#eaf1f6;--accent:#075d91}
+@media(prefers-color-scheme:dark){:root{--bg:#101a25;--surface:#182735;--fg:#eef5fb;--muted:#c1d2e1;--link:#96d5ff;--line:#63798c;--code:#243949;--accent:#96d5ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.85 system-ui,sans-serif}header,main,footer{max-width:1100px;margin:auto;padding:24px 40px}header{padding-bottom:12px}nav{display:flex;gap:26px;flex-wrap:wrap}nav a[aria-current]{font-weight:750;text-decoration-thickness:3px}main{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding-bottom:48px}h1{font-size:30px;line-height:1.5;margin:8px 0 22px}h2{font-size:24px;border-top:1px solid var(--line);padding-top:30px;margin-top:38px;scroll-margin-top:20px}h3{font-size:20px}p,ul,ol{margin:16px 0}li+li{margin-top:9px}a{color:var(--link);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.eyebrow,footer{color:var(--muted);font-size:14px}.toc{border-left:4px solid var(--accent);padding:4px 24px;margin:26px 0}.toc ul{margin:8px 0}img{display:block;max-width:100%;height:auto;margin:22px auto;border-radius:8px}figure{margin:22px 0}figcaption{color:var(--muted);font-size:14px;text-align:center}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:var(--code)}.table-scroll{overflow-x:auto;margin:20px 0}code{background:var(--code);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere;font-size:.88em}pre{background:var(--code);padding:20px;overflow-x:auto;border:1px solid var(--line);border-radius:8px;line-height:1.7}pre code{padding:0;overflow-wrap:normal}details{margin:20px 0;border:1px solid var(--line);border-radius:8px;padding:14px 18px}summary{cursor:pointer;font-weight:650}blockquote{margin:20px 0;border-left:4px solid var(--accent);padding:4px 20px;color:var(--muted)}
+</style></head><body><header><p class="eyebrow">RETINA ROADMAP · 開発資料 / 基準 f2cb30d</p><nav aria-label="開発資料"><a href="overview.html">入口</a><a href="architecture.html">構成と入出力</a><a href="update-guide.html" aria-current="page">更新と検査</a></nav></header><main><h1 id="データ更新再生成ガイド">データ更新・再生成ガイド</h1><nav class="toc" aria-label="このページの目次"><ul><li><a href="#日付と作業範囲">日付と作業範囲</a></li><li><a href="#先に状態を確認する">先に状態を確認する</a></li><li><a href="#公開データを取得する場合">公開データを取得する場合</a></li><li><a href="#パラメータ予測を再計算する場合">パラメータ・予測を再計算する場合</a></li><li><a href="#公開ページを生成する">公開ページを生成する</a></li><li><a href="#検査と受け渡し">検査と受け渡し</a></li><li><a href="#未取込みの改善">未取込みの改善</a></li></ul></nav>
+<p><img alt="更新と確認の流れ" src="diagrams/update.svg"/></p>
+<p>この手順は、<code>origin/develop</code> の <code>f2cb30d</code> を基準に、実装を確認して2026-11-04に作成した。対象コードが変わったら、実際の入出力とともに更新する。<a href="architecture.html">構成図</a>には各工程の責務を載せる。</p>
+<h2 id="日付と作業範囲">日付と作業範囲</h2><figure><img alt="別々に扱う4つの日付" src="diagrams/dates.svg"/></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>確認するもの</th>
+<th>保存・参照箇所</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>臨床試験と論文の取得日</td>
+<td><code>data/raw/clinical_trials/YYYYMMDD.json</code>、<code>data/raw/literature/pubmed_YYYYMMDD.json</code></td>
+<td>ファイル名から読み取る取得日。内容を医療的に確認した日とは別。</td>
+</tr>
+<tr>
+<td>情報の確認</td>
+<td><code>data/knowledge_base/last_check.json</code> の内容と確認方法</td>
+<td>ファイルの更新だけでは一次情報の確認を意味しない。方法と出典を確認する。</td>
+</tr>
+<tr>
+<td>知識ベースの更新</td>
+<td><code>data/knowledge_base/clinical_programs.json</code> の <code>last_updated</code> と各記録の出典</td>
+<td>記載内容を編集した日。個々の事実に紐づく一次情報を確認する。</td>
+</tr>
+<tr>
+<td>HTMLの生成</td>
+<td><code>data/knowledge_base/site_metadata.json</code> の <code>build_datetime</code> など</td>
+<td>サイト生成時刻。最新情報の確認日として扱わない。</td>
+</tr>
+</tbody>
+</table></div>
+<p>生成日時は <a href="../src/reporting/site_metadata.py"><code>site_metadata.py</code></a> の <code>create_build_metadata()</code> が作り、取得日はrawのファイル名、情報確認日は <code>last_check.json</code> から読み込む。この基準版では <code>last_check.json</code> の種類による確認日採用の判別は行っていないため、表示日だけで内容が確認されたと判断せず、<code>check_type</code> と出典を見比べる。</p>
+<p>作業は本体と別のworktreeで行う。以下はそのworktreeのルートで実行する例で、<code>$PWD</code> はその絶対パスを指す。ネットワーク取得は外部の公開APIにアクセスし、そのworktreeのrawと処理済みデータを書き換える。公開済みサイト、外部サービスの設定や本番データへの操作は含まれない。</p>
+<h2 id="先に状態を確認する">先に状態を確認する</h2><figure><img alt="作業を始める前の状態確認" src="diagrams/scope.svg"/></figure>
+<ol>
+<li>作業対象のブランチと変更を <code>git status --short --branch</code> で確認する。他の変更がある場合は内容と所有者を把握し、上書きしない。</li>
+<li><a href="../config/simulation_params.yaml"><code>config/simulation_params.yaml</code></a>、<a href="../data/knowledge_base/clinical_programs.json"><code>clinical_programs.json</code></a>、<a href="../data/knowledge_base/last_check.json"><code>last_check.json</code></a>、<a href="../data/knowledge_base/site_metadata.json"><code>site_metadata.json</code></a> と、rawの最新ファイル名・<code>results/</code> を読む。今あるファイルを変更日だけで新鮮と判断しない。</li>
+<li>臨床試験の登録、論文、企業・規制当局の原典で、対象・日付・状態・出典URLを確認し、候補差分を整理する。<code>clinical_programs.json</code> への反映は原典の確認とレビュー後に別途行う。検索結果の断片から治療の承認や利用開始を自動確定しない。</li>
+<li>この基準版の <a href="../scripts/update_latest_info.py"><code>scripts/update_latest_info.py</code></a> は <code>check</code>、<code>quick</code>、<code>full</code> の引数を分岐に使わず、どの引数でも取得・更新を含む <code>main()</code> に入る。<strong>確認だけを目的に実行しない。</strong> 確認だけなら上記ファイルと一次情報を読み、候補を別途記録する。</li>
+</ol>
+<p><a href="../scripts/simple_monthly_check.py"><code>scripts/simple_monthly_check.py</code></a> は検索結果を知識ベースと比較し、チェック記録を書く。検索失敗時にも日付を保存する経路があるため、検索が全て成功した証拠や医療情報の原典確認として扱わない。月次workflowは <code>check_output.txt</code> の文字列を使って結果を判定し、Issueを作成する。今回の確認ではworkflowの起動やIssueの操作を行わない。実装は <a href="../.github/workflows/monthly-update-check.yml">月次workflow</a> を参照する。</p>
+<h2 id="公開データを取得する場合">公開データを取得する場合</h2><figure><img alt="元データと生成物の扱い" src="diagrams/artifacts.svg"/></figure>
+<p>実施前に取得先・書き込み先・現在の差分を確認する。現行の <a href="../src/fetch_trials.py"><code>fetch_trials.py</code></a> と <a href="../src/fetch_papers.py"><code>fetch_papers.py</code></a> は同じ日に再実行すると同名rawを上書きする。raw不変のため、<strong>該当日のファイルがどちらか一方でも存在すれば取得を中止</strong>する。既存のrawを削除・改名して回避しない。別途進行中のIssue #3の保存方式を取り込んで検査した後なら、同日分を上書きせず別名で保存する方法を使える。取り込み前は、次の例でどちらも存在しない日だけ取得する。</p>
+<p>次の例は、それぞれの取得関数が <code>None</code> を返した場合に非0で中断する。既定スクリプトの終了コードだけでは失敗を見落としうるため、戻り値も検査する。臨床試験取得の後に論文取得が失敗した場合は、両方成功したと扱わず途中状態を確認する。</p>
+<pre><code class="language-bash">mac2 run -d "$PWD" -- 'set -e
+  test ! -e "data/raw/clinical_trials/$(date +%Y%m%d).json"
+  test ! -e "data/raw/literature/pubmed_$(date +%Y%m%d).json"
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python -c "from src.fetch_trials import fetch_clinical_trials; import sys; sys.exit(0 if fetch_clinical_trials() is not None else 1)"
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python -c "from src.fetch_papers import fetch_papers; import sys; sys.exit(0 if fetch_papers() is not None else 1)"'
+</code></pre>
+<p>臨床試験は <code>data/processed/clinical_trials.parquet</code>、論文は <code>data/processed/papers.csv</code> にも保存される。現行の臨床試験取得は <code>pageSize=1000</code> の1回のAPI要求であり、次ページ取得は実装されていない。論文取得も指定された検索上限を使う。取得件数と元データの範囲を確認し、網羅的と決めつけない。失敗・部分取得・取得元の制限が疑われる場合は、それを解消するまで再計算や公開判断を進めない。</p>
+<h2 id="パラメータ予測を再計算する場合">パラメータ・予測を再計算する場合</h2>
+<p>入力と知識ベースの確認が済んだ後、同じworktreeから次を順に実行する。ネットワーク取得は行わないが、既存の <code>data/processed/parameters.yaml</code>、<code>results/forecasts.csv</code>、<code>results/sensitivity_analysis.csv</code>、<code>results/arrival_probability.json</code> と <code>results/figs/</code> を更新する。</p>
+<pre><code class="language-bash">mac2 run -d "$PWD" -- 'set -e
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python src/ingest/parameters.py
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python src/sim/timeline_sim.py'
+</code></pre>
+<p><a href="../src/sim/timeline_sim.py"><code>timeline_sim.py</code></a> は処理済み試験・パラメータ等から個別試験の予測と感度分析を作成し、最後に <a href="../src/sim/arrival_probability.py"><code>arrival_probability.py</code></a> を呼ぶ。後者は知識ベースと設定に基づくプログラム単位の到達確率を作る。両者は集計単位と用途が異なる。設定・実行日・入力が変わると結果は変わりうるため、差分と計算条件を併せて確認する。</p>
+<h2 id="公開ページを生成する">公開ページを生成する</h2><figure><img alt="公開13ページを作る5つのビルダー" src="diagrams/page-builders.svg"/></figure>
+<p>医療情報を自動取得せず、現在の入力と計算結果から全13ページを生成する。先頭の <code>build_report.py</code> は <code>site_metadata.json</code> と <code>docs/content/main/index.md</code>、READMEの更新日表示も更新し、<code>results/figs/</code> のPNGで公開画像を入れ替える。既存の公開画像が差し替わることを確認してから実行する。ソースと現行ページが食い違う場合もあるため、生成後は本文差分を必ず点検する。</p>
+<pre><code class="language-bash">mac2 run -d "$PWD" -- 'set -e
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python src/reporting/build_report.py
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python src/reporting/build_updates_page.py
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python src/reporting/build_action_guide_html.py
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python src/reporting/convert_md_to_html.py
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python src/reporting/build_static_pages.py'
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>生成工程</th>
+<th>主なページ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../src/reporting/build_report.py"><code>build_report.py</code></a></td>
+<td><code>report</code>、<code>index</code>、<code>faq</code>、<code>japan_action_guide</code>、<code>accessible_summary</code></td>
+</tr>
+<tr>
+<td><a href="../src/reporting/build_updates_page.py"><code>build_updates_page.py</code></a></td>
+<td><code>updates</code></td>
+</tr>
+<tr>
+<td><a href="../src/reporting/build_action_guide_html.py"><code>build_action_guide_html.py</code></a></td>
+<td><code>reality_and_actions</code></td>
+</tr>
+<tr>
+<td><a href="../src/reporting/convert_md_to_html.py"><code>convert_md_to_html.py</code></a></td>
+<td><code>simulation_methodology</code>、<code>regional_approval_timeline</code></td>
+</tr>
+<tr>
+<td><a href="../src/reporting/build_static_pages.py"><code>build_static_pages.py</code></a></td>
+<td><code>detailed_analysis</code>、<code>disclaimer</code>、<code>medical_info</code>、<code>patient_guide</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>各名前に <code>.html</code> を付けたものが <code>docs/public/</code> に置かれる。公開HTMLを直接編集せず、各ビルダーと <code>docs/content/</code>・<code>docs/development/technical/</code> の生成元を直す。</p>
+<h2 id="検査と受け渡し">検査と受け渡し</h2><figure><img alt="失敗を成功と扱わないための確認" src="diagrams/reliability.svg"/></figure>
+<ol>
+<li><code>git diff --check</code> と <code>git status --short</code> を実行し、rawの上書きや意図しない本文・画像・日時の変更がないか確認する。<code>git diff</code> では知識ベースの出典・対象・状態と予測条件も点検する。</li>
+<li>テストを2台目で実行する。<code>tests/test_public_contrast.py</code> は <code>check-contrast</code> が見つからないとスキップするため、検査前に共通ツールからworktree内の <code>tmp/qa-bin/</code> へ検査用の写しを用意し、2台目側のPATHに入れる。以下の <code>command -v</code> が失敗した場合は、そのまま成功扱いにしない。</li>
+</ol>
+<pre><code class="language-bash">uv run --no-project --python 3.11 python scripts/prepare_contrast_tool.py &amp;&amp;
+mac2 run -d "$PWD" -- 'set -e
+  export PATH="$PWD/tmp/qa-bin:$PATH"
+  command -v check-contrast
+  PYTHONPATH=. uv run --no-project --python 3.11 --with pytest --with pytest-timeout --with-requirements requirements.txt python -m pytest tests/ --timeout=60 -q'
+</code></pre>
+<p>この準備スクリプトは共通ツールを変更せず、専用の一時プロファイルと <code>--use-mock-keychain</code> を使う起動設定を写しに加える。Macのキーチェーンで対話を要求しないための検査設定で、配色の判定・明暗の対象・時間制限は変えない。元ツールの起動形式が変わっていれば書込み前に停止する。設定の根拠は <a href="https://github.com/GoogleChrome/chrome-launcher/blob/main/docs/chrome-flags-for-tools.md">Google Chromeのツール向けフラグ資料</a>。</p>
+<ol start="3">
+<li>変更したページを明暗両方の <code>check-contrast</code> で確認し、通常文字4.5:1・大きな文字3:1を下回る項目を直す。ブラウザでの確認は、配信サーバーを <code>127.0.0.1</code> に限定し、サーバーと検証を同じ <code>mac2 run</code> 内で実行する。自分が開いたページ・ブラウザとサーバーを終了する。各ページで文章、画像、リンク、日付、予測とその条件を実画面で確認する。</li>
+<li>対象の13ページが揃っていることと、生成元・公開HTML・確認日が一致することを確かめる。テストの失敗、スキップ、取得失敗、未確認の原典が残れば、範囲と理由を報告する。</li>
+<li>検査結果、変更の根拠、worktreeとブランチを報告する。コミット・push・PR・Issue操作・公開は、それぞれの明示指示と権限の範囲で行う。</li>
+</ol>
+<h2 id="未取込みの改善">未取込みの改善</h2>
+<p>Issue #3、#8、#9、#101 の作業はこの基準版には含まれていない。差分更新、テンプレート分離、月次検索の修正を実装済みの既定手順とは扱わない。各ブランチを取り込んだ後、実コードを再確認してこの手順と関連図を更新する。</p></main><footer>正本: <a href="UPDATE_GUIDE.md">docs/UPDATE_GUIDE.md</a> · scripts/build_pipeline_docs.py で再生成 · 公開サイトの生成・医療データ取得は行わない</footer></body></html>

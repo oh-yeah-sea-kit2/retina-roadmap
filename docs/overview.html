@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>網膜色素変性症（RP）治療開発ロードマップ</title><style>
+:root{color-scheme:light dark;--bg:#f2f6f9;--surface:#fff;--fg:#1d3042;--muted:#43566b;--link:#075d91;--line:#b2c3d1;--code:#eaf1f6;--accent:#075d91}
+@media(prefers-color-scheme:dark){:root{--bg:#101a25;--surface:#182735;--fg:#eef5fb;--muted:#c1d2e1;--link:#96d5ff;--line:#63798c;--code:#243949;--accent:#96d5ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.85 system-ui,sans-serif}header,main,footer{max-width:1100px;margin:auto;padding:24px 40px}header{padding-bottom:12px}nav{display:flex;gap:26px;flex-wrap:wrap}nav a[aria-current]{font-weight:750;text-decoration-thickness:3px}main{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding-bottom:48px}h1{font-size:30px;line-height:1.5;margin:8px 0 22px}h2{font-size:24px;border-top:1px solid var(--line);padding-top:30px;margin-top:38px;scroll-margin-top:20px}h3{font-size:20px}p,ul,ol{margin:16px 0}li+li{margin-top:9px}a{color:var(--link);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.eyebrow,footer{color:var(--muted);font-size:14px}.toc{border-left:4px solid var(--accent);padding:4px 24px;margin:26px 0}.toc ul{margin:8px 0}img{display:block;max-width:100%;height:auto;margin:22px auto;border-radius:8px}figure{margin:22px 0}figcaption{color:var(--muted);font-size:14px;text-align:center}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:var(--code)}.table-scroll{overflow-x:auto;margin:20px 0}code{background:var(--code);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere;font-size:.88em}pre{background:var(--code);padding:20px;overflow-x:auto;border:1px solid var(--line);border-radius:8px;line-height:1.7}pre code{padding:0;overflow-wrap:normal}details{margin:20px 0;border:1px solid var(--line);border-radius:8px;padding:14px 18px}summary{cursor:pointer;font-weight:650}blockquote{margin:20px 0;border-left:4px solid var(--accent);padding:4px 20px;color:var(--muted)}
+</style></head><body><header><p class="eyebrow">RETINA ROADMAP · 開発資料 / 基準 f2cb30d</p><nav aria-label="開発資料"><a href="overview.html" aria-current="page">入口</a><a href="architecture.html">構成と入出力</a><a href="update-guide.html">更新と検査</a></nav></header><main><h1 id="網膜色素変性症rp治療開発ロードマップ">網膜色素変性症（RP）治療開発ロードマップ</h1><nav class="toc" aria-label="このページの目次"><ul><li><a href="#全体の流れ">全体の流れ</a></li><li><a href="#最初に確認する">最初に確認する</a></li><li><a href="#既存データから再生成する">既存データから再生成する</a></li><li><a href="#開発資料を再生成する">開発資料を再生成する</a></li><li><a href="#検査する">検査する</a></li><li><a href="#主なファイル">主なファイル</a></li><li><a href="#未取込みの改善との関係">未取込みの改善との関係</a></li></ul></nav>
+<p><a href="https://oh-yeah-sea-kit2.github.io/retina-roadmap/">公開サイトの更新日表示</a></p>
+<p>網膜色素変性症（Retinitis Pigmentosa, RP）の治療開発を公開情報から整理し、承認・試験到達の見通しを確率と幅で示す、本人のための道具と計画です。治療の効果・承認・利用開始を保証するものではなく、医学的助言の代わりにはなりません。</p>
+<p><a href="https://oh-yeah-sea-kit2.github.io/retina-roadmap/docs/public/index.html">公開サイト</a> / <a href="https://oh-yeah-sea-kit2.github.io/retina-roadmap/docs/public/accessible_summary.html">音声読み上げ対応版</a></p>
+<h2 id="全体の流れ">全体の流れ</h2>
+<p><img alt="取得・計算・公開ページ生成の流れ" src="diagrams/pipeline.svg"/></p>
+<p>ClinicalTrials.govとPubMedの取得結果を保存し、臨床試験・知識ベース・設定から計算結果を生成します。公開HTMLはPythonとMarkdownから生成します。知識ベースの確認、データ取得、HTML生成は別の作業であり、生成しただけで情報を再確認した扱いにはしません。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>知りたいこと</th>
+<th>手順の正本</th>
+<th>ブラウザで読む版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>各処理の責務と入出力</td>
+<td><a href="architecture.html">ARCHITECTURE.md</a></td>
+<td><a href="architecture.html">アーキテクチャ</a></td>
+</tr>
+<tr>
+<td>更新・再生成・検査の順番</td>
+<td><a href="update-guide.html">UPDATE_GUIDE.md</a></td>
+<td><a href="update-guide.html">更新手順</a></td>
+</tr>
+<tr>
+<td>このREADME</td>
+<td>README.md</td>
+<td><a href="overview.html">開発者向け入口</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>この手順は <code>origin/develop</code> の <code>f2cb30d</code> を基準に、実コードと照合しています。計画書にある機能を、実装済みとして扱いません。</p>
+<h2 id="最初に確認する">最初に確認する</h2>
+<p>リポジトリの本体を編集せず、作業用worktreeで進めます。既定ブランチは <code>develop</code> です。</p>
+<pre><code class="language-bash">git -C /Users/kyohei/workspace/retina-roadmap status --short
+git -C /Users/kyohei/workspace/retina-roadmap worktree list
+</code></pre>
+<p>Pythonは3.11、依存関係は <a href="../requirements.txt">requirements.txt</a> を使います。以下のPythonコマンドはプロジェクトのルートから実行します。<code>pip</code>による個別環境は作らず、<code>uv run</code>で依存関係をそろえます。</p>
+<h2 id="既存データから再生成する">既存データから再生成する</h2><figure><img alt="公開13ページを作る5つのビルダー" src="diagrams/page-builders.svg"/></figure>
+<p>データを取り直さず、全13公開ページを生成する経路です。手元から次の形で2台目へ送ります。<code>&lt;絶対worktree&gt;</code> は作業する写しの絶対パスに置き換えます。</p>
+<pre><code class="language-bash">mac2 run -d &lt;絶対worktree&gt; -- '
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python -m src.reporting.build_report &amp;&amp;
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python -m src.reporting.build_updates_page &amp;&amp;
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python -m src.reporting.build_action_guide_html &amp;&amp;
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python -m src.reporting.convert_md_to_html &amp;&amp;
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python -m src.reporting.build_static_pages
+'
+</code></pre>
+<p>この経路はHTML生成日、派生Markdown、READMEの日付バッジも更新します。臨床試験・知識ベースの更新日と混同しないでください。計算からやり直す場合は、先に <code>src.ingest.parameters</code>、次に <code>src.sim.timeline_sim</code> を実行します。原典を確認したうえで入力を更新する手順は <a href="update-guide.html">UPDATE_GUIDE.md</a> にまとめています。</p>
+<h2 id="開発資料を再生成する">開発資料を再生成する</h2>
+<p>README・構成・更新手順のMarkdownと図は、次のコマンドで3つのHTMLへ反映します。公開13ページとは別の開発資料で、医療データの取得・再計算は行いません。</p>
+<pre><code class="language-bash">uv run --no-project --python 3.11 --with-requirements requirements.txt python scripts/build_pipeline_docs.py
+</code></pre>
+<h2 id="検査する">検査する</h2>
+<pre><code class="language-bash">uv run --no-project --python 3.11 python scripts/prepare_contrast_tool.py &amp;&amp;
+mac2 run -d &lt;絶対worktree&gt; -- '
+  export PATH="$PWD/tmp/qa-bin:$PATH" &amp;&amp;
+  PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt --with pytest --with pytest-timeout python -m pytest tests/ --timeout=60 -q
+'
+</code></pre>
+<p>配色テストは <code>check-contrast</code> がないとスキップするため、<a href="update-guide.html#検査と受け渡し">更新手順の検査節</a>に従って検査用PATHへ配置します。公開ページはPC幅の実画面と、<code>check-contrast</code> のライト・ダーク両方で確認します。ブラウザ検査・配信サーバーも同じ <code>mac2 run</code> の中で立て、127.0.0.1だけで待ち受けます。自分が開いたブラウザのcontextとサーバーは必ずfinallyで閉じます。</p>
+<p>検査用GitHub CIは追加・実行しません。既存の <a href="../.github/workflows/ci.yml">.github/workflows/ci.yml</a> は現在の構成を読むための参照であり、検査をそこへ移す案内ではありません。コミット・push・PR・公開は別の明示指示がある場合だけ行います。</p>
+<h2 id="主なファイル">主なファイル</h2><figure><img alt="元データと生成物の扱い" src="diagrams/artifacts.svg"/></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>場所</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data/raw/clinical_trials/</td>
+<td>ClinicalTrials.gov取得時のJSON。既存rawは変更しない</td>
+</tr>
+<tr>
+<td>data/raw/literature/</td>
+<td>PubMed取得時のJSON</td>
+</tr>
+<tr>
+<td>data/knowledge_base/clinical_programs.json</td>
+<td>出典・対象・治療方式・出来事を人が確認した知識ベース</td>
+</tr>
+<tr>
+<td>data/processed/</td>
+<td>clinical_trials.parquet、papers.csv、parameters.yaml</td>
+</tr>
+<tr>
+<td>config/simulation_params.yaml</td>
+<td>計算の前提・成功率・シナリオ</td>
+</tr>
+<tr>
+<td>config/monitor_targets.yaml</td>
+<td>月次検索の監視対象とクエリ</td>
+</tr>
+<tr>
+<td>src/ingest/parameters.py</td>
+<td>試験データと設定からパラメータを生成</td>
+</tr>
+<tr>
+<td>src/sim/timeline_sim.py</td>
+<td>試験別の条件付き承認時期・感度分析・図の生成</td>
+</tr>
+<tr>
+<td>src/sim/arrival_probability.py</td>
+<td>知識ベースから失敗を含む到達確率を計算</td>
+</tr>
+<tr>
+<td>src/reporting/</td>
+<td>公開ページの生成元と共通の表示処理</td>
+</tr>
+<tr>
+<td>docs/content/</td>
+<td>患者ガイド、地域別情報などのMarkdown生成元</td>
+</tr>
+<tr>
+<td>docs/public/</td>
+<td>公開HTML・CSS・JavaScript・画像</td>
+</tr>
+<tr>
+<td>results/</td>
+<td>予測CSV、到達確率JSON、図</td>
+</tr>
+<tr>
+<td>scripts/workflow_improvements.py</td>
+<td>ダミー取得を含む試作。実運用の更新には使わない</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="未取込みの改善との関係">未取込みの改善との関係</h2>
+<p><img alt="元データ・派生データ・生成物を分ける" src="diagrams/artifacts.svg"/></p>
+<p>以下は別Issueの作業であり、この文書の基準コミットにはまだ含まれません。取込み後は、該当ブランチの手順と実ファイルを確認してこの正本を更新します。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>対象</th>
+<th>取込み後に確認する入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/oh-yeah-sea-kit2/retina-roadmap/issues/101">#101 月次検索エラー</a></td>
+<td>検索依存の互換性・失敗判定</td>
+<td>requirements.txt、scripts/simple_monthly_check.py</td>
+</tr>
+<tr>
+<td><a href="https://github.com/oh-yeah-sea-kit2/retina-roadmap/issues/3">#3 定期更新</a></td>
+<td>確認と反映の分離・全ページ取得・候補通知</td>
+<td>scripts/update_latest_info.py、src/updates/trial_check.py</td>
+</tr>
+<tr>
+<td><a href="https://github.com/oh-yeah-sea-kit2/retina-roadmap/issues/8">#8 差分更新</a></td>
+<td>SHA256比較と必要な工程だけの再生成</td>
+<td>scripts/smart_update.py、src/updates/manager.py</td>
+</tr>
+<tr>
+<td><a href="https://github.com/oh-yeah-sea-kit2/retina-roadmap/issues/9">#9 テンプレート分離</a></td>
+<td>レポート文章とHTML枠の分離</td>
+<td>templates/、docs/TEMPLATE_GUIDE.md</td>
+</tr>
+<tr>
+<td><a href="https://github.com/oh-yeah-sea-kit2/retina-roadmap/issues/6">#6 統一データモデル</a></td>
+<td>複数ソースの統合方針と移行</td>
+<td>計画。実装済みの運用経路とは区別する</td>
+</tr>
+</tbody>
+</table></div>
+<p>旧READMEの設計案・過去の数値はgit履歴に残しています。最新の見通しは公開レポートと、その入力・出典を確認してください。生成元を通さずに公開HTMLやrawを直さないでください。</p></main><footer>正本: <a href="../README.md">README.md</a> · scripts/build_pipeline_docs.py で再生成 · 公開サイトの生成・医療データ取得は行わない</footer></body></html>

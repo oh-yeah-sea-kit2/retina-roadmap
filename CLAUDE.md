@@ -22,85 +22,37 @@
 
 網膜色素変性症（RP）の治療法がいつ頃利用可能になるかをモンテカルロシミュレーションで予測する医学研究予測システムです。臨床試験データベースからデータを取得し、処理して確率的予測を生成します。
 
-## よく使う開発コマンド
+## 開発・更新手順の正本
 
-```bash
-# 依存関係のインストール
-uv pip install -r requirements.txt
+- 実装と照合した入口は `README.md`、責務・スキーマは `docs/ARCHITECTURE.md`、操作順は `docs/UPDATE_GUIDE.md`。
+- 図入りHTMLは `docs/overview.html`、`docs/architecture.html`、`docs/update-guide.html`。`uv run --no-project --python 3.11 --with-requirements requirements.txt python scripts/build_pipeline_docs.py` で正本Markdownから再生成する。
+- Pythonは `uv run --no-project --python 3.11 --with-requirements requirements.txt python -m <モジュール>`。重い再生成・テスト・ブラウザ検査は `mac2 run -d <絶対worktree> -- '<コマンド>'`。
+- 公開13ページの再生成は `src.reporting.build_report` → `build_updates_page` → `build_action_guide_html` → `convert_md_to_html` → `build_static_pages`。
+- `data/raw` の既存ファイルは変更しない。知識ベースは原典確認とレビューで更新する。HTML生成日・取得日・情報確認日を混同しない。
+- 現行の `scripts/workflow_improvements.py` はダミー取得を含む試作。データ更新の正本経路として使わない。`update_latest_info.py` のモード引数の実装状態はUPDATE_GUIDEで確認する。
+- 別Issueで作成した未取込み機能はREADMEの表で区別する。まだ存在しない統一モデル・テンプレート・差分更新コマンドを実装済みと説明しない。取込み後は実コードと手順を照合し直す。
+- `scripts/check.sh` がある場合はそれを実行。無い場合はREADMEのpytestコマンドを使い、配色は `check-contrast` の明暗両方を合格させる。ブラウザcontext・127.0.0.1の確認サーバーはfinallyで閉じる。
+- commit/push/PR/公開は明示指示がある場合だけ。検査用GitHub CIは追加・実行しない。
 
-# テストの実行
-pytest tests/
-
-# 特定のテストファイルを実行
-pytest tests/test_basic.py
-
-# データ取得から分析まで一連の処理を実行
-python src/fetch_trials.py          # 臨床試験データ取得
-python src/fetch_papers.py          # 文献データ取得
-python src/ingest/parameters.py     # パラメータ推定
-python src/sim/timeline_sim.py      # シミュレーション実行
-python src/reporting/build_report.py # レポート生成
-
-# 公開全13ページ再生成（データ取得なし）
-PYTHONPATH=. .venv/bin/python src/reporting/build_report.py
-PYTHONPATH=. .venv/bin/python src/reporting/build_updates_page.py
-PYTHONPATH=. .venv/bin/python src/reporting/build_action_guide_html.py
-PYTHONPATH=. .venv/bin/python src/reporting/convert_md_to_html.py
-PYTHONPATH=. .venv/bin/python src/reporting/build_static_pages.py
-
-# NAC試験設計の検出力
-PYTHONPATH=. .venv/bin/python scripts/analysis/nac_attack_power.py
-
-# レポートのみ再生成（データ取得なし）
-python src/reporting/build_report.py
-
-# ローカルでHTMLレポートを確認
-open docs/public/index.html         # ランディングページ
-open docs/public/report.html        # シミュレーションレポート
-
-# 最新情報で全体を更新（カスタムコマンド）
-# Claude Codeで /update_rp_info と入力して実行
-python scripts/update_latest_info.py
-```
+以降の過去の更新履歴には旧コマンド・当時の数値が含まれます。現在の操作では上記の正本を使います。
 
 ## アーキテクチャ概要
 
-このコードベースは、関心の分離を明確にしたETLパイプラインアーキテクチャに従っています：
+実装の対応表とスキーマは `docs/ARCHITECTURE.md` にまとめる。
 
-1. **データ収集層** (`src/fetch_*.py`)
-   - ClinicalTrials.govとPubMed APIからデータを取得
-   - Claude Codeの外部アクセス制限内で動作するようキャッシュを実装
-   - 取得したデータはすべて`data/raw/`に不変のJSONファイルとして保存
+1. `src/fetch_trials.py` と `src/fetch_papers.py` が公開APIの応答をrawに保存し、Parquet・CSVへ整形する。基準版は1ページ取得で、同日のrawを上書きするため、UPDATE_GUIDEの保護手順を守る。
+2. `src/ingest/parameters.py` が試験Parquetと設定からパラメータを推定する。論文CSVはこの推定の入力には使わない。
+3. `src/sim/timeline_sim.py` が試験単位の条件付き承認年と累積到達確率を計算し、最後に `arrival_probability.py` を呼ぶ。後者は知識ベースと設定を入力に、プログラム単位の失敗を含む到達確率を計算する。試験行とプログラムの単位を混同しない。
+4. `src/reporting/` の5ビルダーが13公開ページを生成する。公開HTMLと派生Markdownは生成元から再生成する。知識ベースは自動統合されず、出典確認とレビューが必要。
 
-2. **処理層** (`src/ingest/`)
-   - 生データを分析可能な形式に変換
-   - モンテカルロシミュレーション用のパラメータを推定
-   - `data/processed/`に出力
-
-3. **シミュレーションコア** (`src/sim/`)
-   - モンテカルロシミュレーションエンジン
-   - フェーズ遷移を含む医薬品開発タイムラインをモデル化
-   - 不確実性の伝播を処理
-
-   - `src/sim/arrival_probability.py`: 知識ベースの `forecast` を唯一のプログラム入力として、20,000回・seed 20261002で2026〜2045年の各年末の到達確率を計算。同じ薬の複数試験は1プログラムに集約。
-   - 2026-10-02以降の成功率はBIO眼科の段階通過率（71.6% / 35.5% / 51.2%、申請→承認91.1%）。旧ClinicalTrials.govの完了率を効果確認の成功率として使わない。
-   - 眼科平均（general）とRP過去（rp_history: 進行抑制の第3相11.1%）の2シナリオ。相関0.5と遺伝子治療第3相×0.9は仮定。既存薬は最終試験陽性を到達点とし、承認・日本への遅れのゲートは不要。
-   - `results/forecasts.csv` はgeneral、`rp_history_cumulative_approval_probability`も保持。プログラム単位の両シナリオは`results/arrival_probability.json`。
-
-4. **出力層** (`src/viz/` と `src/reporting/`)
-   - 異なる対象者向けの可視化を生成
-   - 複数の形式（技術者向け、患者向け、一般向け）で自動レポートを作成
-   - `arrival_visualization.py` が到達確率のインラインSVGと同じ数値の表を生成し、トップ・レポートに組み込む。
-   - `build_simulation_methodology_html.py` は `docs/development/technical/simulation_methodology.md` から公開ページを生成。
-   - `build_static_pages.py` は従来の手書き4ページを `docs/content/main/{detailed_analysis,disclaimer,medical_info,patient_guide}.md` とPythonテンプレートから再生成。医療従事者ページには `for_doctor_checklist.md` を組み込む。公開HTMLは直接編集しない。
-   - `scripts/analysis/nac_attack_power.py`: NAC試験設計の検出力（numpy/scipy）。NACが効く確率を推定するものではない。
+成功率・シナリオ・乱数seedの現在値は `config/simulation_params.yaml` と `data/processed/parameters.yaml` を読む。入力・設定だけでなく実行日も結果に影響するため、再検証では基準日を記録する。
 
 ## 実装上の重要な考慮事項
 
-1. **外部APIアクセス**: Claude Codeの限定的な外部アクセスで動作するよう設計：
-   - すべてのAPIレスポンスを`data/raw/`にローカルキャッシュ
-   - 再ダウンロードを避けるため増分取得を使用
-   - オフライン分析用に処理済みデータを保存
+1. **外部APIアクセス**:
+   - rawは取得時の記録であり、既存ファイルを編集しない。
+   - 基準版には全ページ取得・同日raw保護・差分更新がない。これらを追加する別Issueの取込み状況をREADMEで確認する。
+   - 失敗時に `None` を返す取得関数は戻り値を検査し、成功しないまま後続を進めない。
 
 2. **Pythonバージョン**: SYSTEM.mdで指定されているPython 3.11を使用
 
