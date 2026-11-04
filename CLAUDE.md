@@ -97,6 +97,8 @@ python scripts/update_latest_info.py
 
 ## 実装上の重要な考慮事項
 
+- 公開ページのリンク確認: `uv run --python 3.11 --with-requirements requirements.txt python -m src.reporting.link_check`。HTMLだけでなく画像・CSS・JSとページ内の移動先も検査し、不正な参照があれば非0で終了する。旧ページ名へリンクせず、現在の詳細レポート・更新履歴へ案内する。
+
 1. **外部APIアクセス**: Claude Codeの限定的な外部アクセスで動作するよう設計：
    - すべてのAPIレスポンスを`data/raw/`にローカルキャッシュ
    - 再ダウンロードを避けるため増分取得を使用

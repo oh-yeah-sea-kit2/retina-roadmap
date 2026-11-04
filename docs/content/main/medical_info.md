@@ -256,7 +256,7 @@
                         <li><strong>規制審査期間</strong>：正規分布（μ=12ヶ月, σ=3ヶ月）</li>
                     </ul>
 
-                    <p><a href="detailed_analysis.html#methodology">詳細な方法論はこちら</a></p>
+                    <p><a href="simulation_methodology.html">詳細な方法論はこちら</a></p>
                 </div>
 
                 <div class="limitation-box">
