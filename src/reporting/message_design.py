@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import html
+from collections import Counter
 import json
 from pathlib import Path
 from typing import Any
@@ -118,4 +119,17 @@ def definition_block(kb: dict[str, Any]) -> str:
         "<div><dt>B: 失った視力を取り戻す/根治を目指す</dt>"
         f"<dd>{escape_html(b_def)}</dd></div>"
         "</dl>"
+    )
+
+
+def program_inventory_summary(kb: dict[str, Any]) -> str:
+    """知識ベース登録数と段階別の内訳を同じ入力から集計する。"""
+    programs = kb.get("programs", {})
+    phases = Counter(str(p.get("current_phase") or "未記録") for p in programs.values())
+    detail = " / ".join(f"{escape_html(phase)}: {count}件" for phase, count in sorted(phases.items()))
+    return (
+        f'<p class="program-inventory-count">追跡対象の治療・研究プログラムは<strong>{len(programs)}件</strong>です。'
+        '前臨床や複数の試験段階を含む、知識ベースへの登録数です。'
+        '<a href="updates.html#programs">全プログラムの企業・段階・対象・治療方式を見る</a></p>'
+        f'<p class="program-inventory-phases">段階別の内訳: {detail or "未登録"}</p>'
     )
