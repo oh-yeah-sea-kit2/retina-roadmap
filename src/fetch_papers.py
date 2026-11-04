@@ -7,6 +7,9 @@ import requests
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.updates.raw_snapshot import write_raw_snapshot
 import pandas as pd
 import time
 import json
@@ -161,7 +164,6 @@ def fetch_papers():
     raw_dir.mkdir(parents=True, exist_ok=True)
     
     timestamp = datetime.now().strftime("%Y%m%d")
-    raw_file = raw_dir / f"pubmed_{timestamp}.json"
     
     raw_data = {
         "query": query,
@@ -170,9 +172,8 @@ def fetch_papers():
         "timestamp": timestamp
     }
     
-    with open(raw_file, "w", encoding="utf-8") as f:
-        json.dump(raw_data, f, indent=2, ensure_ascii=False)
-    
+    raw_file = write_raw_snapshot(raw_dir, f"pubmed_{timestamp}", raw_data)
+
     print(f"Raw data saved to: {raw_file}")
     
     # 処理済みデータをCSVで保存

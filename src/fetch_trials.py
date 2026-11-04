@@ -7,6 +7,9 @@ import json
 import requests
 from datetime import datetime
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.updates.raw_snapshot import write_raw_snapshot
 import pandas as pd
 import time
 
@@ -14,35 +17,19 @@ import time
 def fetch_clinical_trials():
     """ClinicalTrials.gov APIから網膜色素変性症の臨床試験データを取得"""
     
-    # 新しいAPIエンドポイント (v2)
-    base_url = "https://clinicaltrials.gov/api/v2/studies"
-    
-    # クエリパラメータ
-    params = {
-        "query.cond": "Retinitis Pigmentosa",
-        "query.term": "AREA[StudyType]Interventional",
-        "fields": "NCTId|BriefTitle|Phase|StartDate|CompletionDate|OverallStatus|LeadSponsorName",
-        "pageSize": 1000,
-        "format": "json"
-    }
-    
     print(f"Fetching clinical trials data from ClinicalTrials.gov...")
     
     try:
-        response = requests.get(base_url, params=params, timeout=30)
-        response.raise_for_status()
-        data = response.json()
-        
+        from src.updates.trial_check import fetch_all_trials
+        data = fetch_all_trials()
+
         # 生データを保存
         raw_dir = Path("data/raw/clinical_trials")
         raw_dir.mkdir(parents=True, exist_ok=True)
         
         timestamp = datetime.now().strftime("%Y%m%d")
-        raw_file = raw_dir / f"{timestamp}.json"
-        
-        with open(raw_file, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2, ensure_ascii=False)
-        
+        raw_file = write_raw_snapshot(raw_dir, timestamp, data)
+
         print(f"Raw data saved to: {raw_file}")
         
         # データを処理してDataFrameに変換

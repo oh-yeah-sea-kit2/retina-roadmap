@@ -869,3 +869,12 @@ docs/
   - Phase 3期間を3-5年から4-7年に修正（遺伝子治療に適合）
   - 長期実施中試験の処理ロジックを改善
   - 遺伝子治療固有のリスクを反映
+## 定期取得と変更候補の確認
+
+- `scripts/update_latest_info.py` は引数を解釈する。既定/checkはClinicalTrials.govの保存済みrawと全ページ取得結果を比較し、`tmp/update-check/` だけに候補を出す。quickは再生成のみ、fullは取得→推定→計算→全13ページ再生成。fullの取得失敗は中断し、古い入力での成功を表示しない。
+- 使い方: `PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python scripts/update_latest_info.py check --output-dir tmp/update-check`。quick/fullはmac2 run内で実行する。`--timeout 600` は各生成工程の秒数上限。
+- `src/updates/trial_check.py` は公式v2 OpenAPI（https://clinicaltrials.gov/api/oas/v2）に従い、fields指定・pageSize 1000・nextPageTokenを使用する。取得は全体240秒、通信失敗は最大3回。重複ID・途中欠落・空応答を成功にしない。比較元に無い項目の追加を重要な臨床変更と誤判定しない。検索に現れなくなった試験を中止とは断定しない。
+- 候補レポートの生成元は `templates/updates/trial_check.html`。checkは知識ベース・確認日・予測を変更せず、失敗時も前回成功のsnapshotは残す。fullも知識ベースを自動編集しない。
+- `src/updates/raw_snapshot.py` はrawを上書きしない。同日中の別内容は時刻とSHA256を付けて追記する。`site_metadata.py` は通常名・追記名の両方から取得日を読む。
+- 既存の月次workflowにAPI候補確認・7日保存artifact・既存Issue通知への追記を追加。終了コードとサマリーの両方で成功判定し、どちらかの情報源が失敗したらジョブも失敗とする。公開・データの自動コミットはしない。
+- 2026-11-04にsetup-uvのIssue50件/PR30件、upload-artifactのIssue50件/PR30件を確認した。setup-uv #869/#1119のmanifest取得障害・作者返答を踏まえてuv版を0.13.7で固定し、setup-uv v10.3.3をSHA固定、キャッシュを無効にした。upload-artifact #791のNode20旧版に関する返答を確認し、v7.0.2をSHA固定、通常のzip保存を使う。外部障害時はジョブ失敗とし、他サービスへ切り替えない。
