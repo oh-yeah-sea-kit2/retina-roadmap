@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RP 既存承認薬転用（ドラッグ・リポジショニング）探索レポート</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid #0f766e;
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.55rem; }
+    h2 { margin: 28px 0 12px; font-size: 1.25rem; border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin: 4px 0; }
+    .danger-box {
+      background: #fef2f2;
+      border: 1px solid #b91c1c;
+      color: #7f1d1d;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0 24px;
+      font-size: 0.94rem;
+    }
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #1d4ed8;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0 24px;
+      font-size: 0.94rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    a { color: var(--accent); text-decoration: underline; }
+    .sub { color: var(--muted); font-size: 0.83rem; }
+    .muted { color: var(--muted); }
+    .papers { min-width: 260px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+    .badge-active { background: #166534; color: #ffffff; }
+    .badge-clinical { background: #1d4ed8; color: #ffffff; }
+    .badge-preclin { background: #0f766e; color: #ffffff; }
+    .badge-combo { background: #6b21a8; color: #ffffff; }
+    .badge-neutral { background: #475569; color: #ffffff; }
+    .badge-warn { background: #991b1b; color: #ffffff; }
+    ul.paper-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 24px 18px 36px;
+    }
+    ul.paper-list li { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>RP 既存承認薬転用（ドラッグ・リポジショニング）探索レポート</h1>
+      <p class="meta">データ取得日時: 2026-12-01 11:15:30 / 抄録スキャン対象: 直近40論文 / 一次ソース: PubMed &amp; ClinicalTrials.gov</p>
+    </header>
+
+    <div class="danger-box">
+      <strong>医療安全上の重要な注意：</strong>このレポートは「5〜10年以内に医師主導治験等へ進みうる研究候補」を一次論文から整理する研究探索ツールです。<strong>記載された薬剤・成分を自己判断で服用しないでください。</strong>（たとえばバルプロ酸のように、動物実験で有望に見えてもヒトの臨床試験で有効性が否定されたり悪化リスクが報告された例があります。）
+    </div>
+
+    <div class="info-box">
+      <strong>なぜ「既存承認薬の転用」をAIで追うのか：</strong>ゼロからの新薬開発は10〜15年かかりますが、ヒトでの安全性が確認済みの既存薬（例：SENTANのピタバスタチン、NAC AttackのN-アセチルシステイン）であれば、医師主導治験（jRCT）などを通じて数年単位で臨床検証に進める可能性があります。
+    </div>
+
+    <section>
+      <h2>✨ 抄録マイニングで自動発見された「未追跡の既存薬・併用候補」（8候補）</h2>
+      <p class="sub">2020年以降のRPドラッグ・リポジショニング／神経保護／併用療法の最新論文40件の抄録本文から、既知13候補以外の既存承認薬・保護成分を自動抽出しました。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>自動抽出された候補薬・既承認用途</th>
+              <th>抄録言及数</th>
+              <th>確認されたモデル・対象</th>
+              <th>根拠論文 (PubMed)</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>
+                <strong>タムスロシン (Tamsulosin)</strong><br>
+                <span class="badge badge-combo">併用療法の言及あり</span> <span class="sub">α1遮断薬（前立腺肥大症薬）</span>
+              </td>
+              <td><strong>1</strong>件</td>
+              <td>rd10マウス</td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/39009597/" target="_blank" rel="noopener">[2024] A combination treatment based on drug repurposing demonstrates mutation-agnostic efficacy in pr</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>ブロモクリプチン (Bromocriptine)</strong><br>
+                <span class="badge badge-combo">併用療法の言及あり</span> <span class="sub">ドパミン作動薬（パーキンソン病等）</span>
+              </td>
+              <td><strong>1</strong>件</td>
+              <td>rd10マウス</td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/39009597/" target="_blank" rel="noopener">[2024] A combination treatment based on drug repurposing demonstrates mutation-agnostic efficacy in pr</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>メトプロロール (Metoprolol)</strong><br>
+                <span class="badge badge-combo">併用療法の言及あり</span> <span class="sub">β遮断薬（降圧薬）</span>
+              </td>
+              <td><strong>1</strong>件</td>
+              <td>rd10マウス</td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/39009597/" target="_blank" rel="noopener">[2024] A combination treatment based on drug repurposing demonstrates mutation-agnostic efficacy in pr</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>メラトニン (Melatonin)</strong><br>
+                <span class="badge badge-combo">併用療法の言及あり</span> <span class="sub">睡眠ホルモン・抗酸化（網膜保護基礎研究）</span>
+              </td>
+              <td><strong>1</strong>件</td>
+              <td>ヒト臨床データ, 光障害/網膜変性モデル</td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/32116667/" target="_blank" rel="noopener">[2019] Intravitreal Delivery of Melatonin Is Protective Against the Photoreceptor Loss in Mice: A Pote</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>イブプロフェン (Ibuprofen)</strong><br>
+                <span class="sub">NSAIDs（抗炎症・解熱鎮痛薬）</span>
+              </td>
+              <td><strong>1</strong>件</td>
+              <td>光障害/網膜変性モデル</td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/39875939/" target="_blank" rel="noopener">[2025] Ibuprofen reduces inflammation, necroptosis and protects photoreceptors from light-induced reti</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>カルベジロール (Carvedilol)</strong><br>
+                <span class="sub">αβ遮断薬（心不全・高血圧薬）</span>
+              </td>
+              <td><strong>1</strong>件</td>
+              <td>ヒト臨床データ</td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/34075074/" target="_blank" rel="noopener">[2021] Drug screening with zebrafish visual behavior identifies carvedilol as a potential treatment fo</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>プロゲステロン / ノルゲストレル</strong><br>
+                <span class="sub">ステロイドホルモン（rd10モデル保護報告）</span>
+              </td>
+              <td><strong>1</strong>件</td>
+              <td>抄録内に明示なし</td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/34303817/" target="_blank" rel="noopener">[2021] Development, characterization, and ex vivo evaluation of an insert for the ocular administratio</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>リチウム (Lithium)</strong><br>
+                <span class="sub">気分安定薬（GSK-3β阻害・神経保護研究）</span>
+              </td>
+              <td><strong>1</strong>件</td>
+              <td>ヒト臨床データ</td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/40978076/" target="_blank" rel="noopener">[2025] Clinical Research for Inherited Retinal Disease Related Pediatric Blindness: A Preliminary Desc</a></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>📊 主要な既知13候補のエビデンス横断比較</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>候補薬 / エビデンス段階</th>
+              <th>作用機序・位置づけ</th>
+              <th>PubMed論文数</th>
+              <th>RP臨床試験 (CT.gov)</th>
+              <th>直近の主要論文 (PubMed)</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>
+                <strong>N-アセチルシステイン (NAC)</strong><br>
+                <span class="badge badge-active">臨床試験進行中（最注目）</span><br>
+                <span class="sub">アセトアミノフェン中毒解毒剤・去痰薬（既存承認薬）</span>
+              </td>
+              <td>
+                酸化ストレス抑制（グルタチオン前駆体・錐体細胞保護）<br>
+                <span class="sub">Johns Hopkins主導のPhase 3試験（NAC Attack, 485名）が進行中。既存薬転用の最前線。</span>
+              </td>
+              <td>
+                全期間: <strong>21</strong>件<br>
+                2021年以降: <strong>12</strong>件
+              </td>
+              <td><a href="https://clinicaltrials.gov/study/NCT03999021" target="_blank" rel="noopener">NCT03999021</a> (PHASE1 / ACTIVE_NOT_RECRUITING)<br><a href="https://clinicaltrials.gov/study/NCT05537220" target="_blank" rel="noopener">NCT05537220</a> (PHASE3 / ACTIVE_NOT_RECRUITING)<br><a href="https://clinicaltrials.gov/study/NCT04864496" target="_blank" rel="noopener">NCT04864496</a> (PHASE2 / UNKNOWN)</td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/42792149/" target="_blank" rel="noopener">[2026] The Oxidative-Mitochondrial-Inflammatory Axis in Retinitis Pigmentosa: Extracellular mtDNA as B</a><br><a href="https://pubmed.ncbi.nlm.nih.gov/42593897/" target="_blank" rel="noopener">[2026] N-acetylcysteine suppresses retinal defects in Drosophila models of SNRNP200-associated retinit</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>N-アセチルシステインアミド (NACA / NPI-001)</strong><br>
+                <span class="badge badge-active">臨床試験進行中（最注目）</span><br>
+                <span class="sub">臨床開発中（FDA Breakthrough Therapy指定）</span>
+              </td>
+              <td>
+                高透過性抗酸化剤（血液網膜関門通過性を高めたNAC誘導体）<br>
+                <span class="sub">SLO-RP Phase 1/2で光受容体喪失抑制を示唆、Phase 2/3確認試験を準備中。</span>
+              </td>
+              <td>
+                全期間: <strong>1</strong>件<br>
+                2021年以降: <strong>0</strong>件
+              </td>
+              <td><a href="https://clinicaltrials.gov/study/NCT04355689" target="_blank" rel="noopener">NCT04355689</a> (PHASE1, PHASE2 / COMPLETED)<br><a href="https://clinicaltrials.gov/study/NCT07290530" target="_blank" rel="noopener">NCT07290530</a> (PHASE3 / NOT_YET_RECRUITING)<br><a href="https://clinicaltrials.gov/study/NCT07710196" target="_blank" rel="noopener">NCT07710196</a> (PHASE3 / RECRUITING)</td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/30708342/" target="_blank" rel="noopener">[2019] Quantitation of free and total N-acetylcysteine amide and its metabolite N-acetylcysteine in hu</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>ミノサイクリン (Minocycline)</strong><br>
+                <span class="badge badge-active">臨床試験進行中（最注目）</span><br>
+                <span class="sub">テトラサイクリン系抗菌薬（既存承認薬）</span>
+              </td>
+              <td>
+                ミクログリア活性化抑制・神経炎症抑制・抗アポトーシス<br>
+                <span class="sub">網膜の二次的炎症を抑えるアプローチ。長期投与時の副作用（色素沈着等）の評価が課題。</span>
+              </td>
+              <td>
+                全期間: <strong>12</strong>件<br>
+                2021年以降: <strong>8</strong>件
+              </td>
+              <td><a href="https://clinicaltrials.gov/study/NCT02140164" target="_blank" rel="noopener">NCT02140164</a> (PHASE1, PHASE2 / COMPLETED)<br><a href="https://clinicaltrials.gov/study/NCT07082855" target="_blank" rel="noopener">NCT07082855</a> (PHASE3 / NOT_YET_RECRUITING)<br><a href="https://clinicaltrials.gov/study/NCT04068207" target="_blank" rel="noopener">NCT04068207</a> (PHASE2 / COMPLETED)</td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/42665364/" target="_blank" rel="noopener">[2026] Novel insights of minocycline as a neurovascular protective agent in retinitis pigmentosa.</a><br><a href="https://pubmed.ncbi.nlm.nih.gov/40809949/" target="_blank" rel="noopener">[2025] Exploring minocycline&#x27;s effect on retinal degeneration following N-methyl-N-nitrosourea exposur</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>ピタバスタチン（スタチン系）</strong><br>
+                <span class="badge badge-active">臨床試験進行中（最注目）</span><br>
+                <span class="sub">高コレステロール血症治療薬（既存承認薬）</span>
+              </td>
+              <td>
+                抗炎症・血管保護・網膜変性抑制（PLGAナノ粒子による徐放化）<br>
+                <span class="sub">九州大学病院でSENTAN-PVS-NPの第I相医師主導治験（jRCT2071260006 / NCT07774975）が募集中。</span>
+              </td>
+              <td>
+                全期間: <strong>1</strong>件<br>
+                2021年以降: <strong>0</strong>件
+              </td>
+              <td><a href="https://clinicaltrials.gov/study/NCT07774975" target="_blank" rel="noopener">NCT07774975</a> (PHASE1 / RECRUITING)</td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/27802439/" target="_blank" rel="noopener">[2016] Metabolic Stress Induces Caspase-3 Mediated Degradation and Inactivation of Farnesyl and Gerany</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>メトホルミン (Metformin)</strong><br>
+                <span class="badge badge-clinical">臨床試験実績あり</span><br>
+                <span class="sub">2型糖尿病治療薬（歴史が長く安価な既存承認薬）</span>
+              </td>
+              <td>
+                AMPK活性化・エネルギー代謝改善・小胞体ストレス緩和<br>
+                <span class="sub">RHO P23H等のモデルで網膜変性抑制が報告。一部モデルでは効果が限定的な報告もあり型依存性に注意。</span>
+              </td>
+              <td>
+                全期間: <strong>10</strong>件<br>
+                2021年以降: <strong>6</strong>件
+              </td>
+              <td><a href="https://clinicaltrials.gov/study/NCT03490019" target="_blank" rel="noopener">NCT03490019</a> (PHASE2 / WITHDRAWN)</td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/39375240/" target="_blank" rel="noopener">[2024] Therapeutic Effects of Metformin on Central Nervous System Diseases: A Focus on Protection of N</a><br><a href="https://pubmed.ncbi.nlm.nih.gov/37440064/" target="_blank" rel="noopener">[2023] Rod Photoreceptor-Specific Ablation of Metformin Target, AMPK, in a Preclinical Model of Autoso</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>ラパマイシン / シロリムス (Rapamycin / Sirolimus)</strong><br>
+                <span class="badge badge-preclin">前臨床エビデンス豊富（転用検討候補）</span><br>
+                <span class="sub">免疫抑制薬・リンパ脈管筋腫症治療薬（既存承認薬）</span>
+              </td>
+              <td>
+                mTOR阻害・オートファジー誘導による異常タンパク質除去<br>
+                <span class="sub">ミスフォールディング型（RHO等）での異常タンパク質除去に期待される一方、全身副作用の管理が必要。</span>
+              </td>
+              <td>
+                全期間: <strong>30</strong>件<br>
+                2021年以降: <strong>9</strong>件
+              </td>
+              <td><span class="muted">RP対象試験なし</span></td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/42410910/" target="_blank" rel="noopener">[2026] Targeting the SNAI1-LAMP3 axis to restore lysosomal function and alleviate autophagic flux impa</a><br><a href="https://pubmed.ncbi.nlm.nih.gov/38252153/" target="_blank" rel="noopener">[2024] Combination of blockade of endothelin signalling and compensation of IGF1 expression protects t</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>ニコチンアミド（ビタミンB3）</strong><br>
+                <span class="badge badge-preclin">前臨床エビデンス豊富（転用検討候補）</span><br>
+                <span class="sub">ビタミン製剤（緑内障で大規模臨床試験が進行中）</span>
+              </td>
+              <td>
+                NAD+補充・ミトコンドリア代謝保護・神経保護<br>
+                <span class="sub">緑内障での神経保護エビデンスが先行。RPでもNAD+代謝低下に着目した研究が進行。</span>
+              </td>
+              <td>
+                全期間: <strong>20</strong>件<br>
+                2021年以降: <strong>7</strong>件
+              </td>
+              <td><span class="muted">RP対象試験なし</span></td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/42365006/" target="_blank" rel="noopener">[2026] NAD+ modulates mitochondrial vulnerability in MERTK-associated models of retinitis pigmentosa.</a><br><a href="https://pubmed.ncbi.nlm.nih.gov/41427648/" target="_blank" rel="noopener">[2025] PARP Activity Is Essential for Retinal Photoreceptor Survival in the Human Homologous Rho(I255d</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>TUDCA / UDCA（ウルソデオキシコール酸系）</strong><br>
+                <span class="badge badge-preclin">前臨床エビデンス豊富（転用検討候補）</span><br>
+                <span class="sub">UDCAは胆石・肝疾患治療薬として既存承認</span>
+              </td>
+              <td>
+                小胞体（ER）ストレス軽減・アポトーシス抑制（化学シャペロン）<br>
+                <span class="sub">複数のRP動物モデル（rd10, P23H等）で視細胞保護の再現報告が多い代表的な転用候補。</span>
+              </td>
+              <td>
+                全期間: <strong>14</strong>件<br>
+                2021年以降: <strong>4</strong>件
+              </td>
+              <td><span class="muted">RP対象試験なし</span></td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/40537005/" target="_blank" rel="noopener">[2026] Unfolded protein response in endoplasmic reticulum stress associated with retinal degenerative </a><br><a href="https://pubmed.ncbi.nlm.nih.gov/37691227/" target="_blank" rel="noopener">[2024] Neuroprotective Effect of Tauroursodeoxycholic Acid (TUDCA) on In Vitro and In Vivo Models of R</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>ドキシサイクリン (Doxycycline)</strong><br>
+                <span class="badge badge-neutral">基礎・探索段階</span><br>
+                <span class="sub">テトラサイクリン系抗菌薬（既存承認薬）</span>
+              </td>
+              <td>
+                MMP阻害・抗炎症・ミクログリア抑制<br>
+                <span class="sub">低用量抗炎症作用に着目した網膜保護の基礎研究あり。</span>
+              </td>
+              <td>
+                全期間: <strong>6</strong>件<br>
+                2021年以降: <strong>1</strong>件
+              </td>
+              <td><span class="muted">RP対象試験なし</span></td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/34087997/" target="_blank" rel="noopener">[2021] Transcription factor overexpression drives reliable differentiation of retinal pigment epitheli</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>4-フェニル酪酸 (4-PBA / Sodium phenylbutyrate)</strong><br>
+                <span class="badge badge-neutral">基礎・探索段階</span><br>
+                <span class="sub">尿素サイクル異常症治療薬（既存承認薬）</span>
+              </td>
+              <td>
+                化学シャペロン（小胞体ストレス抑制・タンパク質折りたたみ補助）<br>
+                <span class="sub">異常タンパク質蓄積が原因となる優性遺伝型RP（RHO等）で前臨床報告あり。</span>
+              </td>
+              <td>
+                全期間: <strong>3</strong>件<br>
+                2021年以降: <strong>1</strong>件
+              </td>
+              <td><span class="muted">RP対象試験なし</span></td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/35410372/" target="_blank" rel="noopener">[2022] Evaluation of photoreceptor-directed fibroblasts derived from retinitis pigmentosa patients wit</a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>エダラボン (Edaravone)</strong><br>
+                <span class="badge badge-neutral">基礎・探索段階</span><br>
+                <span class="sub">脳梗塞・ALS治療薬（日本発の既存承認薬）</span>
+              </td>
+              <td>
+                フリーラジカル消去・酸化ストレス抑制<br>
+                <span class="sub">日本発の神経保護薬。光障害や網膜変性動物モデルでの保護効果が報告されている。</span>
+              </td>
+              <td>
+                全期間: <strong>1</strong>件<br>
+                2021年以降: <strong>0</strong>件
+              </td>
+              <td><span class="muted">RP対象試験なし</span></td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/22362184/" target="_blank" rel="noopener">[2012] Role of oxidative stress in retinal photoreceptor cell death in N-methyl-N-nitrosourea-treated </a></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>リルゾール (Riluzole)</strong><br>
+                <span class="badge badge-neutral">RPでの直接報告少（仮説段階）</span><br>
+                <span class="sub">ALS治療薬（既存承認薬）</span>
+              </td>
+              <td>
+                グルタミン酸興奮毒性抑制・神経保護<br>
+                <span class="sub">網膜内層のリモデリングや二次的神経細胞死を抑える候補として探索対象。</span>
+              </td>
+              <td>
+                全期間: <strong>0</strong>件<br>
+                2021年以降: <strong>0</strong>件
+              </td>
+              <td><span class="muted">RP対象試験なし</span></td>
+              <td class="papers"><span class="muted">該当論文なし</span></td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>バルプロ酸 (Valproic acid) ※過去試験で陰性・要注意</strong><br>
+                <span class="badge badge-warn">過去試験で陰性・要注意（対照例）</span><br>
+                <span class="sub">抗てんかん薬（既存承認薬）</span>
+              </td>
+              <td>
+                HDAC阻害・抗炎症（かつて有力な転用候補とされた）<br>
+                <span class="sub">【重要対照例】大規模RCT（NCT01233609）で有効性が示されず、一部で視野悪化・有害事象も報告。前臨床だけで期待しすぎないための教訓。</span>
+              </td>
+              <td>
+                全期間: <strong>26</strong>件<br>
+                2021年以降: <strong>2</strong>件
+              </td>
+              <td><a href="https://clinicaltrials.gov/study/NCT01233609" target="_blank" rel="noopener">NCT01233609</a> (PHASE2 / COMPLETED)<br><a href="https://clinicaltrials.gov/study/NCT01399515" target="_blank" rel="noopener">NCT01399515</a> (PHASE2 / COMPLETED)</td>
+              <td class="papers"><a href="https://pubmed.ncbi.nlm.nih.gov/37356182/" target="_blank" rel="noopener">[2023] Case analysis of epilepsy, neurodevelopmental disorder, and motor disorders associated with mut</a><br><a href="https://pubmed.ncbi.nlm.nih.gov/34069614/" target="_blank" rel="noopener">[2021] Effect of Sodium Valproate on the Conformational Stability of the Visual G Protein-Coupled Rece</a></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>🔎 抄録スキャン対象となった2020年以降の関連論文（上位20件 / 全41件）</h2>
+      <ul class="paper-list">
+        
+            <li>
+              <strong>[2026]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/43027289/" target="_blank" rel="noopener">Possible Mechanical Stabilization of the Photoreceptor Connecting Cilium: From Molecular Scaffolds to Drug Repurposing.</a>
+              <span class="sub"> — Cells (PMID: 43027289)</span>
+            </li>
+            
+            <li>
+              <strong>[2026]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/42972018/" target="_blank" rel="noopener">AAV8-PDE6B with 3&#x27;UTR provides rescue of photoreceptor structure and function in the rd10 mouse model of retinitis pigmentosa.</a>
+              <span class="sub"> — Gene therapy (PMID: 42972018)</span>
+            </li>
+            
+            <li>
+              <strong>[2026]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/42931621/" target="_blank" rel="noopener">Retinitis Pigmentosa: A Review of Its Pathogenesis and Emerging Molecular and Cellular Therapies.</a>
+              <span class="sub"> — Vision (Basel, Switzerland) (PMID: 42931621)</span>
+            </li>
+            
+            <li>
+              <strong>[2026]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/41514281/" target="_blank" rel="noopener">Safety and neuroprotective efficacy of the VCP inhibitor ML240 in large-animal and human retinal explants: a preclinical ex vivo study.</a>
+              <span class="sub"> — BMC medicine (PMID: 41514281)</span>
+            </li>
+            
+            <li>
+              <strong>[2026]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/41187450/" target="_blank" rel="noopener">Peptide-functionalized nanomaterials for controlled drug delivery and regenerative therapies in retinal diseases.</a>
+              <span class="sub"> — Journal of biomaterials applications (PMID: 41187450)</span>
+            </li>
+            
+            <li>
+              <strong>[2025]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/40978076/" target="_blank" rel="noopener">Clinical Research for Inherited Retinal Disease Related Pediatric Blindness: A Preliminary Descriptive Analysis Based on ClinicalTrials.gov.</a>
+              <span class="sub"> — Journal of multidisciplinary healthcare (PMID: 40978076)</span>
+            </li>
+            
+            <li>
+              <strong>[2025]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/40938072/" target="_blank" rel="noopener">RP1 Dual-AAV Gene Therapy Preserves Retinal Structure and Ameliorates Photoreceptor Degeneration in a Murine Model of Retinitis Pigmentosa.</a>
+              <span class="sub"> — Investigative ophthalmology &amp; visual science (PMID: 40938072)</span>
+            </li>
+            
+            <li>
+              <strong>[2025]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/40663303/" target="_blank" rel="noopener">Acupuncture for retinitis pigmentosa: a comprehensive review.</a>
+              <span class="sub"> — International ophthalmology (PMID: 40663303)</span>
+            </li>
+            
+            <li>
+              <strong>[2025]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/40631959/" target="_blank" rel="noopener">Cyclic nucleotide signaling as a drug target in retinitis pigmentosa.</a>
+              <span class="sub"> — FEBS letters (PMID: 40631959)</span>
+            </li>
+            
+            <li>
+              <strong>[2025]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/40592891/" target="_blank" rel="noopener">Neuroprotection of photoreceptors by combined inhibition of both Fas and autophagy pathways in P23H mice.</a>
+              <span class="sub"> — Cell death &amp; disease (PMID: 40592891)</span>
+            </li>
+            
+            <li>
+              <strong>[2026]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/40537005/" target="_blank" rel="noopener">Unfolded protein response in endoplasmic reticulum stress associated with retinal degenerative diseases: A promising therapeutic target.</a>
+              <span class="sub"> — Neural regeneration research (PMID: 40537005)</span>
+            </li>
+            
+            <li>
+              <strong>[2025]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/40231721/" target="_blank" rel="noopener">Sex-specific attenuation of photoreceptor degeneration by reserpine in a rhodopsin P23H rat model of autosomal dominant retinitis pigmentosa.</a>
+              <span class="sub"> — eLife (PMID: 40231721)</span>
+            </li>
+            
+            <li>
+              <strong>[2025]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/39875939/" target="_blank" rel="noopener">Ibuprofen reduces inflammation, necroptosis and protects photoreceptors from light-induced retinal degeneration.</a>
+              <span class="sub"> — Journal of neuroinflammation (PMID: 39875939)</span>
+            </li>
+            
+            <li>
+              <strong>[2024]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/39458628/" target="_blank" rel="noopener">Cell Therapy for Retinal Degenerative Diseases: Progress and Prospects.</a>
+              <span class="sub"> — Pharmaceutics (PMID: 39458628)</span>
+            </li>
+            
+            <li>
+              <strong>[2024]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/39009597/" target="_blank" rel="noopener">A combination treatment based on drug repurposing demonstrates mutation-agnostic efficacy in pre-clinical retinopathy models.</a>
+              <span class="sub"> — Nature communications (PMID: 39009597)</span>
+            </li>
+            
+            <li>
+              <strong>[2023]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/38993872/" target="_blank" rel="noopener">A treatment within sight: challenges in the development of stem cell-derived photoreceptor therapies for retinal degenerative diseases.</a>
+              <span class="sub"> — Frontiers in transplantation (PMID: 38993872)</span>
+            </li>
+            
+            <li>
+              <strong>[2024]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/38688030/" target="_blank" rel="noopener">New Improved cGMP Analogues to Target Rod Photoreceptor Degeneration.</a>
+              <span class="sub"> — Journal of medicinal chemistry (PMID: 38688030)</span>
+            </li>
+            
+            <li>
+              <strong>[2024]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/38504136/" target="_blank" rel="noopener">Fine-tuning FAM161A gene augmentation therapy to restore retinal function.</a>
+              <span class="sub"> — EMBO molecular medicine (PMID: 38504136)</span>
+            </li>
+            
+            <li>
+              <strong>[2024]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/38321543/" target="_blank" rel="noopener">The mechanistic functional landscape of retinitis pigmentosa: a machine learning-driven approach to therapeutic target discovery.</a>
+              <span class="sub"> — Journal of translational medicine (PMID: 38321543)</span>
+            </li>
+            
+            <li>
+              <strong>[2023]</strong>
+              <a href="https://pubmed.ncbi.nlm.nih.gov/37920419/" target="_blank" rel="noopener">Detailed Evaluation of Chromatic Pupillometry and Full-Field Stimulus Testing to Assess Ultralow Vision in Retinitis Pigmentosa.</a>
+              <span class="sub"> — Ophthalmology science (PMID: 37920419)</span>
+            </li>
+            
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
