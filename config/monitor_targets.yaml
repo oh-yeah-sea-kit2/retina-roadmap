@@ -35,12 +35,21 @@ programs:
   Ultevursen:
     name: Ultevursen
     company: Sepul Bio
+  Neuralink-Blindsight:
+    name: Blindsight visual cortex implant
+    company: Neuralink
 
 general_queries:
   - query: retinitis pigmentosa gene therapy 2026 FDA approval new treatments
     label: 一般RP遺伝子治療
   - query: retinitis pigmentosa clinical trial 2026 new results Phase 3
     label: 一般RP臨床試験
+  - query: Neuralink Blindsight FDA IDE human clinical trial 2026 2027
+    label: Neuralink Blindsight ヒト試験監視
+  - query: AI smart glasses blind low vision Ray-Ban Meta Envision Ally 2026 2027
+    label: 視覚支援AIメガネ最新動向
+  - query: 網膜色素変性症 暗所支援眼鏡 AIメガネ あしらせ 日常生活用具給付
+    label: 国内視覚支援デバイス・給付制度
   - query: 網膜色素変性 jRCT jrct.mhlw.go.jp 治験
     label: 国内jRCT検索
   - query: 網膜色素変性症 site:nanbyo-chiken.nibn.go.jp 募集中

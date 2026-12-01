@@ -1554,6 +1554,44 @@
         "group": "slow"
       },
       "forecast_source": "rp-research/tracker/watchlist.json (2026-10-02); group: site message_design"
+    },
+    "Neuralink-Blindsight": {
+      "company": "Neuralink",
+      "current_phase": "Preclinical / Awaiting FDA IDE",
+      "status": "FDA Breakthrough Device Designation (Sep 2024); no human clinical trial registered on ClinicalTrials.gov as of Dec 2026. Patient Registry open.",
+      "key_dates": {
+        "fda_breakthrough_device": "2024-09-17"
+      },
+      "trial_ids": [],
+      "modality": "Brain-computer interface (visual cortex implant)",
+      "target": "Gene-agnostic",
+      "regulatory": [
+        "FDA Breakthrough Device Designation (Sep 2024)"
+      ],
+      "recent_updates": [
+        {
+          "date": "2026-12-01",
+          "event": "2026年末時点でClinicalTrials.gov上のヒト臨床試験登録は未確認。FDA Breakthrough Device指定済みで当局認可（IDE）待ち段階。公式Patient Registryで将来の治験候補登録を受付中。",
+          "source": "Neuralink Official / ClinicalTrials.gov確認",
+          "source_url": "https://neuralink.com/patient-registry/"
+        }
+      ],
+      "notes": "眼球や視神経をバイパスして脳の視覚野を直接電気刺激する脳インプラント型視覚再建デバイス。初期は低解像度（ドット絵状）から開始する設計。開頭手術を伴うため完全失明〜重度失明の最終セーフティネットとして継続監視。",
+      "message_design": {
+        "axis": "B/intermediate",
+        "axis_label": "B寄り/中間（脳インプラントによる視覚再建・最終セーフティネット）",
+        "genotype_scope": "型不問",
+        "genotype_scope_key": "agnostic",
+        "patient_summary": "眼球・視神経をバイパスして脳の視覚野を直接刺激する次世代デバイス。初期は低解像度（ドット絵状）。まだヒト試験開始前のため、進行抑制・網膜治療とは別の『最終保険』としてウォッチする。",
+        "eligibility_hint": "完全失明〜ほぼ失明段階が対象見込み。視力が残っている段階では開頭手術のリスクが見合わない。",
+        "landing_milestone": "FDA画期的医療機器指定済み・ヒト試験開始（IDE承認）待ち"
+      },
+      "primary_sources": [
+        {
+          "label": "Neuralink 公式 Patient Registry",
+          "url": "https://neuralink.com/patient-registry/"
+        }
+      ]
     }
   },
   "message_design": {

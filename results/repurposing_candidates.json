@@ -1,0 +1,816 @@
+{
+  "fetched_at": "2026-12-01 11:15:30",
+  "candidates": [
+    {
+      "id": "nac",
+      "name": "N-アセチルシステイン (NAC)",
+      "mechanism": "酸化ストレス抑制（グルタチオン前駆体・錐体細胞保護）",
+      "approved_use": "アセトアミノフェン中毒解毒剤・去痰薬（既存承認薬）",
+      "caution_flag": false,
+      "notes": "Johns Hopkins主導のPhase 3試験（NAC Attack, 485名）が進行中。既存薬転用の最前線。",
+      "pubmed_total": 21,
+      "pubmed_recent_2021_plus": 12,
+      "latest_papers": [
+        {
+          "pmid": "42792149",
+          "title": "The Oxidative-Mitochondrial-Inflammatory Axis in Retinitis Pigmentosa: Extracellular mtDNA as Biomarker and Therapeutic Read-Out.",
+          "pubdate": "2026 Sep 2",
+          "journal": "Antioxidants (Basel, Switzerland)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42792149/"
+        },
+        {
+          "pmid": "42593897",
+          "title": "N-acetylcysteine suppresses retinal defects in Drosophila models of SNRNP200-associated retinitis pigmentosa.",
+          "pubdate": "2026 Aug 10",
+          "journal": "Human molecular genetics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42593897/"
+        },
+        {
+          "pmid": "41969569",
+          "title": "Disease mechanisms revealed in the P23H opsin knock-in mouse model of retinitis pigmentosa.",
+          "pubdate": "2026 Apr",
+          "journal": "PNAS nexus",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41969569/"
+        }
+      ],
+      "ct_total": 6,
+      "ct_active": 4,
+      "ct_trials": [
+        {
+          "nct_id": "NCT03999021",
+          "title": "FIGHT-RP 1 Extension Study",
+          "status": "ACTIVE_NOT_RECRUITING",
+          "phase": "PHASE1",
+          "url": "https://clinicaltrials.gov/study/NCT03999021"
+        },
+        {
+          "nct_id": "NCT05537220",
+          "title": "Oral N-acetylcysteine for Retinitis Pigmentosa",
+          "status": "ACTIVE_NOT_RECRUITING",
+          "phase": "PHASE3",
+          "url": "https://clinicaltrials.gov/study/NCT05537220"
+        },
+        {
+          "nct_id": "NCT04864496",
+          "title": "Effects of Treatment With N- Acetylcysteine on Visual Outcomes in Patients With Retinitis Pigmentosa",
+          "status": "UNKNOWN",
+          "phase": "PHASE2",
+          "url": "https://clinicaltrials.gov/study/NCT04864496"
+        },
+        {
+          "nct_id": "NCT03063021",
+          "title": "The FIGHT-RP1 Study",
+          "status": "COMPLETED",
+          "phase": "PHASE1",
+          "url": "https://clinicaltrials.gov/study/NCT03063021"
+        },
+        {
+          "nct_id": "NCT07290530",
+          "title": "24-Month Trial of NPI-001 for the Preservation of Photoreceptors in Retinitis Pigmentosa Associated With Usher Syndrome",
+          "status": "NOT_YET_RECRUITING",
+          "phase": "PHASE3",
+          "url": "https://clinicaltrials.gov/study/NCT07290530"
+        }
+      ],
+      "evidence_tier": "臨床試験進行中（最注目）",
+      "priority_score": 152
+    },
+    {
+      "id": "naca",
+      "name": "N-アセチルシステインアミド (NACA / NPI-001)",
+      "mechanism": "高透過性抗酸化剤（血液網膜関門通過性を高めたNAC誘導体）",
+      "approved_use": "臨床開発中（FDA Breakthrough Therapy指定）",
+      "caution_flag": false,
+      "notes": "SLO-RP Phase 1/2で光受容体喪失抑制を示唆、Phase 2/3確認試験を準備中。",
+      "pubmed_total": 1,
+      "pubmed_recent_2021_plus": 0,
+      "latest_papers": [
+        {
+          "pmid": "30708342",
+          "title": "Quantitation of free and total N-acetylcysteine amide and its metabolite N-acetylcysteine in human plasma using derivatization and electrospray LC-MS/MS.",
+          "pubdate": "2019 Mar 1",
+          "journal": "Journal of chromatography. B, Analytical technologies in the biomedical and life sciences",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30708342/"
+        }
+      ],
+      "ct_total": 3,
+      "ct_active": 2,
+      "ct_trials": [
+        {
+          "nct_id": "NCT04355689",
+          "title": "Safety and Efficacy of NPI-001 Tablets for RP Associated With Usher Syndrome",
+          "status": "COMPLETED",
+          "phase": "PHASE1, PHASE2",
+          "url": "https://clinicaltrials.gov/study/NCT04355689"
+        },
+        {
+          "nct_id": "NCT07290530",
+          "title": "24-Month Trial of NPI-001 for the Preservation of Photoreceptors in Retinitis Pigmentosa Associated With Usher Syndrome",
+          "status": "NOT_YET_RECRUITING",
+          "phase": "PHASE3",
+          "url": "https://clinicaltrials.gov/study/NCT07290530"
+        },
+        {
+          "nct_id": "NCT07710196",
+          "title": "A 24-Month Trial of NPI-001 for the Preservation of Photoreceptors in Retinitis Pigmentosa Associated With Usher Syndrome",
+          "status": "RECRUITING",
+          "phase": "PHASE3",
+          "url": "https://clinicaltrials.gov/study/NCT07710196"
+        }
+      ],
+      "evidence_tier": "臨床試験進行中（最注目）",
+      "priority_score": 120
+    },
+    {
+      "id": "minocycline",
+      "name": "ミノサイクリン (Minocycline)",
+      "mechanism": "ミクログリア活性化抑制・神経炎症抑制・抗アポトーシス",
+      "approved_use": "テトラサイクリン系抗菌薬（既存承認薬）",
+      "caution_flag": false,
+      "notes": "網膜の二次的炎症を抑えるアプローチ。長期投与時の副作用（色素沈着等）の評価が課題。",
+      "pubmed_total": 12,
+      "pubmed_recent_2021_plus": 8,
+      "latest_papers": [
+        {
+          "pmid": "42665364",
+          "title": "Novel insights of minocycline as a neurovascular protective agent in retinitis pigmentosa.",
+          "pubdate": "2026 Aug 28",
+          "journal": "The British journal of ophthalmology",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42665364/"
+        },
+        {
+          "pmid": "40809949",
+          "title": "Exploring minocycline's effect on retinal degeneration following N-methyl-N-nitrosourea exposure in rats.",
+          "pubdate": "2025 Jul",
+          "journal": "Veterinarni medicina",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40809949/"
+        },
+        {
+          "pmid": "40528096",
+          "title": "Minocycline treatment reduces the activation of mononuclear phagocytes and improves retinal function in a mouse model of Leber congenital amaurosis.",
+          "pubdate": "2025 Sep",
+          "journal": "Graefe's archive for clinical and experimental ophthalmology = Albrecht von Graefes Archiv fur klinische und experimentelle Ophthalmologie",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40528096/"
+        }
+      ],
+      "ct_total": 3,
+      "ct_active": 1,
+      "ct_trials": [
+        {
+          "nct_id": "NCT02140164",
+          "title": "Study of Oral Minocycline in Treating Bilateral Cystoid Macular Edema Associated With Retinitis Pigmentosa",
+          "status": "COMPLETED",
+          "phase": "PHASE1, PHASE2",
+          "url": "https://clinicaltrials.gov/study/NCT02140164"
+        },
+        {
+          "nct_id": "NCT07082855",
+          "title": "A Multicenter, Randomized, Double-Blind, Controlled Clinical Study of Minocycline for the Treatment of Retinitis Pigmentosa",
+          "status": "NOT_YET_RECRUITING",
+          "phase": "PHASE3",
+          "url": "https://clinicaltrials.gov/study/NCT07082855"
+        },
+        {
+          "nct_id": "NCT04068207",
+          "title": "Minocycline Treatment in Retinitis Pigmentosa",
+          "status": "COMPLETED",
+          "phase": "PHASE2",
+          "url": "https://clinicaltrials.gov/study/NCT04068207"
+        }
+      ],
+      "evidence_tier": "臨床試験進行中（最注目）",
+      "priority_score": 118
+    },
+    {
+      "id": "pitavastatin",
+      "name": "ピタバスタチン（スタチン系）",
+      "mechanism": "抗炎症・血管保護・網膜変性抑制（PLGAナノ粒子による徐放化）",
+      "approved_use": "高コレステロール血症治療薬（既存承認薬）",
+      "caution_flag": false,
+      "notes": "九州大学病院でSENTAN-PVS-NPの第I相医師主導治験（jRCT2071260006 / NCT07774975）が募集中。",
+      "pubmed_total": 1,
+      "pubmed_recent_2021_plus": 0,
+      "latest_papers": [
+        {
+          "pmid": "27802439",
+          "title": "Metabolic Stress Induces Caspase-3 Mediated Degradation and Inactivation of Farnesyl and Geranylgeranyl Transferase Activities in Pancreatic β-Cells.",
+          "pubdate": "2016",
+          "journal": "Cellular physiology and biochemistry : international journal of experimental cellular physiology, biochemistry, and pharmacology",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27802439/"
+        }
+      ],
+      "ct_total": 1,
+      "ct_active": 1,
+      "ct_trials": [
+        {
+          "nct_id": "NCT07774975",
+          "title": "Safety Evaluation Study of Pitavastatin PLGA Nano-particle for Retinitis Pigmentosa",
+          "status": "RECRUITING",
+          "phase": "PHASE1",
+          "url": "https://clinicaltrials.gov/study/NCT07774975"
+        }
+      ],
+      "evidence_tier": "臨床試験進行中（最注目）",
+      "priority_score": 110
+    },
+    {
+      "id": "metformin",
+      "name": "メトホルミン (Metformin)",
+      "mechanism": "AMPK活性化・エネルギー代謝改善・小胞体ストレス緩和",
+      "approved_use": "2型糖尿病治療薬（歴史が長く安価な既存承認薬）",
+      "caution_flag": false,
+      "notes": "RHO P23H等のモデルで網膜変性抑制が報告。一部モデルでは効果が限定的な報告もあり型依存性に注意。",
+      "pubmed_total": 10,
+      "pubmed_recent_2021_plus": 6,
+      "latest_papers": [
+        {
+          "pmid": "39375240",
+          "title": "Therapeutic Effects of Metformin on Central Nervous System Diseases: A Focus on Protection of Neurovascular Unit.",
+          "pubdate": "2024 Oct",
+          "journal": "Pharmaceutical research",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39375240/"
+        },
+        {
+          "pmid": "37440064",
+          "title": "Rod Photoreceptor-Specific Ablation of Metformin Target, AMPK, in a Preclinical Model of Autosomal Recessive Retinitis Pigmentosa.",
+          "pubdate": "2023",
+          "journal": "Advances in experimental medicine and biology",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37440064/"
+        },
+        {
+          "pmid": "36594241",
+          "title": "Effects of medications on hypoxia-inducible factor in the retina: A review.",
+          "pubdate": "2023 Apr",
+          "journal": "Clinical & experimental ophthalmology",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36594241/"
+        }
+      ],
+      "ct_total": 1,
+      "ct_active": 0,
+      "ct_trials": [
+        {
+          "nct_id": "NCT03490019",
+          "title": "Treatment of Bardet-Biedl-Syndrome With Metformin for Evaluation of a Possible Visual Improvement",
+          "status": "WITHDRAWN",
+          "phase": "PHASE2",
+          "url": "https://clinicaltrials.gov/study/NCT03490019"
+        }
+      ],
+      "evidence_tier": "臨床試験実績あり",
+      "priority_score": 71
+    },
+    {
+      "id": "rapamycin",
+      "name": "ラパマイシン / シロリムス (Rapamycin / Sirolimus)",
+      "mechanism": "mTOR阻害・オートファジー誘導による異常タンパク質除去",
+      "approved_use": "免疫抑制薬・リンパ脈管筋腫症治療薬（既存承認薬）",
+      "caution_flag": false,
+      "notes": "ミスフォールディング型（RHO等）での異常タンパク質除去に期待される一方、全身副作用の管理が必要。",
+      "pubmed_total": 30,
+      "pubmed_recent_2021_plus": 9,
+      "latest_papers": [
+        {
+          "pmid": "42410910",
+          "title": "Targeting the SNAI1-LAMP3 axis to restore lysosomal function and alleviate autophagic flux impairment to delay retinal degeneration.",
+          "pubdate": "2026 Dec",
+          "journal": "Autophagy",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42410910/"
+        },
+        {
+          "pmid": "38252153",
+          "title": "Combination of blockade of endothelin signalling and compensation of IGF1 expression protects the retina from degeneration.",
+          "pubdate": "2024 Jan 22",
+          "journal": "Cellular and molecular life sciences : CMLS",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38252153/"
+        },
+        {
+          "pmid": "35297555",
+          "title": "Activation of autophagy reverses progressive and deleterious protein aggregation in PRPF31 patient-induced pluripotent stem cell-derived retinal pigment epithelium cells.",
+          "pubdate": "2022 Mar",
+          "journal": "Clinical and translational medicine",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35297555/"
+        }
+      ],
+      "ct_total": 0,
+      "ct_active": 0,
+      "ct_trials": [],
+      "evidence_tier": "前臨床エビデンス豊富（転用検討候補）",
+      "priority_score": 58
+    },
+    {
+      "id": "nicotinamide",
+      "name": "ニコチンアミド（ビタミンB3）",
+      "mechanism": "NAD+補充・ミトコンドリア代謝保護・神経保護",
+      "approved_use": "ビタミン製剤（緑内障で大規模臨床試験が進行中）",
+      "caution_flag": false,
+      "notes": "緑内障での神経保護エビデンスが先行。RPでもNAD+代謝低下に着目した研究が進行。",
+      "pubmed_total": 20,
+      "pubmed_recent_2021_plus": 7,
+      "latest_papers": [
+        {
+          "pmid": "42365006",
+          "title": "NAD+ modulates mitochondrial vulnerability in MERTK-associated models of retinitis pigmentosa.",
+          "pubdate": "2026 Jun 27",
+          "journal": "Nature communications",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42365006/"
+        },
+        {
+          "pmid": "41427648",
+          "title": "PARP Activity Is Essential for Retinal Photoreceptor Survival in the Human Homologous Rho(I255del) Mouse Model for Autosomal Dominant Retinitis Pigmentosa.",
+          "pubdate": "2025 Dec",
+          "journal": "Journal of neurochemistry",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41427648/"
+        },
+        {
+          "pmid": "41392313",
+          "title": "Differential effects of HDAC inhibitors in the Rho(I255d) mouse model for autosomal dominant retinitis pigmentosa.",
+          "pubdate": "2025 Dec 14",
+          "journal": "Cell death discovery",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41392313/"
+        }
+      ],
+      "ct_total": 0,
+      "ct_active": 0,
+      "ct_trials": [],
+      "evidence_tier": "前臨床エビデンス豊富（転用検討候補）",
+      "priority_score": 54
+    },
+    {
+      "id": "tudca",
+      "name": "TUDCA / UDCA（ウルソデオキシコール酸系）",
+      "mechanism": "小胞体（ER）ストレス軽減・アポトーシス抑制（化学シャペロン）",
+      "approved_use": "UDCAは胆石・肝疾患治療薬として既存承認",
+      "caution_flag": false,
+      "notes": "複数のRP動物モデル（rd10, P23H等）で視細胞保護の再現報告が多い代表的な転用候補。",
+      "pubmed_total": 14,
+      "pubmed_recent_2021_plus": 4,
+      "latest_papers": [
+        {
+          "pmid": "40537005",
+          "title": "Unfolded protein response in endoplasmic reticulum stress associated with retinal degenerative diseases: A promising therapeutic target.",
+          "pubdate": "2026 Apr 1",
+          "journal": "Neural regeneration research",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40537005/"
+        },
+        {
+          "pmid": "37691227",
+          "title": "Neuroprotective Effect of Tauroursodeoxycholic Acid (TUDCA) on In Vitro and In Vivo Models of Retinal Disorders: A Systematic Review.",
+          "pubdate": "2024",
+          "journal": "Current neuropharmacology",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37691227/"
+        },
+        {
+          "pmid": "35493706",
+          "title": "Neuroprotective Effects of Tauroursodeoxicholic Acid Involves Vascular and Glial Changes in Retinitis Pigmentosa Model.",
+          "pubdate": "2022",
+          "journal": "Frontiers in neuroanatomy",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35493706/"
+        }
+      ],
+      "ct_total": 0,
+      "ct_active": 0,
+      "ct_trials": [],
+      "evidence_tier": "前臨床エビデンス豊富（転用検討候補）",
+      "priority_score": 48
+    },
+    {
+      "id": "doxycycline",
+      "name": "ドキシサイクリン (Doxycycline)",
+      "mechanism": "MMP阻害・抗炎症・ミクログリア抑制",
+      "approved_use": "テトラサイクリン系抗菌薬（既存承認薬）",
+      "caution_flag": false,
+      "notes": "低用量抗炎症作用に着目した網膜保護の基礎研究あり。",
+      "pubmed_total": 6,
+      "pubmed_recent_2021_plus": 1,
+      "latest_papers": [
+        {
+          "pmid": "34087997",
+          "title": "Transcription factor overexpression drives reliable differentiation of retinal pigment epithelium from human induced pluripotent stem cells.",
+          "pubdate": "2021 May",
+          "journal": "Stem cell research",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34087997/"
+        }
+      ],
+      "ct_total": 0,
+      "ct_active": 0,
+      "ct_trials": [],
+      "evidence_tier": "基礎・探索段階",
+      "priority_score": 16
+    },
+    {
+      "id": "4pba",
+      "name": "4-フェニル酪酸 (4-PBA / Sodium phenylbutyrate)",
+      "mechanism": "化学シャペロン（小胞体ストレス抑制・タンパク質折りたたみ補助）",
+      "approved_use": "尿素サイクル異常症治療薬（既存承認薬）",
+      "caution_flag": false,
+      "notes": "異常タンパク質蓄積が原因となる優性遺伝型RP（RHO等）で前臨床報告あり。",
+      "pubmed_total": 3,
+      "pubmed_recent_2021_plus": 1,
+      "latest_papers": [
+        {
+          "pmid": "35410372",
+          "title": "Evaluation of photoreceptor-directed fibroblasts derived from retinitis pigmentosa patients with defects in the EYS gene: a possible cost-effective cellular model for mechanism-oriented drug.",
+          "pubdate": "2022 Apr 11",
+          "journal": "Stem cell research & therapy",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35410372/"
+        }
+      ],
+      "ct_total": 0,
+      "ct_active": 0,
+      "ct_trials": [],
+      "evidence_tier": "基礎・探索段階",
+      "priority_score": 13
+    },
+    {
+      "id": "edaravone",
+      "name": "エダラボン (Edaravone)",
+      "mechanism": "フリーラジカル消去・酸化ストレス抑制",
+      "approved_use": "脳梗塞・ALS治療薬（日本発の既存承認薬）",
+      "caution_flag": false,
+      "notes": "日本発の神経保護薬。光障害や網膜変性動物モデルでの保護効果が報告されている。",
+      "pubmed_total": 1,
+      "pubmed_recent_2021_plus": 0,
+      "latest_papers": [
+        {
+          "pmid": "22362184",
+          "title": "Role of oxidative stress in retinal photoreceptor cell death in N-methyl-N-nitrosourea-treated mice.",
+          "pubdate": "2012",
+          "journal": "Journal of pharmacological sciences",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22362184/"
+        }
+      ],
+      "ct_total": 0,
+      "ct_active": 0,
+      "ct_trials": [],
+      "evidence_tier": "基礎・探索段階",
+      "priority_score": 11
+    },
+    {
+      "id": "riluzole",
+      "name": "リルゾール (Riluzole)",
+      "mechanism": "グルタミン酸興奮毒性抑制・神経保護",
+      "approved_use": "ALS治療薬（既存承認薬）",
+      "caution_flag": false,
+      "notes": "網膜内層のリモデリングや二次的神経細胞死を抑える候補として探索対象。",
+      "pubmed_total": 0,
+      "pubmed_recent_2021_plus": 0,
+      "latest_papers": [],
+      "ct_total": 0,
+      "ct_active": 0,
+      "ct_trials": [],
+      "evidence_tier": "RPでの直接報告少（仮説段階）",
+      "priority_score": 0
+    },
+    {
+      "id": "valproic_acid",
+      "name": "バルプロ酸 (Valproic acid) ※過去試験で陰性・要注意",
+      "mechanism": "HDAC阻害・抗炎症（かつて有力な転用候補とされた）",
+      "approved_use": "抗てんかん薬（既存承認薬）",
+      "caution_flag": true,
+      "notes": "【重要対照例】大規模RCT（NCT01233609）で有効性が示されず、一部で視野悪化・有害事象も報告。前臨床だけで期待しすぎないための教訓。",
+      "pubmed_total": 26,
+      "pubmed_recent_2021_plus": 2,
+      "latest_papers": [
+        {
+          "pmid": "37356182",
+          "title": "Case analysis of epilepsy, neurodevelopmental disorder, and motor disorders associated with mutations in the dehydrodolichyl diphosphate synthase gene.",
+          "pubdate": "2023 Aug",
+          "journal": "Seizure",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37356182/"
+        },
+        {
+          "pmid": "34069614",
+          "title": "Effect of Sodium Valproate on the Conformational Stability of the Visual G Protein-Coupled Receptor Rhodopsin.",
+          "pubdate": "2021 May 19",
+          "journal": "Molecules (Basel, Switzerland)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34069614/"
+        }
+      ],
+      "ct_total": 2,
+      "ct_active": 0,
+      "ct_trials": [
+        {
+          "nct_id": "NCT01233609",
+          "title": "Trial of Oral Valproic Acid for Retinitis Pigmentosa",
+          "status": "COMPLETED",
+          "phase": "PHASE2",
+          "url": "https://clinicaltrials.gov/study/NCT01233609"
+        },
+        {
+          "nct_id": "NCT01399515",
+          "title": "Efficacy and Safety of Oral Valproic Acid for Retinitis Pigmentosa",
+          "status": "COMPLETED",
+          "phase": "PHASE2",
+          "url": "https://clinicaltrials.gov/study/NCT01399515"
+        }
+      ],
+      "evidence_tier": "過去試験で陰性・要注意（対照例）",
+      "priority_score": -100
+    }
+  ],
+  "discovery_papers_total": 41,
+  "discovery_scanned_count": 40,
+  "novel_repurposing_hits": [
+    {
+      "drug_name": "タムスロシン (Tamsulosin)",
+      "approved_use": "α1遮断薬（前立腺肥大症薬）",
+      "mention_count": 1,
+      "combination_mentions": 1,
+      "models": [
+        "rd10マウス"
+      ],
+      "papers": [
+        {
+          "pmid": "39009597",
+          "pubdate": "2024",
+          "title": "A combination treatment based on drug repurposing demonstrates mutation-agnostic efficacy in pre-clinical retinopathy models.",
+          "journal": "Nature communications",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39009597/",
+          "is_combination": true,
+          "snippet": "Inherited retinopathies are devastating diseases that in most cases lack treatment options. Disease-modifying therapies that mitigate pathophysiology regardless of the underlying genetic lesion are desirable due to the d..."
+        }
+      ]
+    },
+    {
+      "drug_name": "ブロモクリプチン (Bromocriptine)",
+      "approved_use": "ドパミン作動薬（パーキンソン病等）",
+      "mention_count": 1,
+      "combination_mentions": 1,
+      "models": [
+        "rd10マウス"
+      ],
+      "papers": [
+        {
+          "pmid": "39009597",
+          "pubdate": "2024",
+          "title": "A combination treatment based on drug repurposing demonstrates mutation-agnostic efficacy in pre-clinical retinopathy models.",
+          "journal": "Nature communications",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39009597/",
+          "is_combination": true,
+          "snippet": "Inherited retinopathies are devastating diseases that in most cases lack treatment options. Disease-modifying therapies that mitigate pathophysiology regardless of the underlying genetic lesion are desirable due to the d..."
+        }
+      ]
+    },
+    {
+      "drug_name": "メトプロロール (Metoprolol)",
+      "approved_use": "β遮断薬（降圧薬）",
+      "mention_count": 1,
+      "combination_mentions": 1,
+      "models": [
+        "rd10マウス"
+      ],
+      "papers": [
+        {
+          "pmid": "39009597",
+          "pubdate": "2024",
+          "title": "A combination treatment based on drug repurposing demonstrates mutation-agnostic efficacy in pre-clinical retinopathy models.",
+          "journal": "Nature communications",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39009597/",
+          "is_combination": true,
+          "snippet": "Inherited retinopathies are devastating diseases that in most cases lack treatment options. Disease-modifying therapies that mitigate pathophysiology regardless of the underlying genetic lesion are desirable due to the d..."
+        }
+      ]
+    },
+    {
+      "drug_name": "メラトニン (Melatonin)",
+      "approved_use": "睡眠ホルモン・抗酸化（網膜保護基礎研究）",
+      "mention_count": 1,
+      "combination_mentions": 1,
+      "models": [
+        "ヒト臨床データ",
+        "光障害/網膜変性モデル"
+      ],
+      "papers": [
+        {
+          "pmid": "32116667",
+          "pubdate": "2019",
+          "title": "Intravitreal Delivery of Melatonin Is Protective Against the Photoreceptor Loss in Mice: A Potential Therapeutic Strategy for Degenerative Retinopathy.",
+          "journal": "Frontiers in pharmacology",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32116667/",
+          "is_combination": true,
+          "snippet": "Melatonin is a circadian hormone with potent cytoprotective effects. Retinitis pigmentosa (RP) comprises a heterogeneous group of inherent retinopathies that characterized by the photoreceptor death in bilateral eyes. Th..."
+        }
+      ]
+    },
+    {
+      "drug_name": "イブプロフェン (Ibuprofen)",
+      "approved_use": "NSAIDs（抗炎症・解熱鎮痛薬）",
+      "mention_count": 1,
+      "combination_mentions": 0,
+      "models": [
+        "光障害/網膜変性モデル"
+      ],
+      "papers": [
+        {
+          "pmid": "39875939",
+          "pubdate": "2025",
+          "title": "Ibuprofen reduces inflammation, necroptosis and protects photoreceptors from light-induced retinal degeneration.",
+          "journal": "Journal of neuroinflammation",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39875939/",
+          "is_combination": false,
+          "snippet": "The retinal degenerative diseases retinitis pigmentosa (RP) and atrophic age- related macular degeneration (AMD) are characterized by vision loss from photoreceptor (PR) degeneration. Unfortunately, current treatments fo..."
+        }
+      ]
+    },
+    {
+      "drug_name": "カルベジロール (Carvedilol)",
+      "approved_use": "αβ遮断薬（心不全・高血圧薬）",
+      "mention_count": 1,
+      "combination_mentions": 0,
+      "models": [
+        "ヒト臨床データ"
+      ],
+      "papers": [
+        {
+          "pmid": "34075074",
+          "pubdate": "2021",
+          "title": "Drug screening with zebrafish visual behavior identifies carvedilol as a potential treatment for an autosomal dominant form of retinitis pigmentosa.",
+          "journal": "Scientific reports",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34075074/",
+          "is_combination": false,
+          "snippet": "Retinitis Pigmentosa (RP) is a mostly incurable inherited retinal degeneration affecting approximately 1 in 4000 individuals globally. The goal of this work was to identify drugs that can help patients suffering from the..."
+        }
+      ]
+    },
+    {
+      "drug_name": "プロゲステロン / ノルゲストレル",
+      "approved_use": "ステロイドホルモン（rd10モデル保護報告）",
+      "mention_count": 1,
+      "combination_mentions": 0,
+      "models": [],
+      "papers": [
+        {
+          "pmid": "34303817",
+          "pubdate": "2021",
+          "title": "Development, characterization, and ex vivo evaluation of an insert for the ocular administration of progesterone.",
+          "journal": "International journal of pharmaceutics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34303817/",
+          "is_combination": false,
+          "snippet": "Progesterone (PG) affords neuroprotection in degenerative diseases associated to oxidative stress, such as cataracts, age-related macular degeneration, glaucoma, diabetic retinopathy and retinitis pigmentosa. The aim of ..."
+        }
+      ]
+    },
+    {
+      "drug_name": "リチウム (Lithium)",
+      "approved_use": "気分安定薬（GSK-3β阻害・神経保護研究）",
+      "mention_count": 1,
+      "combination_mentions": 0,
+      "models": [
+        "ヒト臨床データ"
+      ],
+      "papers": [
+        {
+          "pmid": "40978076",
+          "pubdate": "2025",
+          "title": "Clinical Research for Inherited Retinal Disease Related Pediatric Blindness: A Preliminary Descriptive Analysis Based on ClinicalTrials.gov.",
+          "journal": "Journal of multidisciplinary healthcare",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40978076/",
+          "is_combination": false,
+          "snippet": "Childhood blindness is a significant global health concern, consistently identified in existing research as stemming from rare genetic and congenital disorders. With the technological advances of the 21st century which h..."
+        }
+      ]
+    }
+  ],
+  "discovery_papers": [
+    {
+      "pmid": "43027289",
+      "title": "Possible Mechanical Stabilization of the Photoreceptor Connecting Cilium: From Molecular Scaffolds to Drug Repurposing.",
+      "pubdate": "2026",
+      "journal": "Cells",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43027289/"
+    },
+    {
+      "pmid": "42972018",
+      "title": "AAV8-PDE6B with 3'UTR provides rescue of photoreceptor structure and function in the rd10 mouse model of retinitis pigmentosa.",
+      "pubdate": "2026",
+      "journal": "Gene therapy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42972018/"
+    },
+    {
+      "pmid": "42931621",
+      "title": "Retinitis Pigmentosa: A Review of Its Pathogenesis and Emerging Molecular and Cellular Therapies.",
+      "pubdate": "2026",
+      "journal": "Vision (Basel, Switzerland)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42931621/"
+    },
+    {
+      "pmid": "41514281",
+      "title": "Safety and neuroprotective efficacy of the VCP inhibitor ML240 in large-animal and human retinal explants: a preclinical ex vivo study.",
+      "pubdate": "2026",
+      "journal": "BMC medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41514281/"
+    },
+    {
+      "pmid": "41187450",
+      "title": "Peptide-functionalized nanomaterials for controlled drug delivery and regenerative therapies in retinal diseases.",
+      "pubdate": "2026",
+      "journal": "Journal of biomaterials applications",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41187450/"
+    },
+    {
+      "pmid": "40978076",
+      "title": "Clinical Research for Inherited Retinal Disease Related Pediatric Blindness: A Preliminary Descriptive Analysis Based on ClinicalTrials.gov.",
+      "pubdate": "2025",
+      "journal": "Journal of multidisciplinary healthcare",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40978076/"
+    },
+    {
+      "pmid": "40938072",
+      "title": "RP1 Dual-AAV Gene Therapy Preserves Retinal Structure and Ameliorates Photoreceptor Degeneration in a Murine Model of Retinitis Pigmentosa.",
+      "pubdate": "2025",
+      "journal": "Investigative ophthalmology & visual science",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40938072/"
+    },
+    {
+      "pmid": "40663303",
+      "title": "Acupuncture for retinitis pigmentosa: a comprehensive review.",
+      "pubdate": "2025",
+      "journal": "International ophthalmology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40663303/"
+    },
+    {
+      "pmid": "40631959",
+      "title": "Cyclic nucleotide signaling as a drug target in retinitis pigmentosa.",
+      "pubdate": "2025",
+      "journal": "FEBS letters",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40631959/"
+    },
+    {
+      "pmid": "40592891",
+      "title": "Neuroprotection of photoreceptors by combined inhibition of both Fas and autophagy pathways in P23H mice.",
+      "pubdate": "2025",
+      "journal": "Cell death & disease",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40592891/"
+    },
+    {
+      "pmid": "40537005",
+      "title": "Unfolded protein response in endoplasmic reticulum stress associated with retinal degenerative diseases: A promising therapeutic target.",
+      "pubdate": "2026",
+      "journal": "Neural regeneration research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40537005/"
+    },
+    {
+      "pmid": "40231721",
+      "title": "Sex-specific attenuation of photoreceptor degeneration by reserpine in a rhodopsin P23H rat model of autosomal dominant retinitis pigmentosa.",
+      "pubdate": "2025",
+      "journal": "eLife",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40231721/"
+    },
+    {
+      "pmid": "39875939",
+      "title": "Ibuprofen reduces inflammation, necroptosis and protects photoreceptors from light-induced retinal degeneration.",
+      "pubdate": "2025",
+      "journal": "Journal of neuroinflammation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39875939/"
+    },
+    {
+      "pmid": "39458628",
+      "title": "Cell Therapy for Retinal Degenerative Diseases: Progress and Prospects.",
+      "pubdate": "2024",
+      "journal": "Pharmaceutics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39458628/"
+    },
+    {
+      "pmid": "39009597",
+      "title": "A combination treatment based on drug repurposing demonstrates mutation-agnostic efficacy in pre-clinical retinopathy models.",
+      "pubdate": "2024",
+      "journal": "Nature communications",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39009597/"
+    },
+    {
+      "pmid": "38993872",
+      "title": "A treatment within sight: challenges in the development of stem cell-derived photoreceptor therapies for retinal degenerative diseases.",
+      "pubdate": "2023",
+      "journal": "Frontiers in transplantation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38993872/"
+    },
+    {
+      "pmid": "38688030",
+      "title": "New Improved cGMP Analogues to Target Rod Photoreceptor Degeneration.",
+      "pubdate": "2024",
+      "journal": "Journal of medicinal chemistry",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38688030/"
+    },
+    {
+      "pmid": "38504136",
+      "title": "Fine-tuning FAM161A gene augmentation therapy to restore retinal function.",
+      "pubdate": "2024",
+      "journal": "EMBO molecular medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38504136/"
+    },
+    {
+      "pmid": "38321543",
+      "title": "The mechanistic functional landscape of retinitis pigmentosa: a machine learning-driven approach to therapeutic target discovery.",
+      "pubdate": "2024",
+      "journal": "Journal of translational medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38321543/"
+    },
+    {
+      "pmid": "37920419",
+      "title": "Detailed Evaluation of Chromatic Pupillometry and Full-Field Stimulus Testing to Assess Ultralow Vision in Retinitis Pigmentosa.",
+      "pubdate": "2023",
+      "journal": "Ophthalmology science",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37920419/"
+    }
+  ]
+}

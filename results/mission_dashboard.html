@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RP 5〜10年防衛ミッション作戦司令室</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1d4ed8;
+      --teal: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    header p { margin: 4px 0; color: #cbd5e1; font-size: 0.94rem; }
+    .north-star {
+      background: #eff6ff;
+      border: 1px solid #1d4ed8;
+      color: #1e3a8a;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.84rem; }
+    .kpi-val { font-size: 1.45rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+    a { color: var(--accent); text-decoration: underline; }
+    .btn-link {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .sub { color: var(--muted); font-size: 0.84rem; }
+    .muted { color: var(--muted); }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin-bottom: 8px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge-active { background: #166534; color: #ffffff; }
+    .badge-info { background: #0f766e; color: #ffffff; }
+    .non-goals {
+      background: #fffbeb;
+      border: 1px solid #b45309;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>RP 5〜10年防衛ミッション 作戦司令室</h1>
+      <p>更新日時: 2026-12-02 01:42 / 現在の遺伝子型設定: <strong>未確定（これから検査）</strong></p>
+    </header>
+
+    <div class="north-star">
+      <strong>最終目的（North Star）：</strong>2031〜2036年までに網膜色素変性症による失明・自立喪失を防ぐ現実的な治療選択肢へ到達し、同時に「目が悪くてもひとりで自立して生活できる状態」を確実に構築すること。
+      <div style="margin-top:10px;">
+        <a class="btn-link" style="margin-top:0;" href="independence_blueprint.html">目的逆算：自立生活ブループリント（6領域の有効性・穴・対策）を開く</a>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-label">国内 / 米欧トップ施設 試験</div>
+        <div class="kpi-val">2件 / 31件</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">型不問・進行抑制 (A軸)</div>
+        <div class="kpi-val">12件</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">抄録から自動発見した既存薬</div>
+        <div class="kpi-val">8候補</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">進行抑制薬 2031年到達確率（米 / 日）</div>
+        <div class="kpi-val" style="font-size:1.0rem;">米国: 23.2%〜53.6%<br>日本: 17.8%〜29.1%</div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <section class="card">
+        <h2>Goal 1：自分の最速アクセス権を確保する（国内＋海外）</h2>
+        <p class="sub">遺伝子検査で型を確定し、自然経過レジストリ登録＋国内・米欧トップ施設の治験監視を回す。</p>
+        <ul>
+          <li><strong>最優先アクション</strong>：眼科で網膜疾患パネル検査・JRPRP登録の相談＋英語医療記録の整備</li>
+          <li><strong>海外渡航アクセス</strong>：米欧トップ施設（31件実施中）へ自費相談できる英語雛形を用意済み</li>
+          <li><strong>国内試験の最新状況</strong>：<ul><li><a href="https://clinicaltrials.gov/study/NCT07774975" target="_blank" rel="noopener">NCT07774975</a> <span class="badge badge-active">RECRUITING</span> <strong>Safety Evaluation Study of Pitavastatin PLGA Nano-particle for Retinitis Pigmentosa</strong></li><li><a href="https://clinicaltrials.gov/study/NCT05926583" target="_blank" rel="noopener">NCT05926583</a> <span class="badge badge-active">ACTIVE_NOT_RECRUITING</span> <strong>A Study of AAV5-hRKp.RPGR for the Treatment of Japanese Participants With X-linked Retinitis Pigmentosa</strong></li></ul></li>
+        </ul>
+        <a class="btn-link" href="personal_trial_matches.html">治験マッチング＆米欧窓口・英語雛形を開く</a>
+      </section>
+
+      <section class="card">
+        <h2>Goal 2：AIで既存薬転用候補を掘り当てる</h2>
+        <p class="sub">5〜10年枠に間に合う「既存承認薬転用・併用療法」を一次論文抄録から自動発見。</p>
+        <p><strong>抄録マイニングの新規発見（上位）：</strong></p>
+        <ul><li><strong>タムスロシン (Tamsulosin)</strong> （抄録言及 1件 / モデル: rd10マウス）<br><span class="sub">α1遮断薬（前立腺肥大症薬）</span></li><li><strong>ブロモクリプチン (Bromocriptine)</strong> （抄録言及 1件 / モデル: rd10マウス）<br><span class="sub">ドパミン作動薬（パーキンソン病等）</span></li><li><strong>メトプロロール (Metoprolol)</strong> （抄録言及 1件 / モデル: rd10マウス）<br><span class="sub">β遮断薬（降圧薬）</span></li><li><strong>メラトニン (Melatonin)</strong> （抄録言及 1件 / モデル: ヒト臨床データ, 光障害/網膜変性モデル）<br><span class="sub">睡眠ホルモン・抗酸化（網膜保護基礎研究）</span></li><li><strong>イブプロフェン (Ibuprofen)</strong> （抄録言及 1件 / モデル: 光障害/網膜変性モデル）<br><span class="sub">NSAIDs（抗炎症・解熱鎮痛薬）</span></li><li><strong>カルベジロール (Carvedilol)</strong> （抄録言及 1件 / モデル: ヒト臨床データ）<br><span class="sub">αβ遮断薬（心不全・高血圧薬）</span></li></ul>
+        <p><strong>既知主要候補（上位）：</strong></p>
+        <ul><li><strong>N-アセチルシステイン (NAC)</strong> <span class="badge badge-info">臨床試験進行中（最注目）</span> <span class="sub">PubMed 21件 / CT.gov 6件</span></li><li><strong>N-アセチルシステインアミド (NACA / NPI-001)</strong> <span class="badge badge-info">臨床試験進行中（最注目）</span> <span class="sub">PubMed 1件 / CT.gov 3件</span></li><li><strong>ミノサイクリン (Minocycline)</strong> <span class="badge badge-info">臨床試験進行中（最注目）</span> <span class="sub">PubMed 12件 / CT.gov 3件</span></li><li><strong>ピタバスタチン（スタチン系）</strong> <span class="badge badge-info">臨床試験進行中（最注目）</span> <span class="sub">PubMed 1件 / CT.gov 1件</span></li><li><strong>メトホルミン (Metformin)</strong> <span class="badge badge-info">臨床試験実績あり</span> <span class="sub">PubMed 10件 / CT.gov 1件</span></li></ul>
+        <a class="btn-link" href="repurposing_candidates.html">既存薬転用スカウト詳細を開く</a>
+      </section>
+
+      <section class="card">
+        <h2>Goal 3：研究の詰まりを技術で肩代わりする</h2>
+        <p class="sub">「外から眺めるサイト」から「研究者・患者会と一緒に動かす道具」へ。</p>
+        <ul>
+          <li><strong>被験者募集の加速</strong>：国内・型別の治験自動監視ツールを継続稼働</li>
+          <li><strong>研究者への持ち込み準備</strong>：抄録マイニング上位候補から「仮説ブリーフ」を1枚作成</li>
+          <li><strong>外部接点</strong>：JRPS・専門外来の受診時に「AI/データ基盤で手伝える当事者」として相談</li>
+          <li><strong>最終保険ウォッチ（Neuralink Blindsight）</strong>：CT.gov視覚系ヒト試験登録 <strong>0件</strong>（<a href="https://neuralink.com/patient-registry/" target="_blank" rel="noopener">公式Registry</a>）</li>
+        </ul>
+        <a class="btn-link" href="../docs/public/index.html">公開ロードマップサイトを開く</a>
+      </section>
+
+      <section class="card">
+        <h2>Goal 4：AIメガネ等で自立生活を防衛する</h2>
+        <p class="sub">医療の承認を待たず、進行しても「ひとりで生活・仕事・外出できる環境」を今から構築。</p>
+        <ul>
+          <li><strong>AIスマートグラス</strong>：Ray-Ban Meta (+Be My Eyes) / Ally Solos / Envision Glasses</li>
+          <li><strong>暗所・歩行支援</strong>：暗所支援眼鏡（日常生活用具給付対象）＋足元振動ナビ（あしらせ）</li>
+          <li><strong>カスタム拡張</strong>：自分の生活・仕事導線に特化したリアルタイム音声AI支援の自作</li>
+        </ul>
+        <a class="btn-link" href="assistive_tech_guide.html">AIメガネ・視覚支援ガイドを開く</a>
+      </section>
+    </div>
+
+    <div class="non-goals">
+      <strong>やらないこと（時間泥棒を防ぐルール）：</strong>
+      ①公開予測サイトの過度な装飾やモンテカルロの細かい微調整（月次保守のみ） /
+      ②ゼロからの新規創薬（10〜15年コース）への個人リソース投入 /
+      ③根拠未確認の既存薬・サプリの自己判断服用（必ず主治医・研究者と確認）。
+    </div>
+  </div>
+</body>
+</html>

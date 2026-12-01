@@ -1,0 +1,47 @@
+====================================================================
+ENGLISH INQUIRY & MEDICAL SUMMARY TEMPLATE FOR OVERSEAS EYE CENTERS
+(For International Patient Services / Inherited Retinal Disease Clinic)
+====================================================================
+
+[Subject Line]
+International Self-Pay Patient Inquiry: Retinitis Pigmentosa (RP) — Consultation / Clinical Trial & Approved Therapy Evaluation
+
+[Email Body]
+Dear International Patient Services / Inherited Retinal Disease (IRD) Team,
+
+My name is [Your Full Name], a [Age]-year-old patient from Japan diagnosed with Retinitis Pigmentosa (RP).
+I am writing to inquire about scheduling an international consultation (self-pay) to evaluate my eligibility for:
+  1. Currently approved or upcoming gene/optogenetic/pharmacological therapies, and/or
+  2. Active clinical trials conducted at your institution (e.g., NCT06789445, NCT07408232, NCT07710196, NCT06891885, NCT07807111).
+
+I am prepared to travel internationally and cover medical/travel expenses as a self-pay patient if I meet the medical eligibility criteria.
+
+--- Patient Clinical Summary ---
+- Diagnosis: Retinitis Pigmentosa (diagnosed in [Year])
+- Genetic Testing Status: Scheduled / in progress in Japan (currently seeking gene-agnostic options and international evaluation)
+- Family History: [None / Autosomal dominant / Autosomal recessive / X-linked / Unknown]
+- Current Visual Acuity (BCVA): Right Eye [e.g., 20/40 (0.5)], Left Eye [e.g., 20/40 (0.5)]
+- Visual Field: [e.g., Goldmann / Humphrey — central ~XX degrees remaining]
+- Macular OCT (Ellipsoid Zone width / Cystoid Macular Edema): [Available / CME present or absent]
+- Full-field ERG: [Severely reduced / Non-recordable / Date]
+- Current Medications & Ocular History: [None / Cataract surgery / etc.]
+
+--- Available Medical Records (Ready to Share in English / DICOM / PDF) ---
+[ ] Genetic testing report (panel / WES) with variant nomenclature (HGVS)
+[ ] Recent macular OCT scans (images + thickness / EZ width)
+[ ] Visual field test results (Humphrey / Goldmann)
+[ ] Fundus photographs & Fundus Autofluorescence (FAF)
+[ ] Referral summary from my ophthalmologist in Japan
+
+--- Questions ---
+1. Could you advise on the process and requirements to initiate an International Patient medical record review or second opinion with your IRD specialist team?
+2. Based on my profile, are there any active trials or upcoming approved therapies (including gene-agnostic neuroprotective or optogenetic approaches) for which I should be screened?
+3. Could you provide an estimated cost range for an initial international evaluation (and, if applicable, self-pay treatment pathways)?
+
+Thank you very much for your time and assistance. I look forward to your guidance on the next steps.
+
+Sincerely,
+[Your Full Name]
+Location: Japan (Time Zone: JST / UTC+9)
+Email: [Your Email]
+Phone: [+81-XX-XXXX-XXXX]
