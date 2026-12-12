@@ -37,11 +37,11 @@ def _parse_datetime(value: str | None) -> datetime | None:
 def _latest_snapshot_date(kind: str) -> str | None:
     if kind == "clinical_trials":
         files = (PROJECT_ROOT / "data" / "raw" / "clinical_trials").glob("*.json")
-        names = [path.stem for path in files if re.fullmatch(r"\d{8}", path.stem)]
+        names = [path.stem[:8] for path in files if re.fullmatch(r"\d{8}(?:_\d{19}_[0-9a-f]{12})?", path.stem)]
     else:
         files = (PROJECT_ROOT / "data" / "raw" / "literature").glob("pubmed_*.json")
-        names = [path.stem.replace("pubmed_", "") for path in files
-                 if re.fullmatch(r"pubmed_\d{8}", path.stem)]
+        names = [path.stem.replace("pubmed_", "")[:8] for path in files
+                 if re.fullmatch(r"pubmed_\d{8}(?:_\d{19}_[0-9a-f]{12})?", path.stem)]
 
     if not names:
         return None
