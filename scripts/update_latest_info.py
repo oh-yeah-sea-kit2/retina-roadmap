@@ -253,8 +253,8 @@ def generate_update_summary(key_updates):
 def update_documentation(summary, key_updates):
     """ドキュメントファイルの更新"""
     
-    # CLAUDE.mdの更新履歴に追記
-    claude_md_path = Path("CLAUDE.md")
+    # 更新履歴（docs/development/update_history.md）に追記。CLAUDE.md は毎回読み込まれるので履歴を持たせない
+    claude_md_path = Path("docs/development/update_history.md")
     
     with open(claude_md_path, "r", encoding="utf-8") as f:
         content = f.read()
@@ -295,7 +295,7 @@ def update_documentation(summary, key_updates):
         with open(claude_md_path, "w", encoding="utf-8") as f:
             f.write(updated_content)
         
-        print("CLAUDE.mdを更新しました")
+        print("docs/development/update_history.md を更新しました")
 
 
 def main():

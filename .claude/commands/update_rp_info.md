@@ -21,7 +21,7 @@ allowed-tools: WebSearch, Bash(python3:*), Bash(git:*), Bash(.venv/bin/python:*)
 
 #### quickモード（レポート再生成のみ）
 📝 既存データでレポートを再生成します
-- レポート再生成: python3 src/reporting/build_report.py
+- レポート再生成: `PYTHONPATH=. .venv/bin/python src/reporting/build_report.py`
 
 #### fullモード（完全更新）
 🚀 完全な更新を実行します（デフォルト）
