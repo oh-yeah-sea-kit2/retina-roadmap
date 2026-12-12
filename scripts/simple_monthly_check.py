@@ -4,7 +4,6 @@ GitHub Actions用の月次更新チェックスクリプト
 DuckDuckGoを使用してWeb検索を行い、知識ベースとの差分を検出する
 """
 
-import json
 import sys
 import time
 from datetime import datetime
@@ -41,33 +40,29 @@ def load_monitor_targets(path: Path = MONITOR_TARGETS_PATH) -> dict[str, Any]:
     return config
 
 
-def search_program_updates(program_id: str, program_name: str, company: str) -> str:
-    """DuckDuckGoで治療プログラムの最新情報を検索"""
-    try:
-        from duckduckgo_search import DDGS
-    except ImportError:
-        print("警告: duckduckgo-search がインストールされていません")
-        print("pip install duckduckgo-search でインストールしてください")
-        return ""
-
-    queries = [
-        f"{program_id} {company} retinitis pigmentosa 2026 latest update",
-        f"{program_name} {company} FDA approval clinical trial 2026",
-    ]
+def search_queries(queries: list[str]) -> str:
+    """クライアントの初期化失敗も含めて検索失敗を呼出元へ伝える。"""
+    from duckduckgo_search import DDGS
 
     results_text = []
-    with DDGS() as ddgs:
+    # 初期化も例外処理の対象。失敗を「更新なし」として扱わない。
+    with DDGS(timeout=15) as ddgs:
         for query in queries:
-            try:
-                results = list(ddgs.text(query, max_results=5))
-                for r in results:
-                    results_text.append(f"{r.get('title', '')} - {r.get('body', '')}")
-                time.sleep(1)  # レート制限対策
-            except Exception as e:
-                print(f"  検索エラー ({query}): {e}")
-                continue
-
+            results = list(ddgs.text(query, max_results=5))
+            results_text.extend(
+                f"{r.get('title', '')} - {r.get('body', '')}" for r in results
+            )
+            time.sleep(1)
     return "\n".join(results_text)
+
+
+def search_program_updates(program_id: str, program_name: str, company: str) -> str:
+    """DuckDuckGoで治療プログラムの最新情報を検索。"""
+    year = datetime.now().year
+    return search_queries([
+        f"{program_id} {company} retinitis pigmentosa {year} latest update",
+        f"{program_name} {company} FDA approval clinical trial {year}",
+    ])
 
 
 def main():
@@ -84,7 +79,7 @@ def main():
 
     if not programs:
         print("エラー: 知識ベースにプログラムが見つかりません")
-        return
+        return 1
 
     print(f"\n登録プログラム数: {len(programs)}件")
 
@@ -97,13 +92,20 @@ def main():
 
     all_search_text = []
     sources_queried = []
+    failed_searches = []
 
     # 各プログラムの検索
     print("\n--- Web検索実行中 ---\n")
     for prog_id, info in key_programs.items():
         if prog_id in programs:
             print(f"🔎 {prog_id} ({info['company']}) を検索中...")
-            text = search_program_updates(prog_id, info["name"], info["company"])
+            try:
+                text = search_program_updates(prog_id, info["name"], info["company"])
+            except Exception as exc:
+                print(f"  ⚠️ 検索失敗 ({prog_id}): {type(exc).__name__}: {exc}")
+                text = ""
+            if not text:
+                failed_searches.append(prog_id)
             if text:
                 all_search_text.append(text)
                 sources_queried.append(f"DuckDuckGo: {prog_id}")
@@ -115,31 +117,26 @@ def main():
     for query, label in general_queries:
         print(f"🔎 {label} を検索中...")
         try:
-            from duckduckgo_search import DDGS
-
-            with DDGS() as ddgs:
-                results = list(ddgs.text(query, max_results=5))
-                text = "\n".join(
-                    f"{r.get('title', '')} - {r.get('body', '')}" for r in results
-                )
-                if text:
-                    all_search_text.append(text)
-                    sources_queried.append(f"DuckDuckGo: {label}")
-                    print(f"  ✅ {len(text)}文字の情報を取得")
-                time.sleep(1)
+            text = search_queries([query])
+            if text:
+                all_search_text.append(text)
+                sources_queried.append(f"DuckDuckGo: {label}")
+                print(f"  ✅ {len(text)}文字の情報を取得")
+            else:
+                failed_searches.append(label)
         except Exception as e:
             print(f"  ⚠️ 検索エラー: {e}")
+            failed_searches.append(label)
 
     # 検索結果の分析
     print("\n--- 検索結果の分析 ---\n")
     combined_text = "\n".join(all_search_text)
 
-    if not combined_text:
-        print("⚠️ Web検索結果が取得できませんでした")
+    if failed_searches or not combined_text:
+        print(f"⚠️ 更新チェック未完了（取得失敗: {len(failed_searches)}件）")
         print("手動で /update_rp_info check を実行してください")
-        # 最終チェック日だけ更新
-        _save_minimal_check()
-        return
+        # 前回の成功記録を保持。全件取得できるまで「更新なし」と判定しない。
+        return 1
 
     # data_comparison.pyのユーティリティで分析
     extracted = extract_program_info_from_text(combined_text)
@@ -225,17 +222,6 @@ def _detect_new_keywords(text: str, existing_programs: dict) -> list:
     return findings
 
 
-def _save_minimal_check():
-    """最小限のチェック結果を保存（検索失敗時）"""
-    check_file = Path("data/knowledge_base/last_check.json")
-    check_data = {
-        "last_check_date": datetime.now().isoformat(),
-        "check_type": "monthly_web_search_failed",
-        "note": "Web検索結果が取得できなかったため、簡易チェックのみ実行",
-    }
-    with open(check_file, "w", encoding="utf-8") as f:
-        json.dump(check_data, f, indent=2, ensure_ascii=False)
-
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

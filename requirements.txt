@@ -7,4 +7,7 @@ pyarrow>=12.0,<18.0
 pyyaml>=6.0,<7.0
 markdown>=3.4,<4.0
 beautifulsoup4>=4.12,<5.0
-duckduckgo-search>=7.0,<8.0
+duckduckgo-search==7.5.5
+# DDGS 7.5.5 chooses from 48 browser profiles; newer primp removes edge_127 etc.
+# Keep this pair together and validate every profile in test_monthly_check.py.
+primp==0.14.0
