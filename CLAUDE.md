@@ -97,6 +97,8 @@ python scripts/update_latest_info.py
 
 ## 実装上の重要な考慮事項
 
+- プログラムの件数・段階別内訳は `message_design.program_inventory_summary` で知識ベース全件から集計する。試験の件数と混同せず、前臨床も含む追跡対象数と明記する。全件の対象・治療方式・一次ソースは `updates.html#programs` で確認できる。
+
 1. **外部APIアクセス**: Claude Codeの限定的な外部アクセスで動作するよう設計：
    - すべてのAPIレスポンスを`data/raw/`にローカルキャッシュ
    - 再ダウンロードを避けるため増分取得を使用

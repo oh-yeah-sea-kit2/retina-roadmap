@@ -29,6 +29,8 @@ def load_data():
     return kb, last_check
 
 
+from src.reporting.message_design import program_inventory_summary
+
 def collect_updates_by_date(kb):
     """各プログラムのrecent_updatesを日付ごとにグループ化"""
     updates_by_date = defaultdict(list)
@@ -188,7 +190,8 @@ def generate_html(kb, last_check):
                         <td><strong>{escape_html(pid)}</strong></td>
                         <td>{escape_html(company)}</td>
                         <td>{escape_html(classification)}</td>
-                        <td>{escape_html(genotype_scope)}</td>
+                        <td>{escape_html(genotype_scope)}<br>{escape_html(prog.get("target") or "未記録")}</td>
+                        <td>{escape_html(prog.get("modality") or "未記録")}</td>
                         <td>{escape_html(phase)}</td>
                         <td>{escape_html(status)}</td>
                         <td>{escape_html(trial_ids)}</td>
@@ -406,15 +409,19 @@ def generate_html(kb, last_check):
                 チェック方法: {escape_html(check_type)}
             </div>
 
-            <section class="content-wrapper">
+            <section class="content-wrapper" id="programs">
                 <h2>現在のプログラム一覧</h2>
+                {program_inventory_summary(kb)}
+                <div style="overflow-x:auto">
                 <table class="programs-table">
+                    <caption>知識ベースに登録された全{len(kb.get("programs", {}))}プログラム（前臨床を含む）</caption>
                     <thead>
                         <tr>
                             <th>プログラム</th>
                             <th>企業</th>
                             <th>治療の読み方</th>
                             <th>対象</th>
+                            <th>治療方式</th>
                             <th>Phase</th>
                             <th>ステータス</th>
                             <th>登録番号</th>
@@ -426,6 +433,7 @@ def generate_html(kb, last_check):
                         {programs_table_rows}
                     </tbody>
                 </table>
+                </div>
             </section>
 
             <section class="content-wrapper">

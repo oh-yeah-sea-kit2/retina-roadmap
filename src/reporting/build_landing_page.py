@@ -13,6 +13,7 @@ from src.reporting.message_design import (
     definition_block,
     escape_html,
     load_clinical_programs,
+    program_inventory_summary,
 )
 from src.reporting.site_metadata import load_build_metadata
 from src.reporting.timeline_visualization import render_timeline
@@ -452,6 +453,7 @@ def generate_html(site_metadata: dict[str, Any] | None = None) -> str:
 
             <section class="content-wrapper">
                 <h2>主なプログラムの読み方</h2>
+                {program_inventory_summary(kb)}
                 <p>トップでは登録番号や統計の細部より、「何を期待する治療か」「自分が対象になりうるか」を先に見ます。詳細な登録番号と一次ソースは更新履歴と詳細レポートに格納しています。</p>
                 <table class="program-table card-layout" aria-label="治療プログラム一覧表">
                     <thead>

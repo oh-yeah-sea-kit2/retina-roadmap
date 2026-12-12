@@ -208,15 +208,19 @@
                 チェック方法: manual_primary_source_verification
             </div>
 
-            <section class="content-wrapper">
+            <section class="content-wrapper" id="programs">
                 <h2>現在のプログラム一覧</h2>
+                <p class="program-inventory-count">追跡対象の治療・研究プログラムは<strong>24件</strong>です。前臨床や複数の試験段階を含む、知識ベースへの登録数です。<a href="updates.html#programs">全プログラムの企業・段階・対象・治療方式を見る</a></p><p class="program-inventory-phases">段階別の内訳: Clinical development: 1件 / Phase 1: 2件 / Phase 1/2: 8件 / Phase 1/2a: 1件 / Phase 1b: 1件 / Phase 2: 1件 / Phase 2/3: 2件 / Phase 2b: 1件 / Phase 3: 4件 / Phase 3 completed / regulatory filing preparation: 1件 / Preclinical: 2件</p>
+                <div style="overflow-x:auto">
                 <table class="programs-table">
+                    <caption>知識ベースに登録された全24プログラム（前臨床を含む）</caption>
                     <thead>
                         <tr>
                             <th>プログラム</th>
                             <th>企業</th>
                             <th>治療の読み方</th>
                             <th>対象</th>
+                            <th>治療方式</th>
                             <th>Phase</th>
                             <th>ステータス</th>
                             <th>登録番号</th>
@@ -230,7 +234,8 @@
                         <td><strong>AAV-mVChR1</strong></td>
                         <td>Astellas Pharma/Tohoku University</td>
                         <td>B寄り/中間（光遺伝学・前臨床）</td>
-                        <td>前臨床</td>
+                        <td>前臨床<br>Gene-agnostic (modified Volvox channelrhodopsin-1)</td>
+                        <td>Gene therapy (optogenetics)</td>
                         <td>Preclinical</td>
                         <td>Development</td>
                         <td>-</td>
@@ -241,7 +246,8 @@
                         <td><strong>Prime editing in vivo rescue</strong></td>
                         <td>Academic preclinical program</td>
                         <td>B（ゲノム編集・前臨床）</td>
-                        <td>前臨床</td>
+                        <td>前臨床<br>PDE6B Y347X nonsense mutation in rd1 mouse model</td>
+                        <td>Genome editing (prime editing)</td>
                         <td>Preclinical</td>
                         <td>Preclinical mouse proof-of-concept - not a human trial</td>
                         <td>-</td>
@@ -252,7 +258,8 @@
                         <td><strong>Botaretigene sparoparvovec</strong></td>
                         <td>MeiraGTx (acquired from Johnson &amp; Johnson)</td>
                         <td>B（遺伝子補充）</td>
-                        <td>型特異</td>
+                        <td>型特異<br>RPGR (X-linked RP)</td>
+                        <td>Gene therapy</td>
                         <td>Phase 3 completed / regulatory filing preparation</td>
                         <td>Acquired by MeiraGTx - global regulatory filings planned; potential 2027 launch if approved</td>
                         <td>NCT04671433, NCT04794101, NCT05926583</td>
@@ -263,7 +270,8 @@
                         <td><strong>MCO-010</strong></td>
                         <td>Nanoscope Therapeutics</td>
                         <td>B寄り/中間（光遺伝学による視覚再建）</td>
-                        <td>型不問</td>
+                        <td>型不問<br>Gene-agnostic</td>
+                        <td>Gene therapy (optogenetics)</td>
                         <td>Phase 3</td>
                         <td>FDA BLA accepted (Sep 2026); Japan PMDA NDA accepted with priority review (Oct 1, 2026) - decisions possible in H1 2027</td>
                         <td>NCT04945772</td>
@@ -274,7 +282,8 @@
                         <td><strong>OCU400</strong></td>
                         <td>Ocugen</td>
                         <td>A/B中間（進行抑制＋低照度視機能改善）</td>
-                        <td>型不問</td>
+                        <td>型不問<br>Gene-agnostic / modifier gene therapy (NR2E3)</td>
+                        <td>Gene therapy</td>
                         <td>Phase 3</td>
                         <td>Enrollment completed - topline Phase 3 data expected Q1 2027; rolling BLA to follow topline data</td>
                         <td>NCT06388200, NCT05203939, NCT06574997</td>
@@ -285,7 +294,8 @@
                         <td><strong>NAC Attack</strong></td>
                         <td>Johns Hopkins University / National Eye Institute</td>
                         <td>A（抗酸化・神経保護）</td>
-                        <td>型不問</td>
+                        <td>型不問<br>Gene-agnostic neuroprotection / oxidative stress</td>
+                        <td>Small molecule (oral N-acetylcysteine)</td>
                         <td>Phase 3</td>
                         <td>Recruitment goal reached - 485 eligible RP patients at 31 sites; follow-up ongoing</td>
                         <td>NCT05537220</td>
@@ -296,7 +306,8 @@
                         <td><strong>Minocycline</strong></td>
                         <td>Wenzhou Medical University (China)</td>
                         <td>A（抗炎症・神経保護）</td>
-                        <td>型不問</td>
+                        <td>型不問<br>Gene-agnostic neuroprotection / oxidative stress</td>
+                        <td>Small molecule (oral minocycline)</td>
                         <td>Phase 3</td>
                         <td>NOT_YET_RECRUITING</td>
                         <td>NCT07082855</td>
@@ -307,7 +318,8 @@
                         <td><strong>Ultevursen</strong></td>
                         <td>Sepul Bio / Théa</td>
                         <td>B（RNA治療・スプライシング調整）</td>
-                        <td>型特異</td>
+                        <td>型特異<br>USH2A exon 13 mutations</td>
+                        <td>RNA therapy (antisense oligonucleotide)</td>
                         <td>Phase 2b</td>
                         <td>LUNA Phase 2b enrollment completed (Jul 16, 2026) - 2-year follow-up ongoing</td>
                         <td>LUNA, NCT06627179</td>
@@ -318,7 +330,8 @@
                         <td><strong>AGTC-501</strong></td>
                         <td>Beacon Therapeutics</td>
                         <td>B（遺伝子補充）</td>
-                        <td>型特異</td>
+                        <td>型特異<br>RPGR (X-linked RP)</td>
+                        <td>Gene therapy</td>
                         <td>Phase 2/3</td>
                         <td>VISTA met primary endpoint (Sep 21, 2026) - rolling BLA initiation planned later in 2026</td>
                         <td>NCT04850118, NCT06275620, NCT06333249, NCT06646289, NCT03316560</td>
@@ -329,7 +342,8 @@
                         <td><strong>NPI-001</strong></td>
                         <td>Nacuity Pharmaceuticals</td>
                         <td>A（抗酸化・神経保護）</td>
-                        <td>対象限定</td>
+                        <td>対象限定<br>Gene-agnostic neuroprotection / antioxidant</td>
+                        <td>Small molecule (oral N-acetylcysteine amide)</td>
                         <td>Phase 2/3</td>
                         <td>FDA Breakthrough Therapy Designation granted; confirmatory trial registered (not yet recruiting on ClinicalTrials.gov)</td>
                         <td>NCT04355689, NCT07290530, NCT07710196</td>
@@ -340,7 +354,8 @@
                         <td><strong>jCells</strong></td>
                         <td>jCyte</td>
                         <td>A/B中間（細胞由来の保護・機能改善）</td>
-                        <td>型不問</td>
+                        <td>型不問<br>Gene-agnostic (neuroprotection)</td>
+                        <td>Cell therapy</td>
                         <td>Phase 2</td>
                         <td>JC02-88 trial ongoing - Q1 interim results pending, ARVO 2026 (May) expected</td>
                         <td>JC02-88, NCT06912633</td>
@@ -351,7 +366,8 @@
                         <td><strong>VG901</strong></td>
                         <td>VeonGen Therapeutics (formerly ViGeneron)</td>
                         <td>B（遺伝子補充）</td>
-                        <td>型特異</td>
+                        <td>型特異<br>CNGA1 mutations</td>
+                        <td>Gene therapy</td>
                         <td>Phase 1b</td>
                         <td>High-dose cohort evaluation - Final analysis expected</td>
                         <td>NCT06291935</td>
@@ -362,7 +378,8 @@
                         <td><strong>OpCT-001</strong></td>
                         <td>BlueRock Therapeutics (Bayer)</td>
                         <td>B（細胞補充・再生医療）</td>
-                        <td>型不問</td>
+                        <td>型不問<br>Photoreceptor replacement</td>
+                        <td>Cell therapy (iPSC-derived photoreceptors)</td>
                         <td>Phase 1/2a</td>
                         <td>Active - CLARICO trial enrolling</td>
                         <td>NCT06789445, CLARICO</td>
@@ -373,7 +390,8 @@
                         <td><strong>VP-001</strong></td>
                         <td>PYC Therapeutics</td>
                         <td>B（RNA治療で原因遺伝子機能を補う）</td>
-                        <td>型特異</td>
+                        <td>型特異<br>PRPF31 (RP11)</td>
+                        <td>RNA therapy</td>
                         <td>Phase 1/2</td>
                         <td>Completed Phase 1/2 - Registrational trial start delayed to by CY2030</td>
                         <td>PLATYPUS, WALLABY, DINGO</td>
@@ -384,7 +402,8 @@
                         <td><strong>GS030</strong></td>
                         <td>GenSight Biologics</td>
                         <td>B寄り/中間（光遺伝学）</td>
-                        <td>型不問</td>
+                        <td>型不問<br>Gene-agnostic</td>
+                        <td>Gene therapy (optogenetics)</td>
                         <td>Phase 1/2</td>
                         <td>Active</td>
                         <td>NCT03326336</td>
@@ -395,7 +414,8 @@
                         <td><strong>4D-125</strong></td>
                         <td>4D Molecular Therapeutics</td>
                         <td>B（遺伝子治療）</td>
-                        <td>型特異</td>
+                        <td>型特異<br>Not specified</td>
+                        <td>Gene therapy</td>
                         <td>Phase 1/2</td>
                         <td>Active</td>
                         <td>NCT04517149</td>
@@ -406,7 +426,8 @@
                         <td><strong>SPVN06</strong></td>
                         <td>SparingVision</td>
                         <td>A（神経保護・RdCVF/RdCVFL）</td>
-                        <td>型不問</td>
+                        <td>型不問<br>Gene-agnostic neuroprotection (RdCVF/RdCVFL)</td>
+                        <td>Gene therapy</td>
                         <td>Phase 1/2</td>
                         <td>PRODYGY dosing completed - initial data readout expected in 2027</td>
                         <td>NCT05748873</td>
@@ -417,7 +438,8 @@
                         <td><strong>SPVN20</strong></td>
                         <td>SparingVision</td>
                         <td>B寄り/中間（休眠錐体の再活性化）</td>
-                        <td>型不問</td>
+                        <td>型不問<br>Gene-agnostic (dormant cone reactivation)</td>
+                        <td>Gene therapy</td>
                         <td>Phase 1/2</td>
                         <td>NYRVANA trial - Dose escalation in progress</td>
                         <td>NYRVANA, NCT07807111</td>
@@ -428,7 +450,8 @@
                         <td><strong>ZM-02</strong></td>
                         <td>Zhongmou Therapeutics</td>
                         <td>B寄り/中間（光遺伝学）</td>
-                        <td>型不問</td>
+                        <td>型不問<br>Gene-agnostic</td>
+                        <td>Gene therapy (optogenetics)</td>
                         <td>Phase 1/2</td>
                         <td>PRISM trial officially started - Enrolling in US and China</td>
                         <td>PRISM, NCT07282457, NCT06292650</td>
@@ -439,7 +462,8 @@
                         <td><strong>DSP-3077</strong></td>
                         <td>Sumitomo Pharma America / Sumitomo Pharma / RACTHERA</td>
                         <td>B（iPS細胞由来網膜シート）</td>
-                        <td>型不問</td>
+                        <td>型不問<br>Photoreceptor replacement (3D retinal organoid)</td>
+                        <td>Cell therapy (allogeneic iPSC-derived retinal sheet)</td>
                         <td>Phase 1/2</td>
                         <td>Phase 1/2a - first patient treated (Aug 2026); FDA Orphan Drug Designation</td>
                         <td>NCT06891885, NCT06517940</td>
@@ -450,7 +474,8 @@
                         <td><strong>RV-001</strong></td>
                         <td>Restore Vision / Keio University / Nagoya Institute of Technology</td>
                         <td>B寄り/中間（日本発の光遺伝学）</td>
-                        <td>型不問</td>
+                        <td>型不問<br>Gene-agnostic visual restoration (chimeric rhodopsin / GPCR-based optogenetics)</td>
+                        <td>Gene therapy (optogenetics)</td>
                         <td>Phase 1/2</td>
                         <td>Recruiting in Japan - first patient dosed; interim first-in-human results presented May 2026</td>
                         <td>jRCT2033240611</td>
@@ -461,7 +486,8 @@
                         <td><strong>RTx-015</strong></td>
                         <td>Ray Therapeutics</td>
                         <td>B寄り/中間（光遺伝学）</td>
-                        <td>型不問</td>
+                        <td>型不問<br>Gene-agnostic</td>
+                        <td>Gene therapy (optogenetics)</td>
                         <td>Phase 1</td>
                         <td>ENVISION Phase 1 trial - dose escalation in progress</td>
                         <td>ENVISION, NCT06460844</td>
@@ -472,7 +498,8 @@
                         <td><strong>SENTAN-PVS-NP</strong></td>
                         <td>SENTAN Pharma / Kyushu University</td>
                         <td>A（神経保護・国内第1相）</td>
-                        <td>型不問</td>
+                        <td>型不問<br>Gene-agnostic neuroprotection / inflammatory monocytes and macrophages</td>
+                        <td>Nanoparticle drug (intravenous pitavastatin PLGA nanoparticles / ULREA-PVS-NP)</td>
                         <td>Phase 1</td>
                         <td>Domestic investigator-initiated Phase 1 registered (jRCT / NCT07774975) - not yet recruiting as of Oct 2, 2026</td>
                         <td>jRCT2071260006, NCT07774975</td>
@@ -483,7 +510,8 @@
                         <td><strong>CTx-PDE6b</strong></td>
                         <td>Coave Therapeutics</td>
                         <td>B（遺伝子補充）</td>
-                        <td>型特異</td>
+                        <td>型特異<br>PDE6B mutations</td>
+                        <td>Gene therapy</td>
                         <td>Clinical development</td>
                         <td>Active</td>
                         <td>-</td>
@@ -492,6 +520,7 @@
                     </tr>
                     </tbody>
                 </table>
+                </div>
             </section>
 
             <section class="content-wrapper">
