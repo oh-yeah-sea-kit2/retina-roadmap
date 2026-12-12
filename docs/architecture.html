@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>データ処理の構成</title><style>
+:root{color-scheme:light dark;--bg:#f2f6f9;--surface:#fff;--fg:#1d3042;--muted:#43566b;--link:#075d91;--line:#b2c3d1;--code:#eaf1f6;--accent:#075d91}
+@media(prefers-color-scheme:dark){:root{--bg:#101a25;--surface:#182735;--fg:#eef5fb;--muted:#c1d2e1;--link:#96d5ff;--line:#63798c;--code:#243949;--accent:#96d5ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.85 system-ui,sans-serif}header,main,footer{max-width:1100px;margin:auto;padding:24px 40px}header{padding-bottom:12px}nav{display:flex;gap:26px;flex-wrap:wrap}nav a[aria-current]{font-weight:750;text-decoration-thickness:3px}main{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding-bottom:48px}h1{font-size:30px;line-height:1.5;margin:8px 0 22px}h2{font-size:24px;border-top:1px solid var(--line);padding-top:30px;margin-top:38px;scroll-margin-top:20px}h3{font-size:20px}p,ul,ol{margin:16px 0}li+li{margin-top:9px}a{color:var(--link);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.eyebrow,footer{color:var(--muted);font-size:14px}.toc{border-left:4px solid var(--accent);padding:4px 24px;margin:26px 0}.toc ul{margin:8px 0}img{display:block;max-width:100%;height:auto;margin:22px auto;border-radius:8px}figure{margin:22px 0}figcaption{color:var(--muted);font-size:14px;text-align:center}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:var(--code)}.table-scroll{overflow-x:auto;margin:20px 0}code{background:var(--code);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere;font-size:.88em}pre{background:var(--code);padding:20px;overflow-x:auto;border:1px solid var(--line);border-radius:8px;line-height:1.7}pre code{padding:0;overflow-wrap:normal}details{margin:20px 0;border:1px solid var(--line);border-radius:8px;padding:14px 18px}summary{cursor:pointer;font-weight:650}blockquote{margin:20px 0;border-left:4px solid var(--accent);padding:4px 20px;color:var(--muted)}
+</style></head><body><header><p class="eyebrow">RETINA ROADMAP · 開発資料 / 基準 f2cb30d</p><nav aria-label="開発資料"><a href="overview.html">入口</a><a href="architecture.html" aria-current="page">構成と入出力</a><a href="update-guide.html">更新と検査</a></nav></header><main><h1 id="データ処理の構成">データ処理の構成</h1><nav class="toc" aria-label="このページの目次"><ul><li><a href="#現在のデータフロー">現在のデータフロー</a></li><li><a href="#責務と入出力">責務と入出力</a></li><li><a href="#主なデータ形式">主なデータ形式</a></li><li><a href="#2つの予測と対応付け">2つの予測と対応付け</a></li><li><a href="#更新確認エラー再現性">更新確認・エラー・再現性</a></li></ul></nav>
+<p>この文書は <code>origin/develop</code> の <code>f2cb30d</code> 時点の実装を説明する。網膜色素変性症の治療開発情報を集計し、仮定に基づく予測と参照元を公開する。予測は承認や個人の治療結果を保証しない。各モジュールの正本は下表のリンク先であり、実行方法と確認項目は <a href="update-guide.html">更新手順</a> を参照する。</p>
+<h2 id="現在のデータフロー">現在のデータフロー</h2>
+<p><img alt="現行データフロー" src="diagrams/pipeline.svg"/></p>
+<p><code>timeline_sim.py</code> は最後に <code>arrival_probability.run()</code> を呼ぶ。ただし到達確率の計算は試験Parquetや <code>forecasts.csv</code> を入力にせず、知識ベースと設定を別に読む。<a href="../src/sim/timeline_sim.py#L935">試験単位の処理</a>と<a href="../src/sim/arrival_probability.py#L173">到達確率の処理</a>を参照する。</p>
+<h2 id="責務と入出力">責務と入出力</h2><figure><img alt="現行の取得・計算・表示の流れ" src="diagrams/pipeline.svg"/></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>工程</th>
+<th>実装</th>
+<th>読み込むもの</th>
+<th>作成・更新するもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>試験取得</td>
+<td><a href="../src/fetch_trials.py">fetch_trials.py</a></td>
+<td>ClinicalTrials.gov v2の網膜色素変性症・介入試験検索</td>
+<td><code>data/raw/clinical_trials/YYYYMMDD.json</code>、Phase 1〜3を含む試験を整形した <code>data/processed/clinical_trials.parquet</code></td>
+</tr>
+<tr>
+<td>論文取得</td>
+<td><a href="../src/fetch_papers.py">fetch_papers.py</a></td>
+<td>PubMed検索結果と詳細XML</td>
+<td><code>data/raw/literature/pubmed_YYYYMMDD.json</code>、<code>data/processed/papers.csv</code></td>
+</tr>
+<tr>
+<td>パラメータ</td>
+<td><a href="../src/ingest/parameters.py">parameters.py</a></td>
+<td>試験Parquet、<code>config/simulation_params.yaml</code></td>
+<td>フェーズ期間・成功率・規制期間などを収めた <code>data/processed/parameters.yaml</code></td>
+</tr>
+<tr>
+<td>試験単位の予測</td>
+<td><a href="../src/sim/timeline_sim.py">timeline_sim.py</a></td>
+<td>試験Parquet、パラメータ、設定、治療プログラムの知識ベース</td>
+<td><code>results/forecasts.csv</code>、<code>results/sensitivity_analysis.csv</code>、<code>results/figs/</code> 内の3図。最後に到達確率も実行</td>
+</tr>
+<tr>
+<td>プログラム単位の到達確率</td>
+<td><a href="../src/sim/arrival_probability.py">arrival_probability.py</a></td>
+<td>知識ベース、シミュレーション設定</td>
+<td><code>results/arrival_probability.json</code>。対象は <code>forecast</code> が設定されたプログラム</td>
+</tr>
+<tr>
+<td>レポートと4ページ</td>
+<td><a href="../src/reporting/build_report.py">build_report.py</a></td>
+<td>加工済み試験・論文・パラメータ、予測結果、知識ベース、生成メタデータ</td>
+<td><code>docs/content/main/index.md</code>、<code>report.html</code>、<code>index.html</code>、<code>faq.html</code>、<code>japan_action_guide.html</code>、<code>accessible_summary.html</code>。図を <code>docs/public/images/</code> へコピーし、日時・READMEバッジも更新</td>
+</tr>
+<tr>
+<td>更新履歴</td>
+<td><a href="../src/reporting/build_updates_page.py">build_updates_page.py</a></td>
+<td>知識ベース、<code>last_check.json</code>、<code>update_history.json</code>、サイトメタデータ</td>
+<td><code>docs/public/updates.html</code></td>
+</tr>
+<tr>
+<td>行動ガイド</td>
+<td><a href="../src/reporting/build_action_guide_html.py">build_action_guide_html.py</a></td>
+<td><code>docs/content/main/reality_and_actions.md</code></td>
+<td><code>docs/public/reality_and_actions.html</code></td>
+</tr>
+<tr>
+<td>方法論・地域別</td>
+<td><a href="../src/reporting/convert_md_to_html.py">convert_md_to_html.py</a></td>
+<td>技術資料の <code>simulation_methodology.md</code> と地域別Markdown</td>
+<td><code>simulation_methodology.html</code>、<code>regional_approval_timeline.html</code></td>
+</tr>
+<tr>
+<td>その他の4ページ</td>
+<td><a href="../src/reporting/build_static_pages.py">build_static_pages.py</a></td>
+<td><code>docs/content/main/</code> の各Markdown、医療従事者向けチェックリスト</td>
+<td><code>detailed_analysis.html</code>、<code>disclaimer.html</code>、<code>medical_info.html</code>、<code>patient_guide.html</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>公開HTMLは上記の生成結果である。文章やレイアウトは対応するMarkdown・Python生成元で変更し、公開HTMLを直接編集しない。<code>docs/content/main/index.md</code> は入力の手書き文書ではなく <code>build_report.py</code> の生成出力である。<a href="../src/reporting/build_report.py#L511">ページ生成の本体</a>、<a href="../src/reporting/build_static_pages.py#L544">静的ページ生成</a>、<a href="../src/reporting/build_report.py#L553">図コピー</a>を参照する。</p>
+<h2 id="主なデータ形式">主なデータ形式</h2><figure><img alt="データの形式と対応関係" src="diagrams/schema.svg"/></figure>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>形式と主なフィールド</th>
+<th>後続の使い方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/raw/clinical_trials/*.json</code></td>
+<td>API応答JSON。<code>studies[].protocolSection</code> 内に試験識別子、状態、フェーズ、スポンサー</td>
+<td>取得時の記録。加工済み試験の由来を確認する</td>
+</tr>
+<tr>
+<td><code>data/processed/clinical_trials.parquet</code></td>
+<td><code>NCTId</code>、<code>BriefTitle</code>、<code>Phase</code>、<code>StartDate</code>、<code>CompletionDate</code>、<code>Status</code>、<code>SponsorName</code></td>
+<td>パラメータ推定、試験単位の予測、レポート集計</td>
+</tr>
+<tr>
+<td><code>data/processed/papers.csv</code></td>
+<td><code>PMID</code>、<code>Year</code>、<code>Title</code>、<code>Journal</code></td>
+<td>レポートの論文数・年別集計</td>
+</tr>
+<tr>
+<td><code>data/knowledge_base/clinical_programs.json</code></td>
+<td><code>last_updated</code> と <code>programs</code>。プログラムごとに <code>trial_ids</code>、企業、段階、対象、<code>message_design</code>、<code>forecast</code> 等</td>
+<td>試験IDとプログラムの対応、患者向け分類、到達確率の入力</td>
+</tr>
+<tr>
+<td><code>data/processed/parameters.yaml</code></td>
+<td><code>metadata</code>、<code>phase_durations_years</code>、<code>phase_success_rates</code>、<code>success_rate_policy</code>、<code>regulatory_timelines_years</code>、<code>simulation_parameters</code> 等</td>
+<td>試験単位シミュレーションの仮定と乱数設定</td>
+</tr>
+<tr>
+<td><code>results/forecasts.csv</code></td>
+<td><code>NCTId</code>、<code>Phase</code>、段階平均の過去成功率、残段階の累積到達確率、米国・日本の中央値と10〜90%点 等</td>
+<td>試験行ごとの予測表。年の分位点は到達した試行に条件付く</td>
+</tr>
+<tr>
+<td><code>results/arrival_probability.json</code></td>
+<td><code>as_of</code>、<code>seed</code>、<code>simulations</code>、<code>years</code>、<code>groups</code>、<code>programs</code> 等</td>
+<td>進行抑制・視覚再建グループ別の「少なくとも1つ」の到達確率表示</td>
+</tr>
+<tr>
+<td><code>data/knowledge_base/site_metadata.json</code></td>
+<td><code>build_datetime</code>、<code>data_check_datetime</code>、<code>clinical_trials_snapshot_date</code>、<code>pubmed_snapshot_date</code> 等</td>
+<td>HTML生成日時と既存チェック・取得日の表示。生成日時を情報の再確認日と同一視しない</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../src/fetch_trials.py#L52">試験の整形</a>、<a href="../src/fetch_papers.py#L130">論文の整形</a>、<a href="../src/sim/timeline_sim.py#L561">予測値の集約</a>、<a href="../src/reporting/site_metadata.py#L37">日時の生成</a>が各形式の根拠となる。</p>
+<h2 id="2つの予測と対応付け">2つの予測と対応付け</h2><figure><img alt="2つの計算経路を区別する" src="diagrams/predictions.svg"/></figure>
+<p><code>timeline_sim.py</code> は試験の行を起点とし、各行について到達年、段階の過去成功率、残段階の累積到達確率、感度分析を出力する。<code>arrival_probability.py</code> は知識ベースのプログラムを起点とし、複数試験が同一プログラムに属してもプログラムを1回として扱い、グループに少なくとも1つ届く確率を出す。計算対象・単位が違うため、2つの結果を試験件数の違いだけで比較しない。</p>
+<p>試験行と知識ベースは、まず <code>trial_ids</code> で対応付け、一致がない場合は試験名・スポンサーに対するプログラム名等の文字列一致を使う。これは表示・計算上の対応付けであり、ClinicalProgramという統一モデルに複数ソースが自動統合される仕組みではない。<a href="../src/reporting/message_design.py#L42">対応付けの実装</a>と<a href="../src/sim/arrival_probability.py#L1">到達確率の単位</a>を参照する。</p>
+<h2 id="更新確認エラー再現性">更新確認・エラー・再現性</h2><figure><img alt="失敗を成功と扱わないための確認" src="diagrams/reliability.svg"/></figure>
+<ul>
+<li><a href="../.github/workflows/monthly-update-check.yml">月次ワークフロー</a>は月次と手動起動でWeb検索チェックを行い、結果をGitHub Issueに記録する。公開ページの再生成・公開とは別の工程である。<a href="../scripts/simple_monthly_check.py">検索本体</a>が更新の候補を出し、確認済みの医療情報に自動で変えるものではない。</li>
+<li>試験・論文の取得関数は通信エラー等を表示して <code>None</code> を返す実装である。CLIの終了コードだけに頼らず、取得結果と生成されたデータを確認し、失敗したら後続の再生成を進めない。<a href="../src/fetch_trials.py#L114">試験取得の例外処理</a>、<a href="../src/fetch_papers.py#L140">論文取得の失敗処理</a>。</li>
+<li>現行の試験取得は1ページ最大1,000件、論文検索は最大2,000件を要求し、続きのページを取得する処理はない。全件を取得したと決めず、取得件数と提供元の検索結果を照合し、上限に達する場合は分割取得やページ対応を検討する。<a href="../src/fetch_trials.py#L17">試験検索</a>、<a href="../src/fetch_papers.py#L130">論文検索</a>。</li>
+<li><code>data/raw/</code> の既存スナップショットは不変として扱う。一方、現行の取得スクリプトは日付だけを使った名前で書き込むため、同日の再取得は同名ファイルを上書きする。運用では既存の同日ファイルを保護した隔離作業場所で取得し、差分を確認してから扱う。<a href="../src/fetch_trials.py#L37">試験の書き込み</a>、<a href="../src/fetch_papers.py#L160">論文の書き込み</a>。</li>
+<li>試験単位は <code>parameters.yaml</code> の乱数seed、プログラム単位は <code>simulation_params.yaml</code> のseedを用いる。しかし両者は実行日も基準にするため、入力とseedが同じでも実行日が違えば同一結果とは限らない。再検証時は入力、設定、seed、基準日、実行環境を記録する。<a href="../src/sim/timeline_sim.py#L565">試験単位</a>、<a href="../src/sim/arrival_probability.py#L87">プログラム単位</a>。</li>
+<li><a href="../src/reporting/site_metadata.py#L58">site_metadata.py</a>はHTML生成日時と取得日を別項目で持つが、現行版の <code>data_check_datetime</code> は <code>last_check.json</code> の日付を読み、チェック方式による成否の判定は行わない。<code>check_type</code> と元のチェックログを併せて確かめ、生成日や失敗したチェック日を情報確認の成功と扱わない。</li>
+<li><a href="../scripts/workflow_improvements.py#L144">workflow_improvements.py</a>の <code>DataManager</code> は空の試験・論文を返す試作品であり、実データの取得や更新の本経路ではない。<code>DataIntegrator</code>、<code>ClinicalProgram</code> 統一モデル、Jinjaテンプレート、ファイルのSHA256によるスマート更新は、この版の上図には組み込まれていない。追加や切替を扱うときは、その変更を取り込んだ版の実コードと検査結果を確認する。</li>
+</ul></main><footer>正本: <a href="ARCHITECTURE.md">docs/ARCHITECTURE.md</a> · scripts/build_pipeline_docs.py で再生成 · 公開サイトの生成・医療データ取得は行わない</footer></body></html>
