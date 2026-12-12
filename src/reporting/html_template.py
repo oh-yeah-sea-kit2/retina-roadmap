@@ -10,7 +10,7 @@ def get_html_template(title, description=""):
     """共通HTMLテンプレートを返す"""
     
     if not description:
-        description = "網膜色素変性症（RP）の治療法承認時期を予測。最速2027年（米国）、2032年（日本）。15種類の治療法が開発中。"
+        description = "網膜色素変性症（RP）の治療開発状況と予測の幅を、公開データに基づいて整理。承認時期や治療効果を保証するものではありません。"
     
     template = f"""<!DOCTYPE html>
 <html lang="ja">
@@ -110,7 +110,7 @@ def get_landing_page_template():
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>網膜色素変性症の治療はいつ？ - RPトリートメントロードマップ</title>
-    <meta name="description" content="網膜色素変性症（RP）の治療法承認時期を予測。最速2027年（米国）、2032年（日本）。15種類の治療法が開発中。患者・家族・医療従事者向けの包括的情報。">
+    <meta name="description" content="網膜色素変性症（RP）の治療開発状況と予測の幅を、公開データに基づいて整理。承認時期や治療効果を保証するものではありません。患者・家族・医療従事者向けの包括的情報。">
     
     <!-- OGPタグ -->
     <meta property="og:type" content="website">

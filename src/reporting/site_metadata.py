@@ -104,6 +104,10 @@ def render_metadata_placeholders(text: str, metadata: dict[str, Any] | None = No
         "{{ clinical_trials_snapshot_date }}": clinical_snapshot,
         "{{ pubmed_snapshot_date }}": pubmed_snapshot,
     }
+    if "{{ regional_" in text:
+        from src.reporting.forecast_wording import regional_forecast_table
+        replacements["{{ regional_us_forecasts }}"] = regional_forecast_table()
+        replacements["{{ regional_japan_forecasts }}"] = regional_forecast_table("japan_")
     for key, value in replacements.items():
         text = text.replace(key, value)
     return text
