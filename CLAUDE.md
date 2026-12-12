@@ -18,6 +18,13 @@
 - テーブルはスマートフォンでも見やすいレスポンシブデザインにすること
 - HTMLを修正する場合は、常に生成元のPythonコードを修正すること（手動でHTMLを編集しない）
 
+## レポートのテンプレート
+
+- `src/reporting/template_engine.py` の `ReportGenerator` と `templates/` を使用する。
+- レポートの文章は `templates/report/*.md.j2`、HTMLは `base.html`・`pages/report.html`・`partials/` が生成元。
+- 詳しい編集・確認手順は `docs/TEMPLATE_GUIDE.md`（画面版 `docs/TEMPLATE_GUIDE.html`）。HTML自動エスケープとStrictUndefinedを維持する。
+- Jinja2 3.1.6を固定。外部テンプレートは受け入れず、MarkdownフィルターとMarkupはリポジトリ内の信頼できる本文だけに使う。
+
 ## プロジェクト概要
 
 網膜色素変性症（RP）の治療法がいつ頃利用可能になるかをモンテカルロシミュレーションで予測する医学研究予測システムです。臨床試験データベースからデータを取得し、処理して確率的予測を生成します。

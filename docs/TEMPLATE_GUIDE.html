@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>レポートのテンプレート編集</title><style>
+:root {color-scheme:light dark;--bg:#fff;--fg:#203346;--link:#145e86;--panel:#e8f4f8;--border:#9caebc}
+@media(prefers-color-scheme:dark){:root{--bg:#17232f;--fg:#ecf2f7;--link:#8dd3fa;--panel:#263a49;--border:#7b92a5}}
+body{max-width:1000px;margin:32px auto;padding:20px;background:var(--bg);color:var(--fg);font:17px/1.8 sans-serif}a{color:var(--link)}svg{width:100%;background:#fff;color:#203346;border-radius:8px}svg text{color:#203346}table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--border);padding:10px;text-align:left}th,code{background:var(--panel)}code{overflow-wrap:anywhere}h2{margin-top:36px}
+</style></head><body><h1>レポートのテンプレート編集</h1>
+<h2>生成の流れ</h2>
+<p><svg aria-label="データをPythonで整形し、Markdown部品、HTML枠の順に描画する" role="img" viewbox="0 0 760 210" xmlns="http://www.w3.org/2000/svg"><g fill="#e8f4f8" stroke="#236b8e" stroke-width="2"><rect height="65" rx="8" width="340" x="20" y="20"></rect><rect height="65" rx="8" width="340" x="400" y="20"></rect><rect height="65" rx="8" width="340" x="20" y="125"></rect><rect height="65" rx="8" width="340" x="400" y="125"></rect></g><g fill="#203346" font-family="sans-serif" font-size="18" text-anchor="middle"><text x="190" y="59">データ → Pythonで集計・表示整形</text><text x="570" y="59">report/*.md.j2 → Markdown</text><text x="190" y="164">HTMLユーティリティで本文を変換</text><text x="570" y="164">base・partials → report.html</text></g><path d="M365 52H390m-8-7 8 7-8 7M570 90v15H190v15m-7-8 7 8 7-8M365 157h25m-8-7 8 7-8 7" fill="none" stroke="#236b8e" stroke-width="2"></path></svg></p>
+<p>文章の正本は <code>templates/report/*.md.j2</code>。集計・選定・数値書式は <code>src/reporting/build_report.py</code> に残す。テンプレート移行では医療情報と計算方法を変更しない。</p>
+<table aria-label="データ表" class="card-layout">
+<thead>
+<tr>
+<th>編集するもの</th>
+<th>生成元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>レポートの文章・表の行</td>
+<td data-label="生成元">templates/report/*.md.j2</td>
+</tr>
+<tr>
+<td>HTMLの枠とCSS</td>
+<td data-label="生成元">templates/base.html</td>
+</tr>
+<tr>
+<td>ナビゲーション・フッター</td>
+<td data-label="生成元">templates/partials/report_*.html</td>
+</tr>
+<tr>
+<td>本文の挿入位置</td>
+<td data-label="生成元">templates/pages/report.html</td>
+</tr>
+<tr>
+<td>テンプレート環境・フィルター</td>
+<td data-label="生成元">src/reporting/template_engine.py</td>
+</tr>
+</tbody>
+</table>
+<h2>描画と確認</h2>
+<p>リポジトリのルートで <code>PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python src/reporting/build_report.py</code> を実行する。これはデータを取得せず、レポートと関連ページ・生成日時を更新する。</p>
+<p><code>ReportGenerator().generate_report('pages/report.html', context)</code> で描画する。<code>context</code> のキーは直接参照でき、<code>data</code> から辞書全体も参照できる。<code>generated_at</code> は描画時のUTC日時で、データ確認日とは区別する。必須値の不足は <code>StrictUndefined</code> で失敗させる。</p>
+<p>テンプレートの位置はモジュールからの絶対パスで決まる。ただし既存のデータ読込処理はルートからの実行を前提とする。</p>
+<h2>HTMLの扱い</h2>
+<p><svg aria-label="通常データはHTMLエスケープ、管理されたMarkdownだけ本文変換を行う" role="img" viewbox="0 0 760 150" xmlns="http://www.w3.org/2000/svg"><g fill="#e8f4f8" stroke="#236b8e" stroke-width="2"><rect height="50" rx="8" width="730" x="15" y="15"></rect><rect height="50" rx="8" width="730" x="15" y="85"></rect></g><g fill="#203346" font-family="sans-serif" font-size="18" text-anchor="middle"><text x="380" y="47">通常データ → HTMLエスケープ → 文字として表示</text><text x="380" y="117">管理されたMarkdown → 本文変換 → HTMLへ挿入</text></g></svg></p>
+<p>HTMLは自動エスケープする。Markdown部品（<code>.md.j2</code>）は既存互換のためエスケープしない。<code>markdown</code> フィルターと <code>Markup</code> はリポジトリ管理下の本文・CSSだけに使う。HTMLを無害化する機能ではない。外から取得したHTMLやテンプレートは直接渡さない。</p>
+<p><code>autolink</code> フィルターは平文をエスケープしてからHTTP/HTTPSのURLをリンクにする。生成済みHTMLには使わない。テンプレートを使うために <code>safe</code> を追加する前に、その文字列の生成元を確認する。</p>
+<h2>依存ライブラリの確認</h2>
+<p><a href="https://jinja.palletsprojects.com/en/stable/api/">Jinja公式API</a>に従い、FileSystemLoader・自動エスケープ・StrictUndefinedを指定した。Jinja2は3.1.6を固定し、検証はPython 3.11で実施する。</p>
+<p>2026-11-04に最近のIssue 50件とPR 30件を確認した。<a href="https://github.com/pallets/jinja/issues/2162">#2162 safeの意味</a>では作者がエスケープとは別の指定だと説明している。<a href="https://github.com/pallets/jinja/issues/2180">#2180 Python 3.14のキャッシュ問題</a>は未解決の報告で、ここでは3.11を使う。<a href="https://github.com/pallets/jinja/issues/2109">#2109 閉じていない文字列の処理時間</a>も報告があるため、外部作成テンプレートを読ませない。</p>
+<h2>検査</h2>
+<p><code>tests/test_template_engine.py</code> はエスケープ、未定義値、フィルター、作業場所に依存しない読込、実データからの描画を確認する。移行時は同一入力に対する旧・新のMarkdownとHTMLのバイト一致も確認した。画面を変えるときはPC幅で実画面と明暗両方の配色を確認する。</p>
+<p>このHTML版は <code>PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python -m src.reporting.template_engine --guide</code> で再生成する。</p></body></html>
