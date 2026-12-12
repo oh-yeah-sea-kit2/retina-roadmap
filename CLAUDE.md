@@ -869,3 +869,11 @@ docs/
   - Phase 3期間を3-5年から4-7年に修正（遺伝子治療に適合）
   - 長期実施中試験の処理ロジックを改善
   - 遺伝子治療固有のリスクを反映
+## ローカル差分更新
+
+- `PYTHONPATH=. uv run --no-project --python 3.11 --with-requirements requirements.txt python scripts/smart_update.py check` は読取りだけで変更と鮮度を表示する。
+- 同じコマンドの末尾を `run --timeout 600` にすると、入力・生成コード・設定・出力のSHA256を比較して必要な工程だけ実行する。初回は全工程、以後は出力が変わらなければ下流を省略する。シミュレーションは計算基準日の変化も検出する。
+- 実行は `mac2 run -d <絶対worktree> -- '<上記コマンド>'` を使う。`.update-cache/` はworktree固有の成功キャッシュ・JSON履歴・工程別ログ（git対象外）。`docs/public/update_report.html` は実行結果から自動生成し、更新履歴ページから開ける。
+- `run` はデータ取得・知識ベースの編集・公開を行わない。ClinicalTrials.gov取得日はrawのファイル名、知識ベースの日付はlast_updatedから鮮度を確認し、git checkout時刻を情報の鮮度と混同しない。
+- 工程は parameters → simulation → reports。reportsは既存5つのビルダーで全13ページを生成。途中失敗・タイムアウトの工程は成功扱いにせず次回再実行する。期限は1工程の全コマンド合計。並行実行はworktree内のロックで拒否する。
+- 更新レポートの生成元は `templates/updates/report.html`。公開データの差分だけ本文を保存し、コード・設定はSHA256のみ記録する。APIキー等を工程の標準出力へ出さない。

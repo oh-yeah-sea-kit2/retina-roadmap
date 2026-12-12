@@ -26,3 +26,5 @@ Thumbs.db
 # Project specific
 *.log
 .env
+# Local incremental update state and diagnostic logs
+.update-cache/
