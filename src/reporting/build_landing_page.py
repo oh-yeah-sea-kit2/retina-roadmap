@@ -14,7 +14,7 @@ from src.reporting.message_design import (
     escape_html,
     load_clinical_programs,
 )
-from src.reporting.site_metadata import load_build_metadata
+from src.reporting.site_metadata import create_build_metadata, load_build_metadata
 from src.reporting.timeline_visualization import render_timeline
 from src.reporting.arrival_visualization import render_arrival_probability, arrival_chart_css
 
@@ -62,6 +62,9 @@ def generate_html(site_metadata: dict[str, Any] | None = None) -> str:
     site_metadata = site_metadata or load_build_metadata()
     site_last_updated = site_metadata.get("site_last_updated", "")
     data_date = site_metadata.get("clinical_trials_snapshot_date", "")
+    paper_date = site_metadata.get("pubmed_snapshot_date") or "未記録"
+    kb_date = site_metadata.get("knowledge_base_updated_date") or "未記録"
+    check_date = site_metadata.get("data_check_date") or "未記録"
 
     table_rows = program_table(kb)
     timeline_html = render_timeline(kb)
@@ -392,7 +395,9 @@ def generate_html(site_metadata: dict[str, Any] | None = None) -> str:
             </section>
 
             <div class="update-info">
-                最終更新: {escape_html(site_last_updated)} | データソース: ClinicalTrials.gov, PubMed | データ取得: {escape_html(data_date)} |
+                HTML生成日: {escape_html(site_last_updated)} | 知識ベース更新日: {escape_html(kb_date)}<br>
+                情報確認日: {escape_html(check_date)} | 臨床試験データ取得日: {escape_html(data_date or '未記録')} | 論文データ取得日: {escape_html(paper_date)}<br>
+                生成日は医学情報を再確認した日ではありません。 |
                 <a href="updates.html">更新履歴を見る</a>
             </div>
 
@@ -536,6 +541,8 @@ def build_landing_page(site_metadata: dict[str, Any] | None = None) -> Path:
     """Write docs/public/index.html and return the path."""
     output_path = PROJECT_ROOT / "docs" / "public" / "index.html"
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    if site_metadata is None:
+        site_metadata = create_build_metadata()
     output_path.write_text(generate_html(site_metadata), encoding="utf-8")
     return output_path
 
