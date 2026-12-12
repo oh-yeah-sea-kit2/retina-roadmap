@@ -2,7 +2,7 @@
 
 ⚠️ **重要**: 本ページは医学的助言ではありません。治療に関する決定は必ず医師と相談してください。
 
-[トップページに戻る](index.html) | [AI予測結果](ai_predictions.html) | [現在の状況（事実）](current_status_facts.html)
+[トップページに戻る](index.html) | [シミュレーション結果](report.html) | [プログラムの現在の状況](updates.html)
 
 ---
 

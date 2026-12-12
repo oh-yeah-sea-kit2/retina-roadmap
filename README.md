@@ -13,7 +13,7 @@
 
 このプロジェクトは網膜色素変性症の患者さんにも利用しやすいよう、以下の配慮をしています：
 
-- **音声読み上げ対応版**: [accessible_summary.html](https://oh-yeah-sea-kit2.github.io/retina-roadmap/docs/accessible_summary.html)
+- **音声読み上げ対応版**: [accessible_summary.html](https://oh-yeah-sea-kit2.github.io/retina-roadmap/docs/public/accessible_summary.html)
 - スクリーンリーダー対応
 - ハイコントラストモード対応
 - キーボードナビゲーション対応
