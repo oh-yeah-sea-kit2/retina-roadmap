@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RP パーソナル治験マッチングレポート（遺伝子型: 未確定（これから遺伝子検査））</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --jp-bg: #1e3a8a;
+      --jp-text: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--accent);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    h2 { margin: 28px 0 12px; font-size: 1.25rem; border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin: 4px 0; }
+    .notice {
+      background: #fefce8;
+      border: 1px solid #ca8a04;
+      color: #713f12;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 16px 0 24px;
+      font-size: 0.93rem;
+    }
+    .alert-box {
+      background: #eff6ff;
+      border: 1px solid #1d4ed8;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0 24px;
+      font-size: 0.93rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.85rem; }
+    .kpi-val { font-size: 1.7rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: var(--text); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    a { color: var(--accent); text-decoration: underline; }
+    .sub { color: var(--muted); font-size: 0.84rem; }
+    .muted { color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .badge-recruiting { background: #166534; color: #ffffff; }
+    .badge-soon { background: #92400e; color: #ffffff; }
+    .badge-active { background: #334155; color: #ffffff; }
+    .badge-jp { background: var(--jp-bg); color: var(--jp-text); }
+    .badge-global { background: #0f766e; color: #ffffff; }
+    .badge-repurp { background: #6b21a8; color: #ffffff; }
+    .badge-neutral { background: #475569; color: #ffffff; }
+    .gene-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .gene-pill {
+      background: var(--accent-soft);
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>RP パーソナル治験マッチングレポート（国内＋海外主要センター対応）</h1>
+      <p class="meta">設定遺伝子型: <strong>未確定（これから遺伝子検査）</strong> / 地域フィルタ: <strong>全世界（日本＋米欧）</strong> / データ取得日時: 2026-12-01 14:57:00 / ClinicalTrials.gov 活動中試験総数: 121件</p>
+    </header>
+
+    <div class="notice">
+      <strong>重要な前提：</strong>このレポートは ClinicalTrials.gov API v2 と一次情報知識ベースから自動抽出した参考資料です。治験への参加可否・治療方針は必ず主治医および実施施設にご確認ください。
+    </div>
+
+    
+    
+        <section>
+          <h2>📋 次の受診でそのまま使える「遺伝子検査・治験相談メモ」</h2>
+          <p class="sub">遺伝子型がまだ分からない今は、以下をスマホ画面や紙で見せて主治医に相談するのが最速の第一歩です。</p>
+          <pre>網膜色素変性症の将来の治療・治験に備えたいです。
+1. 原因遺伝子を調べるため、網膜疾患パネル検査や遺伝カウンセリングを受けられる専門外来（大学病院・東京医療センター・神戸アイセンター等）へ紹介状をいただけますか。
+2. JRPRPなどの自然経過レジストリに登録できる施設はありますか。
+3. 国内で実施中の型不問試験（例：九州大学病院のピタバスタチンPLGAナノ粒子 NCT07774975 等）について、自分の現在の病期が対象になりうるか確認したいです。</pre>
+        </section>
+        
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">日本施設を含む活動中試験</div>
+        <div class="kpi-val">2件</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">米欧トップ眼科センター実施</div>
+        <div class="kpi-val">31件</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">型不問・A軸（進行抑制）</div>
+        <div class="kpi-val">12件</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">型不問・B軸（視覚再建）</div>
+        <div class="kpi-val">16件</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">既存薬・成分転用系の介入試験</div>
+        <div class="kpi-val">8件</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>🇯🇵 日本発・国内で優先注目すべきプログラム（知識ベース統合）</h2>
+      <div class="card-grid">
+        
+            <div class="card">
+              <div class="card-head">
+                <strong>MCO-010</strong>
+                <span class="badge badge-jp">型不問</span>
+              </div>
+              <p class="sub">Nanoscope Therapeutics / Phase 3 / B寄り/中間（光遺伝学による視覚再建）</p>
+              <p>日米で承認審査中（結果は2027年前半の可能性）</p>
+              <p class="sub">重度視機能低下後に、光への反応や移動能力の再建を狙う。根治ではなく、元の視力を完全に戻す治療ではない。</p>
+              <p><a href="https://www.ophthalmologytimes.com/view/mogenry-japan-priority-review-inherited-retinal-dystrophies" target="_blank" rel="noopener">一次ソースを確認</a></p>
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <strong>RV-001</strong>
+                <span class="badge badge-jp">型不問</span>
+              </div>
+              <p class="sub">Restore Vision / Keio University / Nagoya Institute of Technology / Phase 1/2 / B寄り/中間（日本発の光遺伝学）</p>
+              <p>国内Phase 1/2、初回ヒト中間結果発表済み</p>
+              <p class="sub">進行期RPで視覚再建を狙う日本発プログラム。根治ではなく、まだ早期データ。</p>
+              <p><a href="https://nanbyo-chiken.nibn.go.jp/detail/jRCT2033240611/" target="_blank" rel="noopener">一次ソースを確認</a></p>
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <strong>SENTAN-PVS-NP</strong>
+                <span class="badge badge-jp">型不問</span>
+              </div>
+              <p class="sub">SENTAN Pharma / Kyushu University / Phase 1 / A（神経保護・国内第1相）</p>
+              <p>国内第1相、募集開始前（2026年10月時点）</p>
+              <p class="sub">ピタバスタチンナノ粒子で進行抑制を狙う日本発候補。視力回復ではない。</p>
+              <p><a href="https://clinicaltrials.gov/study/NCT07774975" target="_blank" rel="noopener">一次ソースを確認</a></p>
+            </div>
+            
+            <div class="card">
+              <div class="card-head">
+                <strong>DSP-3077</strong>
+                <span class="badge badge-jp">型不問</span>
+              </div>
+              <p class="sub">Sumitomo Pharma America / Sumitomo Pharma / RACTHERA / Phase 1/2 / B（iPS細胞由来網膜シート）</p>
+              <p>最初の患者に移植を実施</p>
+              <p class="sub">失われた網膜細胞を補う再生医療。10〜20年スパンで見る治療。</p>
+              <p><a href="https://news.us.sumitomo-pharma.com/press-release-details/2026/Sumitomo-Pharma-America-Announces-that-its-Investigational-Therapy-DSP-3077-Has-Received-FDA-Orphan-Drug-Designation-for-the-Treatment-of-Retinitis-Pigmentosa/default.aspx" target="_blank" rel="noopener">一次ソースを確認</a></p>
+            </div>
+            
+      </div>
+    </section>
+
+    <section>
+      <h2>🇯🇵 ClinicalTrials.gov で日本施設が登録されている活動中試験（2件）</h2>
+      
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>試験ID / 状態</th>
+            <th>試験名・介入・実施者</th>
+            <th>フェーズ</th>
+            <th>目的軸 / 遺伝子</th>
+            <th>実施地域 / 国内施設</th>
+            <th>主要完了予定</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07774975" target="_blank" rel="noopener">NCT07774975</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-jp">日本施設あり</span> <span class="badge badge-repurp">既存薬/成分系</span> <strong>Safety Evaluation Study of Pitavastatin PLGA Nano-particle for Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: ULREA-PVS-NP / 実施者: Kyushu University</span>
+              </td>
+              <td>PHASE1</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Kyushu University Hospital (Fukuoka)<br><span class="sub">窓口: <a href="mailto:murakami.yusuke.407@m.kyushu-u.ac.jp">murakami.yusuke.407@m.kyushu-u.ac.jp</a></span></td>
+              <td>2028-01-31</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT05926583" target="_blank" rel="noopener">NCT05926583</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-jp">日本施設あり</span> <strong>A Study of AAV5-hRKp.RPGR for the Treatment of Japanese Participants With X-linked Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: AAV5-hRKp.RPGR, AAV5-hRKp.RPGR / 実施者: MeiraGTx Ocular UK Ltd</span>
+              </td>
+              <td>PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: RPGR</span></td>
+              <td>National Hospital Organization Tokyo Medical Center (Meguro-ku)</td>
+              <td>2027-06-30</td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+    
+    </section>
+
+    
+
+    <section>
+      <h2>🛡️ 型不問・A軸（進行を遅らせる／網膜保護）の活動中介入試験（上位25件 / 全12件）</h2>
+      <p class="sub">遺伝子型がまだ不明な段階でも対象になりうる「進行抑制・保護」系の試験です。</p>
+      
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>試験ID / 状態</th>
+            <th>試験名・介入・実施者</th>
+            <th>フェーズ</th>
+            <th>目的軸 / 遺伝子</th>
+            <th>実施地域 / 国内施設</th>
+            <th>主要完了予定</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07774975" target="_blank" rel="noopener">NCT07774975</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-jp">日本施設あり</span> <span class="badge badge-repurp">既存薬/成分系</span> <strong>Safety Evaluation Study of Pitavastatin PLGA Nano-particle for Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: ULREA-PVS-NP / 実施者: Kyushu University</span>
+              </td>
+              <td>PHASE1</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Kyushu University Hospital (Fukuoka)<br><span class="sub">窓口: <a href="mailto:murakami.yusuke.407@m.kyushu-u.ac.jp">murakami.yusuke.407@m.kyushu-u.ac.jp</a></span></td>
+              <td>2028-01-31</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07710196" target="_blank" rel="noopener">NCT07710196</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A 24-Month Trial of NPI-001 for the Preservation of Photoreceptors in Retinitis Pigmentosa Associated With Usher Syndrome</strong><br>
+                <span class="sub">介入: Placebo, NPI-001 / 実施者: Nacuity Pharmaceuticals, Inc.</span>
+              </td>
+              <td>PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Retina Foundation of the Southwest (Dallas, US)<br><span class="sub">窓口: <a href="mailto:info@nacuity.com">info@nacuity.com</a></span></td>
+              <td>2029-04</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06292650" target="_blank" rel="noopener">NCT06292650</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <strong>Safety and Efficacy Study of Novel Gene Therapy ZM-02 for Retinitis Pigmentosa Patients</strong><br>
+                <span class="sub">介入: ZM-02-L, ZM-02-H, ZM-02-S / 実施者: Augelux Therapeutics</span>
+              </td>
+              <td>EARLY_PHASE1</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>China<br><span class="sub">窓口: <a href="mailto:zmt@zmtherapeutics.com">zmt@zmtherapeutics.com</a></span></td>
+              <td>2027-12-25</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07082855" target="_blank" rel="noopener">NCT07082855</a><br>
+                <span class="badge badge-soon">募集開始前</span>
+              </td>
+              <td>
+                <span class="badge badge-repurp">既存薬/成分系</span> <strong>A Multicenter, Randomized, Double-Blind, Controlled Clinical Study of Minocycline for the Treatment of Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: Minocycline 100mg, Minocycline 200mg, Placebo / 実施者: Zhongshan Ophthalmic Center, Sun Yat-sen University</span>
+              </td>
+              <td>PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>China<br><span class="sub">窓口: <a href="mailto:liangdan@gzzoc.com">liangdan@gzzoc.com</a></span></td>
+              <td>2028-02-28</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07290530" target="_blank" rel="noopener">NCT07290530</a><br>
+                <span class="badge badge-soon">募集開始前</span>
+              </td>
+              <td>
+                <span class="badge badge-repurp">既存薬/成分系</span> <strong>24-Month Trial of NPI-001 for the Preservation of Photoreceptors in Retinitis Pigmentosa Associated With Usher Syndrome</strong><br>
+                <span class="sub">介入: N-acetylcysteine amide, Placebo / 実施者: Nacuity Pharmaceuticals, Inc.</span>
+              </td>
+              <td>PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>国情報なし</td>
+              <td>2029-07</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06565572" target="_blank" rel="noopener">NCT06565572</a><br>
+                <span class="badge badge-soon">招待制募集</span>
+              </td>
+              <td>
+                <strong>Antisense Oligonucleotide Treatment for PCARP Disease Due to Mutation in FLVCR1</strong><br>
+                <span class="sub">介入: nL-FLVC-001 / 実施者: University of Colorado, Denver</span>
+              </td>
+              <td>EARLY_PHASE1</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>United States</td>
+              <td>2024-08-21</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT04850118" target="_blank" rel="noopener">NCT04850118</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A Clinical Trial Evaluating the Safety and Efficacy of a Single Subretinal Injection of AGTC-501 in Participants With XLRP</strong><br>
+                <span class="sub">介入: rAAV2tYF-GRK1-hRPGRco, Control / 実施者: Beacon Therapeutics</span>
+              </td>
+              <td>PHASE2, PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Bascom Palmer Eye Institute (Miami, US)<br>Wilmer Eye Institute / Johns Hopkins (Baltimore, US)<br>Casey Eye Institute / OHSU (Portland, US)</td>
+              <td>2026-06-30</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT05537220" target="_blank" rel="noopener">NCT05537220</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <span class="badge badge-repurp">既存薬/成分系</span> <strong>Oral N-acetylcysteine for Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: N-acetylcysteine, Placebo / 実施者: Johns Hopkins University</span>
+              </td>
+              <td>PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Byers Eye Institute / Stanford (Palo Alto, US)<br>Bascom Palmer Eye Institute (Miami, US)<br>Wilmer Eye Institute / Johns Hopkins (Baltimore, US)</td>
+              <td>2029-05</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06388200" target="_blank" rel="noopener">NCT06388200</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A Phase 3 Study Of OCU400 Gene Therapy for the Treatment Of Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: Sub-Retinal Administration of OCU400-301 / 実施者: Ocugen</span>
+              </td>
+              <td>PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Bascom Palmer Eye Institute (Miami, US)<br>Retina Foundation of the Southwest (Dallas, US)</td>
+              <td>2027-02-12</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT05203939" target="_blank" rel="noopener">NCT05203939</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Study to Assess the Safety and Efficacy of OCU400 for Retinitis Pigmentosa and Leber Congenital Amaurosis</strong><br>
+                <span class="sub">介入: OCU400 Low Dose, OCU400 Med Dose, OCU400 High Dose / 実施者: Ocugen</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Bascom Palmer Eye Institute (Miami, US)<br>Casey Eye Institute / OHSU (Portland, US)<br>UPenn Scheie / Wills Eye (Philadelphia, US)</td>
+              <td>2027-03</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT05748873" target="_blank" rel="noopener">NCT05748873</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Promising ROd-cone DYstrophy Gene therapY</strong><br>
+                <span class="sub">介入: SPVN06 / 実施者: SparingVision</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Bascom Palmer Eye Institute (Miami, US)<br>Mass Eye and Ear / Harvard (Boston, US)<br>Casey Eye Institute / OHSU (Portland, US)</td>
+              <td>2027-02</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT03999021" target="_blank" rel="noopener">NCT03999021</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <span class="badge badge-repurp">既存薬/成分系</span> <strong>FIGHT-RP 1 Extension Study</strong><br>
+                <span class="sub">介入: NAC effervescent tablets / 実施者: Johns Hopkins University</span>
+              </td>
+              <td>PHASE1</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Wilmer Eye Institute / Johns Hopkins (Baltimore, US)</td>
+              <td>2029-12</td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+    
+    </section>
+
+    <section>
+      <h2>👁️ 型不問・B軸（視覚再建・再生）の活動中介入試験（上位20件 / 全16件）</h2>
+      <p class="sub">光遺伝学・iPS網膜シート・細胞治療・人工網膜など、重度低下後の視覚再建を狙う試験です。</p>
+      
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>試験ID / 状態</th>
+            <th>試験名・介入・実施者</th>
+            <th>フェーズ</th>
+            <th>目的軸 / 遺伝子</th>
+            <th>実施地域 / 国内施設</th>
+            <th>主要完了予定</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07901751" target="_blank" rel="noopener">NCT07901751</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <strong>Study to Evaluate the Efficacy of a Single Intravitreal Injection of RTx-015 in Participants With Retinitis Pigmentosa (PERCEPT)</strong><br>
+                <span class="sub">介入: RTx-015, Sham Control / 実施者: Ray Therapeutics, Inc.</span>
+              </td>
+              <td>PHASE2, PHASE3</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>United States<br><span class="sub">窓口: <a href="mailto:clinicaltrials@raytherapeutics.com">clinicaltrials@raytherapeutics.com</a></span></td>
+              <td>2028-10</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06242379" target="_blank" rel="noopener">NCT06242379</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <strong>Safety and Efficacy of Stem Cell Small Extracellular Vesicles in Patients With Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: GMP compliant-BM-MSC derived sEVs / 実施者: Mahidol University</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>Thailand<br><span class="sub">窓口: <a href="mailto:atchanee@hotmail.com">atchanee@hotmail.com</a></span></td>
+              <td>2027-05-31</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06789445" target="_blank" rel="noopener">NCT06789445</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A Study to Investigate the Safety of OpCT-001 in Adults Who Have Primary Photoreceptor Disease (CLARICO)</strong><br>
+                <span class="sub">介入: OpCT-001, OpCT-001 / 実施者: BlueRock Therapeutics</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>Bascom Palmer Eye Institute (Miami, US)<br>UPenn Scheie / Wills Eye (Philadelphia, US)<br>Retina Foundation of the Southwest (Dallas, US)<br><span class="sub">窓口: <a href="mailto:clinicaltrials@bluerocktx.com">clinicaltrials@bluerocktx.com</a></span></td>
+              <td>2029-10</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06891885" target="_blank" rel="noopener">NCT06891885</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A Study to Investigate the Safety of DSP-3077 After a Unilateral Eye Injection in Male and Female Participants 18 Years of Age or Older With Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: DSP-3077 Retinal Sheet Cohort 1, DSP-3077 Retinal Sheet Cohort 2, DSP-3077 Retinal Sheet Cohort 3 / 実施者: Sumitomo Pharma America, Inc.</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>Mass Eye and Ear / Harvard (Boston, US)</td>
+              <td>2028-10-31</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07807111" target="_blank" rel="noopener">NCT07807111</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Open-Label Study to Evaluate the Safety, Tolerability, and Efficacy of Gene Therapy (SPVN20) in Subjects With Rod-Cone Dystrophy</strong><br>
+                <span class="sub">介入: SPVN20 (high dose), SPVN20 (medium dose), SPVN20 (low dose) / 実施者: SparingVision</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>Ghent University Hospital (Ghent, BE)<br><span class="sub">窓口: <a href="mailto:info@sparingvision.com">info@sparingvision.com</a></span></td>
+              <td>2032-03</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT05147701" target="_blank" rel="noopener">NCT05147701</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <strong>Safety of Cultured Allogeneic Adult Umbilical Cord or Placental Derived Mesenchymal Stem Cell Exosomes for NAION</strong><br>
+                <span class="sub">介入: cultured allogeneic adult umbilical cord or placental derived mesenchymal stem cell exosomes / 実施者: The Foundation for Orthopaedics and Regenerative Medicine</span>
+              </td>
+              <td>PHASE1</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>Greece, United States<br><span class="sub">窓口: <a href="mailto:care@thepsci.com">care@thepsci.com</a></span></td>
+              <td>2028-01</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT03011541" target="_blank" rel="noopener">NCT03011541</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <strong>Stem Cell Ophthalmology Treatment Study II</strong><br>
+                <span class="sub">介入: Arm 1 / 実施者: MD Stem Cells</span>
+              </td>
+              <td>NA</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>Austria, United Arab Emirates, United States<br><span class="sub">窓口: <a href="mailto:stevenlevy@mdstemcells.com">stevenlevy@mdstemcells.com</a></span></td>
+              <td>2027-07-31</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT05909488" target="_blank" rel="noopener">NCT05909488</a><br>
+                <span class="badge badge-soon">募集開始前</span>
+              </td>
+              <td>
+                <strong>Role of UC-MSC and CM to Inhibit Vision Loss in Retinitis Pigmentosa Phase I/II</strong><br>
+                <span class="sub">介入: 1.5 x 10^6 UC-MSC + CM, 5 x 10^6 UC-MSC + CM / 実施者: PT. Prodia Stem Cell Indonesia</span>
+              </td>
+              <td>PHASE2, PHASE3</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>Indonesia<br><span class="sub">窓口: <a href="mailto:mb.sasongko@ugm.ac.id">mb.sasongko@ugm.ac.id</a></span></td>
+              <td>2027-07</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07282457" target="_blank" rel="noopener">NCT07282457</a><br>
+                <span class="badge badge-soon">募集開始前</span>
+              </td>
+              <td>
+                <strong>Prospective, Randomized, Sham-controlled, Dose-finding I/II Trial of Safety and Efficacy of Modified Optogenetic Gene Therapy (ZM-02 Injection)</strong><br>
+                <span class="sub">介入: ZM-02 (low dose), ZM-02 (high dose), ZM-02 (selected dose) / 実施者: Augelux Therapeutics</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>国情報なし<br><span class="sub">窓口: <a href="mailto:zmt@zmtherapeutics.com">zmt@zmtherapeutics.com</a></span></td>
+              <td>2029-12-25</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07960381" target="_blank" rel="noopener">NCT07960381</a><br>
+                <span class="badge badge-soon">募集開始前</span>
+              </td>
+              <td>
+                <strong>Early Feasibility Study of the HARP4K Retinal Prosthesis System in People With Advanced Retinal Degeneration.</strong><br>
+                <span class="sub">介入: Subretinal implantation of HARP4K retinal prosthesis / 実施者: Iridium Medical Technology Co., Ltd.</span>
+              </td>
+              <td>NA</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>国情報なし<br><span class="sub">窓口: <a href="mailto:mahi.muqit1@nhs.net">mahi.muqit1@nhs.net</a></span></td>
+              <td>2029-08-01</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT03326336" target="_blank" rel="noopener">NCT03326336</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Dose-escalation Study to Evaluate the Safety and Tolerability of GS030 in Subjects With Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: Gene therapy: GS030-DP AND Medical device: GS030-MD / 実施者: GenSight Biologics</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>Quinze-Vingts / Institut de la Vision (Paris, FR)<br>Moorfields Eye Hospital (London, UK)</td>
+              <td>2027-10-26</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT03963154" target="_blank" rel="noopener">NCT03963154</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Interventional Study of Implantation of hESC-derived RPE in Patients With RP Due to Monogenic Mutation</strong><br>
+                <span class="sub">介入: Human Embryonic Stem Cell Derived Retinal Pigment Epithelium (RPE) / 実施者: Centre d&#x27;Etude des Cellules Souches</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>Quinze-Vingts / Institut de la Vision (Paris, FR)</td>
+              <td>2023-06-22</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06912633" target="_blank" rel="noopener">NCT06912633</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <strong>Safety of a Single, Intravitreal Injection of 6.0M jCell (Famzeretcel) in Retinitis Pigmentosa (RP)</strong><br>
+                <span class="sub">介入: human retinal progenitor cells, Mock injection / 実施者: jCyte, Inc</span>
+              </td>
+              <td>PHASE2</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>United States</td>
+              <td>2026-12</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT01736059" target="_blank" rel="noopener">NCT01736059</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <strong>Clinical Trial of Autologous Intravitreal Bone-marrow CD34+ Stem Cells for Retinopathy</strong><br>
+                <span class="sub">介入: CD34+ bone marrow stem cells intravitreal / 実施者: University of California, Davis</span>
+              </td>
+              <td>PHASE1</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>United States</td>
+              <td>2026-10</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT03944239" target="_blank" rel="noopener">NCT03944239</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <strong>Safety and Efficacy of Subretinal Transplantation of Clinical Human Embryonic Stem Cell Derived Retinal Pigment Epitheliums in Treatment of Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: Retinal pigment epitheliums transplantation / 実施者: Qi Zhou</span>
+              </td>
+              <td>PHASE1</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>China</td>
+              <td>2026-12-31</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06460844" target="_blank" rel="noopener">NCT06460844</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <strong>Study to Evaluate Safety of RTx-015 Injection in Retinitis Pigmentosa or Choroideremia Patients (ENVISION)</strong><br>
+                <span class="sub">介入: RTx-015 / 実施者: Ray Therapeutics, Inc.</span>
+              </td>
+              <td>PHASE1</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>United States</td>
+              <td>2030-10</td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+    
+    </section>
+
+    <section>
+      <h2>💊 既存薬・成分転用（ドラッグ・リポジショニング）系の活動中介入試験（8件）</h2>
+      <p class="sub">5〜10年の時間軸で最も実用化が速くなりやすい既存薬・保護成分の試験です。</p>
+      
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>試験ID / 状態</th>
+            <th>試験名・介入・実施者</th>
+            <th>フェーズ</th>
+            <th>目的軸 / 遺伝子</th>
+            <th>実施地域 / 国内施設</th>
+            <th>主要完了予定</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07774975" target="_blank" rel="noopener">NCT07774975</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-jp">日本施設あり</span> <span class="badge badge-repurp">既存薬/成分系</span> <strong>Safety Evaluation Study of Pitavastatin PLGA Nano-particle for Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: ULREA-PVS-NP / 実施者: Kyushu University</span>
+              </td>
+              <td>PHASE1</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Kyushu University Hospital (Fukuoka)<br><span class="sub">窓口: <a href="mailto:murakami.yusuke.407@m.kyushu-u.ac.jp">murakami.yusuke.407@m.kyushu-u.ac.jp</a></span></td>
+              <td>2028-01-31</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06787482" target="_blank" rel="noopener">NCT06787482</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-repurp">既存薬/成分系</span> <strong>Evaluating a New Peptide Therapy for Retinal Diseases: AMD, Diabetic Retinopathy, and Dystrophies</strong><br>
+                <span class="sub">介入: ACE Retino / 実施者: Ace Cells Lab Limited</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>その他介入（デバイス・リハビリ等）<br><span class="sub">対象: 型不問</span></td>
+              <td>Egypt<br><span class="sub">窓口: <a href="mailto:dralaakarim@gmail.com">dralaakarim@gmail.com</a></span></td>
+              <td>2025-06</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07082855" target="_blank" rel="noopener">NCT07082855</a><br>
+                <span class="badge badge-soon">募集開始前</span>
+              </td>
+              <td>
+                <span class="badge badge-repurp">既存薬/成分系</span> <strong>A Multicenter, Randomized, Double-Blind, Controlled Clinical Study of Minocycline for the Treatment of Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: Minocycline 100mg, Minocycline 200mg, Placebo / 実施者: Zhongshan Ophthalmic Center, Sun Yat-sen University</span>
+              </td>
+              <td>PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>China<br><span class="sub">窓口: <a href="mailto:liangdan@gzzoc.com">liangdan@gzzoc.com</a></span></td>
+              <td>2028-02-28</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07290530" target="_blank" rel="noopener">NCT07290530</a><br>
+                <span class="badge badge-soon">募集開始前</span>
+              </td>
+              <td>
+                <span class="badge badge-repurp">既存薬/成分系</span> <strong>24-Month Trial of NPI-001 for the Preservation of Photoreceptors in Retinitis Pigmentosa Associated With Usher Syndrome</strong><br>
+                <span class="sub">介入: N-acetylcysteine amide, Placebo / 実施者: Nacuity Pharmaceuticals, Inc.</span>
+              </td>
+              <td>PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>国情報なし</td>
+              <td>2029-07</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT02018692" target="_blank" rel="noopener">NCT02018692</a><br>
+                <span class="badge badge-soon">募集開始前</span>
+              </td>
+              <td>
+                <span class="badge badge-repurp">既存薬/成分系</span> <strong>The Effect of Oral Administration of 9-cis Rich Powder of the Alga Dunaliella Bardawil on Visual Functions in Adolescent Patients With Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: Alga Dunaliella Bardawil powder, Placebo:Starch / 実施者: Sheba Medical Center</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>その他介入（デバイス・リハビリ等）<br><span class="sub">対象: 型不問</span></td>
+              <td>Israel<br><span class="sub">窓口: <a href="mailto:Ygal.Rotenstreich@sheba.health.gov.il">Ygal.Rotenstreich@sheba.health.gov.il</a></span></td>
+              <td>2028-12-31</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07509229" target="_blank" rel="noopener">NCT07509229</a><br>
+                <span class="badge badge-soon">招待制募集</span>
+              </td>
+              <td>
+                <span class="badge badge-repurp">既存薬/成分系</span> <strong>9-cis Beta-Carotene-Rich Extract of Dunaliella Alga in Retinitis Pigmentosa Patients</strong><br>
+                <span class="sub">介入: 9-cis beta-Carotene-rich extract of Dunaliella alga, Placebo Corn Oil / 実施者: Sheba Medical Center</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>その他介入（デバイス・リハビリ等）<br><span class="sub">対象: 型不問</span></td>
+              <td>Israel</td>
+              <td>2028-11-30</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT05537220" target="_blank" rel="noopener">NCT05537220</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <span class="badge badge-repurp">既存薬/成分系</span> <strong>Oral N-acetylcysteine for Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: N-acetylcysteine, Placebo / 実施者: Johns Hopkins University</span>
+              </td>
+              <td>PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Byers Eye Institute / Stanford (Palo Alto, US)<br>Bascom Palmer Eye Institute (Miami, US)<br>Wilmer Eye Institute / Johns Hopkins (Baltimore, US)</td>
+              <td>2029-05</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT03999021" target="_blank" rel="noopener">NCT03999021</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <span class="badge badge-repurp">既存薬/成分系</span> <strong>FIGHT-RP 1 Extension Study</strong><br>
+                <span class="sub">介入: NAC effervescent tablets / 実施者: Johns Hopkins University</span>
+              </td>
+              <td>PHASE1</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Wilmer Eye Institute / Johns Hopkins (Baltimore, US)</td>
+              <td>2029-12</td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+    
+    </section>
+
+    <section>
+      <h2>✈️ 米国・欧州の主要眼科センターで実施中の介入試験（上位25件 / 全31件）</h2>
+      <p class="sub">Bascom Palmer、Mass Eye and Ear、Johns Hopkins Wilmer、UPenn/Wills Eye、Moorfields、Oxford、Quinze-Vingts等の世界トップ拠点で進行中の試験です。自費渡航・国際セカンドオピニオンや治験相談の有力先になります。</p>
+      
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>試験ID / 状態</th>
+            <th>試験名・介入・実施者</th>
+            <th>フェーズ</th>
+            <th>目的軸 / 遺伝子</th>
+            <th>実施地域 / 国内施設</th>
+            <th>主要完了予定</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06789445" target="_blank" rel="noopener">NCT06789445</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A Study to Investigate the Safety of OpCT-001 in Adults Who Have Primary Photoreceptor Disease (CLARICO)</strong><br>
+                <span class="sub">介入: OpCT-001, OpCT-001 / 実施者: BlueRock Therapeutics</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>Bascom Palmer Eye Institute (Miami, US)<br>UPenn Scheie / Wills Eye (Philadelphia, US)<br>Retina Foundation of the Southwest (Dallas, US)<br><span class="sub">窓口: <a href="mailto:clinicaltrials@bluerocktx.com">clinicaltrials@bluerocktx.com</a></span></td>
+              <td>2029-10</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07408232" target="_blank" rel="noopener">NCT07408232</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A Phase 1/2 Study in Healthy Volunteers and Participants With Autosomal Dominant Retinitis Pigmentosa (RHO-adRP)</strong><br>
+                <span class="sub">介入: Phase 1b/2: Cohort 1 - OCT-980 Tablet, Phase 1b/2: Cohort 2 - OCT-980 Tablet, Phase 1b/2: Cohort 3 - OCT-980 Tablet / 実施者: Octant, Inc.</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>その他介入（デバイス・リハビリ等）<br><span class="sub">対象: RHO</span></td>
+              <td>Casey Eye Institute / OHSU (Portland, US)<br>Retina Foundation of the Southwest (Dallas, US)<br><span class="sub">窓口: <a href="mailto:adrpclinicaltrials@octant.bio">adrpclinicaltrials@octant.bio</a></span></td>
+              <td>2028-11-01</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07710196" target="_blank" rel="noopener">NCT07710196</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A 24-Month Trial of NPI-001 for the Preservation of Photoreceptors in Retinitis Pigmentosa Associated With Usher Syndrome</strong><br>
+                <span class="sub">介入: Placebo, NPI-001 / 実施者: Nacuity Pharmaceuticals, Inc.</span>
+              </td>
+              <td>PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Retina Foundation of the Southwest (Dallas, US)<br><span class="sub">窓口: <a href="mailto:info@nacuity.com">info@nacuity.com</a></span></td>
+              <td>2029-04</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06891885" target="_blank" rel="noopener">NCT06891885</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A Study to Investigate the Safety of DSP-3077 After a Unilateral Eye Injection in Male and Female Participants 18 Years of Age or Older With Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: DSP-3077 Retinal Sheet Cohort 1, DSP-3077 Retinal Sheet Cohort 2, DSP-3077 Retinal Sheet Cohort 3 / 実施者: Sumitomo Pharma America, Inc.</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>Mass Eye and Ear / Harvard (Boston, US)</td>
+              <td>2028-10-31</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07807111" target="_blank" rel="noopener">NCT07807111</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Open-Label Study to Evaluate the Safety, Tolerability, and Efficacy of Gene Therapy (SPVN20) in Subjects With Rod-Cone Dystrophy</strong><br>
+                <span class="sub">介入: SPVN20 (high dose), SPVN20 (medium dose), SPVN20 (low dose) / 実施者: SparingVision</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>Ghent University Hospital (Ghent, BE)<br><span class="sub">窓口: <a href="mailto:info@sparingvision.com">info@sparingvision.com</a></span></td>
+              <td>2032-03</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT03635645" target="_blank" rel="noopener">NCT03635645</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Experimental and Clinical Studies of Retinal Stimulation</strong><br>
+                <span class="sub">介入: New visual processing unit (VPU) with asymmetric waveforms, New VPU with bipolar stimulation / 実施者: University of Michigan</span>
+              </td>
+              <td>NA</td>
+              <td>その他介入（デバイス・リハビリ等）<br><span class="sub">対象: 型不問</span></td>
+              <td>Kellogg Eye Center / U-Mich (Ann Arbor, US)<br><span class="sub">窓口: <a href="mailto:weiland@umich.edu">weiland@umich.edu</a></span></td>
+              <td>2023-10-30</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT04129021" target="_blank" rel="noopener">NCT04129021</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>High Resolution, High-speed Multimodal Ophthalmic Imaging</strong><br>
+                <span class="sub">介入: High-resolution retinal imaging through adaptive optics, High-resolution retinal imaging through holographic systems / 実施者: Centre Hospitalier National d&#x27;Ophtalmologie des Quinze-Vingts</span>
+              </td>
+              <td>NA</td>
+              <td>その他介入（デバイス・リハビリ等）<br><span class="sub">対象: 型不問</span></td>
+              <td>Quinze-Vingts / Institut de la Vision (Paris, FR)<br><span class="sub">窓口: <a href="mailto:nbrouk@15-20.fr">nbrouk@15-20.fr</a></span></td>
+              <td>2027-07</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06291935" target="_blank" rel="noopener">NCT06291935</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Safety and Tolerability of Intravitreal Administration of VG901 in Patients With Retinitis Pigmentosa Due to Mutations in the CNGA1 Gene</strong><br>
+                <span class="sub">介入: VG901 / 実施者: VeonGen Therapeutics GmbH</span>
+              </td>
+              <td>PHASE1</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: CNGA1</span></td>
+              <td>University Eye Hospital Tübingen (DE)<br><span class="sub">窓口: <a href="mailto:andrea.rindtorff@med.uni-tuebingen.de">andrea.rindtorff@med.uni-tuebingen.de</a></span></td>
+              <td>2026-04</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07292987" target="_blank" rel="noopener">NCT07292987</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Implementation and Evaluation of a Post-Diagnostic Announcement Protocol at the CRMR RefeRet, Quinze-Vingts Hospital</strong><br>
+                <span class="sub">介入: Enhanced post-diagnostic support, Usual Care / 実施者: Centre Hospitalier National d&#x27;Ophtalmologie des Quinze-Vingts</span>
+              </td>
+              <td>NA</td>
+              <td>その他介入（デバイス・リハビリ等）<br><span class="sub">対象: 型不問</span></td>
+              <td>Quinze-Vingts / Institut de la Vision (Paris, FR)<br><span class="sub">窓口: <a href="mailto:isabelle.audo@inserm.fr">isabelle.audo@inserm.fr</a></span></td>
+              <td>2028-01</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07854899" target="_blank" rel="noopener">NCT07854899</a><br>
+                <span class="badge badge-recruiting">募集中</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Natural History Study of Advanced RCD</strong><br>
+                <span class="sub">介入: Eye examinations, Questionnaire / 実施者: SparingVision</span>
+              </td>
+              <td>NA</td>
+              <td>その他介入（デバイス・リハビリ等）<br><span class="sub">対象: 型不問</span></td>
+              <td>Ghent University Hospital (Ghent, BE)<br><span class="sub">窓口: <a href="mailto:info@sparingvision.com">info@sparingvision.com</a></span></td>
+              <td>2028-09</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06275620" target="_blank" rel="noopener">NCT06275620</a><br>
+                <span class="badge badge-soon">招待制募集</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A Study Comparing Two Doses of AGTC-501 in Male Participants With X-linked Retinitis Pigmentosa Caused by RPGR Mutations (DAWN)</strong><br>
+                <span class="sub">介入: AGTC-501 (high dose and standard corticosteroid regimen), AGTC-501 (low dose and standard corticosteroid regimen), AGTC-501 (high dose and modified corticosteroid regimen) / 実施者: Beacon Therapeutics</span>
+              </td>
+              <td>PHASE2</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: RPGR</span></td>
+              <td>Bascom Palmer Eye Institute (Miami, US)<br>Casey Eye Institute / OHSU (Portland, US)<br>Retina Foundation of the Southwest (Dallas, US)</td>
+              <td>2025-11</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06627179" target="_blank" rel="noopener">NCT06627179</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Study to Evaluate Ultevursen in Subjects With Retinitis Pigmentosa (RP) Due to Mutations in Exon 13 of the USH2A Gene</strong><br>
+                <span class="sub">介入: Intravitreal Injection of Ultevursen, No intervention, will not receive any active study intervention / 実施者: Laboratoires Thea</span>
+              </td>
+              <td>PHASE2</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: USH2A</span></td>
+              <td>Bascom Palmer Eye Institute (Miami, US)<br>Mass Eye and Ear / Harvard (Boston, US)<br>Kellogg Eye Center / U-Mich (Ann Arbor, US)</td>
+              <td>2028-07</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT05537220" target="_blank" rel="noopener">NCT05537220</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <span class="badge badge-repurp">既存薬/成分系</span> <strong>Oral N-acetylcysteine for Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: N-acetylcysteine, Placebo / 実施者: Johns Hopkins University</span>
+              </td>
+              <td>PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Byers Eye Institute / Stanford (Palo Alto, US)<br>Bascom Palmer Eye Institute (Miami, US)<br>Wilmer Eye Institute / Johns Hopkins (Baltimore, US)</td>
+              <td>2029-05</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT04850118" target="_blank" rel="noopener">NCT04850118</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A Clinical Trial Evaluating the Safety and Efficacy of a Single Subretinal Injection of AGTC-501 in Participants With XLRP</strong><br>
+                <span class="sub">介入: rAAV2tYF-GRK1-hRPGRco, Control / 実施者: Beacon Therapeutics</span>
+              </td>
+              <td>PHASE2, PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Bascom Palmer Eye Institute (Miami, US)<br>Wilmer Eye Institute / Johns Hopkins (Baltimore, US)<br>Casey Eye Institute / OHSU (Portland, US)</td>
+              <td>2026-06-30</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT04794101" target="_blank" rel="noopener">NCT04794101</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Follow-up Gene Therapy Trial for the Treatment of X-linked Retinitis Pigmentosa Associated With Variants in the RPGR Gene</strong><br>
+                <span class="sub">介入: Genetic: AAV5-hRKp.RPGR Intermediate Dose, Genetic: AAV5-hRKp.RPGR Low Dose / 実施者: MeiraGTx Ocular UK Ltd</span>
+              </td>
+              <td>PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: RPGR</span></td>
+              <td>Byers Eye Institute / Stanford (Palo Alto, US)<br>Mass Eye and Ear / Harvard (Boston, US)<br>Ghent University Hospital (Ghent, BE)</td>
+              <td>2029-09-20</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT04517149" target="_blank" rel="noopener">NCT04517149</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>4D-125 in Patients With X-Linked Retinitis Pigmentosa (XLRP)</strong><br>
+                <span class="sub">介入: 4D-125 IVT Injection, Observational / 実施者: 4D Molecular Therapeutics</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: RPGR</span></td>
+              <td>Kellogg Eye Center / U-Mich (Ann Arbor, US)<br>Columbia / Harkness Eye Institute (New York, US)<br>Casey Eye Institute / OHSU (Portland, US)</td>
+              <td>2026-06</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT05203939" target="_blank" rel="noopener">NCT05203939</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Study to Assess the Safety and Efficacy of OCU400 for Retinitis Pigmentosa and Leber Congenital Amaurosis</strong><br>
+                <span class="sub">介入: OCU400 Low Dose, OCU400 Med Dose, OCU400 High Dose / 実施者: Ocugen</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Bascom Palmer Eye Institute (Miami, US)<br>Casey Eye Institute / OHSU (Portland, US)<br>UPenn Scheie / Wills Eye (Philadelphia, US)</td>
+              <td>2027-03</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT05748873" target="_blank" rel="noopener">NCT05748873</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Promising ROd-cone DYstrophy Gene therapY</strong><br>
+                <span class="sub">介入: SPVN06 / 実施者: SparingVision</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Bascom Palmer Eye Institute (Miami, US)<br>Mass Eye and Ear / Harvard (Boston, US)<br>Casey Eye Institute / OHSU (Portland, US)</td>
+              <td>2027-02</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06852963" target="_blank" rel="noopener">NCT06852963</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A Repeat-Dose, Open-Label, Two Arm Safety and Efficacy Study of Two Doses of VP-001 Administered Intravitreally in Participants With Confirmed PRPF31 Mutation-Associated Retinal Dystrophy, Including Participants Previously Treated With VP001</strong><br>
+                <span class="sub">介入: VP-001 / 実施者: PYC Therapeutics</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: PRPF31</span></td>
+              <td>Bascom Palmer Eye Institute (Miami, US)<br>Kellogg Eye Center / U-Mich (Ann Arbor, US)<br>Casey Eye Institute / OHSU (Portland, US)</td>
+              <td>2028-03-08</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06646289" target="_blank" rel="noopener">NCT06646289</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A Follow-on Study for Second-Eye Treatment for Participants Previously Treated With Gene Therapy for X-Linked Retinitis Pigmentosa (XLRP)</strong><br>
+                <span class="sub">介入: AAV5-hRKp.RPGR, No intervention (Follow-Up assessment) / 実施者: MeiraGTx Ocular UK Ltd</span>
+              </td>
+              <td>PHASE2</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: RPGR</span></td>
+              <td>Mass Eye and Ear / Harvard (Boston, US)<br>Kellogg Eye Center / U-Mich (Ann Arbor, US)<br>Moorfields Eye Hospital (London, UK)</td>
+              <td>2030-10-24</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT07174726" target="_blank" rel="noopener">NCT07174726</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A Phase 2 Open-label Study to Evaluate the Safety of Laruparetigene Zovaparvovec Administered Bilaterally in Male Participants With X-Linked Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: Adeno-associated virus vector expressing a human RPGR gene / 実施者: Beacon Therapeutics</span>
+              </td>
+              <td>PHASE2</td>
+              <td>その他介入（デバイス・リハビリ等）<br><span class="sub">対象: RPGR</span></td>
+              <td>Bascom Palmer Eye Institute (Miami, US)<br>Casey Eye Institute / OHSU (Portland, US)<br>Retina Foundation of the Southwest (Dallas, US)</td>
+              <td>2029-12-31</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT06388200" target="_blank" rel="noopener">NCT06388200</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A Phase 3 Study Of OCU400 Gene Therapy for the Treatment Of Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: Sub-Retinal Administration of OCU400-301 / 実施者: Ocugen</span>
+              </td>
+              <td>PHASE3</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: 型不問</span></td>
+              <td>Bascom Palmer Eye Institute (Miami, US)<br>Retina Foundation of the Southwest (Dallas, US)</td>
+              <td>2027-02-12</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT03316560" target="_blank" rel="noopener">NCT03316560</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Safety and Efficacy of rAAV2tYF-GRK1-RPGR in Subjects With X-linked Retinitis Pigmentosa Caused by RPGR Mutations</strong><br>
+                <span class="sub">介入: rAAV2tYF-GRK1-RPGR / 実施者: Beacon Therapeutics</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>A軸（進行抑制・保護）<br><span class="sub">対象: RPGR</span></td>
+              <td>Casey Eye Institute / OHSU (Portland, US)<br>Retina Foundation of the Southwest (Dallas, US)</td>
+              <td>2023-11-09</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT03326336" target="_blank" rel="noopener">NCT03326336</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>Dose-escalation Study to Evaluate the Safety and Tolerability of GS030 in Subjects With Retinitis Pigmentosa</strong><br>
+                <span class="sub">介入: Gene therapy: GS030-DP AND Medical device: GS030-MD / 実施者: GenSight Biologics</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>B軸（視覚再建・再生）<br><span class="sub">対象: 型不問</span></td>
+              <td>Quinze-Vingts / Institut de la Vision (Paris, FR)<br>Moorfields Eye Hospital (London, UK)</td>
+              <td>2027-10-26</td>
+            </tr>
+            
+            <tr>
+              <td>
+                <a href="https://clinicaltrials.gov/study/NCT04123626" target="_blank" rel="noopener">NCT04123626</a><br>
+                <span class="badge badge-active">実施中（募集終了）</span>
+              </td>
+              <td>
+                <span class="badge badge-global">米欧トップ施設</span> <strong>A Study to Evaluate the Safety and Tolerability of QR-1123 in Subjects With Autosomal Dominant Retinitis Pigmentosa Due to the P23H Mutation in the RHO Gene</strong><br>
+                <span class="sub">介入: QR-1123, Sham procedure / 実施者: ProQR Therapeutics</span>
+              </td>
+              <td>PHASE1, PHASE2</td>
+              <td>その他介入（デバイス・リハビリ等）<br><span class="sub">対象: RHO</span></td>
+              <td>Casey Eye Institute / OHSU (Portland, US)<br>Retina Foundation of the Southwest (Dallas, US)</td>
+              <td>2022-06-07</td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+    
+    </section>
+
+    <section>
+      <h2>🌍 海外主要眼科センターの国際患者窓口（International Patient Services）</h2>
+      <p class="sub">海外で正規の承認治療・セカンドオピニオン・治験相談を自費で受ける場合の正規窓口です（未承認の商業クリニックではなく、大学病院・国立拠点を使用してください）。</p>
+      <div class="card-grid">
+        <div class="card"><div class="card-head"><strong>Bascom Palmer Eye Institute (Miami, US)</strong><span class="badge badge-global">US</span></div><p><a href="https://umiamihealth.org/bascom-palmer-eye-institute/patient-care/international-patients" target="_blank" rel="noopener">公式窓口を開く</a></p></div><div class="card"><div class="card-head"><strong>Mass Eye and Ear / Harvard (Boston, US)</strong><span class="badge badge-global">US</span></div><p><a href="https://masseyeandear.org/patients/international" target="_blank" rel="noopener">公式窓口を開く</a></p></div><div class="card"><div class="card-head"><strong>Wilmer Eye Institute / Johns Hopkins (Baltimore, US)</strong><span class="badge badge-global">US</span></div><p><a href="https://www.hopkinsmedicine.org/international" target="_blank" rel="noopener">公式窓口を開く</a></p></div><div class="card"><div class="card-head"><strong>UPenn Scheie / Wills Eye (Philadelphia, US)</strong><span class="badge badge-global">US</span></div><p><a href="https://www.pennmedicine.org/for-patients-and-visitors/for-international-patients" target="_blank" rel="noopener">公式窓口を開く</a></p></div><div class="card"><div class="card-head"><strong>Casey Eye Institute / OHSU (Portland, US)</strong><span class="badge badge-global">US</span></div><p><a href="https://www.ohsu.edu/casey-eye-institute" target="_blank" rel="noopener">公式窓口を開く</a></p></div><div class="card"><div class="card-head"><strong>Kellogg Eye Center / U-Mich (Ann Arbor, US)</strong><span class="badge badge-global">US</span></div><p><a href="https://www.umkelloggeye.org/" target="_blank" rel="noopener">公式窓口を開く</a></p></div><div class="card"><div class="card-head"><strong>Columbia / Harkness Eye Institute (New York, US)</strong><span class="badge badge-global">US</span></div><p><a href="https://www.vagelos.columbia.edu/departments-centers/ophthalmology" target="_blank" rel="noopener">公式窓口を開く</a></p></div><div class="card"><div class="card-head"><strong>Byers Eye Institute / Stanford (Palo Alto, US)</strong><span class="badge badge-global">US</span></div><p><a href="https://stanfordhealthcare.org/for-patients-visitors/international-services.html" target="_blank" rel="noopener">公式窓口を開く</a></p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>✉️ 海外施設へそのまま送れる「英語問い合わせ・医療サマリー雛形」</h2>
+      <p class="sub">テキスト版は <code>results/overseas_inquiry_template_en.txt</code> にも保存されています。日本の主治医に英文紹介状・OCT・視野・遺伝子検査結果を揃えてもらい、この雛形で国際窓口へ連絡します。</p>
+      <pre>====================================================================
+ENGLISH INQUIRY &amp; MEDICAL SUMMARY TEMPLATE FOR OVERSEAS EYE CENTERS
+(For International Patient Services / Inherited Retinal Disease Clinic)
+====================================================================
+
+[Subject Line]
+International Self-Pay Patient Inquiry: Retinitis Pigmentosa (RP) — Consultation / Clinical Trial &amp; Approved Therapy Evaluation
+
+[Email Body]
+Dear International Patient Services / Inherited Retinal Disease (IRD) Team,
+
+My name is [Your Full Name], a [Age]-year-old patient from Japan diagnosed with Retinitis Pigmentosa (RP).
+I am writing to inquire about scheduling an international consultation (self-pay) to evaluate my eligibility for:
+  1. Currently approved or upcoming gene/optogenetic/pharmacological therapies, and/or
+  2. Active clinical trials conducted at your institution (e.g., NCT06789445, NCT07408232, NCT07710196, NCT06891885, NCT07807111).
+
+I am prepared to travel internationally and cover medical/travel expenses as a self-pay patient if I meet the medical eligibility criteria.
+
+--- Patient Clinical Summary ---
+- Diagnosis: Retinitis Pigmentosa (diagnosed in [Year])
+- Genetic Testing Status: Scheduled / in progress in Japan (currently seeking gene-agnostic options and international evaluation)
+- Family History: [None / Autosomal dominant / Autosomal recessive / X-linked / Unknown]
+- Current Visual Acuity (BCVA): Right Eye [e.g., 20/40 (0.5)], Left Eye [e.g., 20/40 (0.5)]
+- Visual Field: [e.g., Goldmann / Humphrey — central ~XX degrees remaining]
+- Macular OCT (Ellipsoid Zone width / Cystoid Macular Edema): [Available / CME present or absent]
+- Full-field ERG: [Severely reduced / Non-recordable / Date]
+- Current Medications &amp; Ocular History: [None / Cataract surgery / etc.]
+
+--- Available Medical Records (Ready to Share in English / DICOM / PDF) ---
+[ ] Genetic testing report (panel / WES) with variant nomenclature (HGVS)
+[ ] Recent macular OCT scans (images + thickness / EZ width)
+[ ] Visual field test results (Humphrey / Goldmann)
+[ ] Fundus photographs &amp; Fundus Autofluorescence (FAF)
+[ ] Referral summary from my ophthalmologist in Japan
+
+--- Questions ---
+1. Could you advise on the process and requirements to initiate an International Patient medical record review or second opinion with your IRD specialist team?
+2. Based on my profile, are there any active trials or upcoming approved therapies (including gene-agnostic neuroprotective or optogenetic approaches) for which I should be screened?
+3. Could you provide an estimated cost range for an initial international evaluation (and, if applicable, self-pay treatment pathways)?
+
+Thank you very much for your time and assistance. I look forward to your guidance on the next steps.
+
+Sincerely,
+[Your Full Name]
+Location: Japan (Time Zone: JST / UTC+9)
+Email: [Your Email]
+Phone: [+81-XX-XXXX-XXXX]
+</pre>
+    </section>
+
+    <section>
+      <h2>🧠 次世代・最終セーフティネット監視：Neuralink Blindsight（脳インプラント視覚再建）</h2>
+      <p class="sub">眼球や視神経をバイパスして脳の視覚野を直接刺激する次世代デバイス（初期はドット絵状の低解像度から開始予定）。ClinicalTrials.gov で Neuralink の視覚系ヒト試験が登録されたら自動検知します。</p>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-head">
+          <strong>Neuralink Blindsight</strong>
+          <span class="badge badge-soon">FDA画期的医療機器指定済 / ヒト試験開始待ち</span>
+        </div>
+        <p class="sub">ClinicalTrials.gov 視覚系ヒト試験の登録数: <strong>0件</strong>（未登録の間は当局認可待ち。登録され次第、下の表に自動表示されます）</p>
+        <p><a href="https://neuralink.com/patient-registry/" target="_blank" rel="noopener">Neuralink 公式 Patient Registry（将来の治験候補登録）</a></p>
+      </div>
+      <p class="muted">現在 ClinicalTrials.gov 上に Neuralink の視覚再建（Blindsight）ヒト臨床試験はまだ登録されていません。</p>
+    </section>
+
+    <section>
+      <h2>🧬 遺伝子検査が重要な理由：現在アクティブな遺伝子特異的試験の分布</h2>
+      <p class="sub">遺伝子検査で原因遺伝子が判明したら、以下のコマンドを実行するだけで該当試験が最上位に抽出されます（地域フィルタも併用可能）。</p>
+      <div class="gene-pills"><span class="gene-pill">RPGR: 9件</span><span class="gene-pill">RHO: 5件</span><span class="gene-pill">PDE6A: 2件</span><span class="gene-pill">USH2A: 2件</span><span class="gene-pill">CNGA1: 1件</span><span class="gene-pill">MYO7A: 1件</span><span class="gene-pill">PDE6B: 1件</span><span class="gene-pill">PRPF31: 1件</span><span class="gene-pill">RP2: 1件</span><span class="gene-pill">RPE65: 1件</span></div>
+      <pre>uv run --with requests python src/analysis/trial_matcher.py --gene EYS
+uv run --with requests python src/analysis/trial_matcher.py --gene USH2A --region global-centers
+uv run --with requests python src/analysis/trial_matcher.py --gene unknown --region us</pre>
+    </section>
+  </div>
+</body>
+</html>

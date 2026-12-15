@@ -1,0 +1,2812 @@
+{
+  "gene": "unknown",
+  "region": "all",
+  "fetched_at": "2026-12-01 14:57:00",
+  "total_active_studies": 121,
+  "kb_japan_highlights": [
+    {
+      "program_id": "MCO-010",
+      "company": "Nanoscope Therapeutics",
+      "phase": "Phase 3",
+      "status": "FDA BLA accepted (Sep 2026); Japan PMDA NDA accepted with priority review (Oct 1, 2026) - decisions possible in H1 2027",
+      "axis": "B寄り/中間（光遺伝学による視覚再建）",
+      "genotype_scope": "型不問",
+      "summary": "重度視機能低下後に、光への反応や移動能力の再建を狙う。根治ではなく、元の視力を完全に戻す治療ではない。",
+      "milestone": "日米で承認審査中（結果は2027年前半の可能性）",
+      "url": "https://www.ophthalmologytimes.com/view/mogenry-japan-priority-review-inherited-retinal-dystrophies"
+    },
+    {
+      "program_id": "RV-001",
+      "company": "Restore Vision / Keio University / Nagoya Institute of Technology",
+      "phase": "Phase 1/2",
+      "status": "Recruiting in Japan - first patient dosed; interim first-in-human results presented May 2026",
+      "axis": "B寄り/中間（日本発の光遺伝学）",
+      "genotype_scope": "型不問",
+      "summary": "進行期RPで視覚再建を狙う日本発プログラム。根治ではなく、まだ早期データ。",
+      "milestone": "国内Phase 1/2、初回ヒト中間結果発表済み",
+      "url": "https://nanbyo-chiken.nibn.go.jp/detail/jRCT2033240611/"
+    },
+    {
+      "program_id": "SENTAN-PVS-NP",
+      "company": "SENTAN Pharma / Kyushu University",
+      "phase": "Phase 1",
+      "status": "Domestic investigator-initiated Phase 1 registered (jRCT / NCT07774975) - not yet recruiting as of Oct 2, 2026",
+      "axis": "A（神経保護・国内第1相）",
+      "genotype_scope": "型不問",
+      "summary": "ピタバスタチンナノ粒子で進行抑制を狙う日本発候補。視力回復ではない。",
+      "milestone": "国内第1相、募集開始前（2026年10月時点）",
+      "url": "https://clinicaltrials.gov/study/NCT07774975"
+    },
+    {
+      "program_id": "DSP-3077",
+      "company": "Sumitomo Pharma America / Sumitomo Pharma / RACTHERA",
+      "phase": "Phase 1/2",
+      "status": "Phase 1/2a - first patient treated (Aug 2026); FDA Orphan Drug Designation",
+      "axis": "B（iPS細胞由来網膜シート）",
+      "genotype_scope": "型不問",
+      "summary": "失われた網膜細胞を補う再生医療。10〜20年スパンで見る治療。",
+      "milestone": "最初の患者に移植を実施",
+      "url": "https://news.us.sumitomo-pharma.com/press-release-details/2026/Sumitomo-Pharma-America-Announces-that-its-Investigational-Therapy-DSP-3077-Has-Received-FDA-Orphan-Drug-Designation-for-the-Treatment-of-Retinitis-Pigmentosa/default.aspx"
+    }
+  ],
+  "bci_visual_watch": {
+    "program": "Neuralink Blindsight",
+    "ct_gov_registered_count": 0,
+    "trials": [],
+    "registry_url": "https://neuralink.com/patient-registry/"
+  },
+  "diff": {
+    "has_baseline": false,
+    "new_count": 0,
+    "status_changed_count": 0,
+    "status_changed": []
+  },
+  "summary": {
+    "japan_trials": 2,
+    "global_center_trials": 31,
+    "gene_specific_matches": 0,
+    "agnostic_slow": 12,
+    "agnostic_restore": 16,
+    "repurposing_trials": 8
+  },
+  "matched": {
+    "japan_trials": [
+      {
+        "nct_id": "NCT07774975",
+        "url": "https://clinicaltrials.gov/study/NCT07774975",
+        "title": "Safety Evaluation Study of Pitavastatin PLGA Nano-particle for Retinitis Pigmentosa",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1",
+        "sponsor": "Kyushu University",
+        "interventions": [
+          "ULREA-PVS-NP"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": true,
+        "countries": [
+          "Japan"
+        ],
+        "in_japan": true,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [
+          "Kyushu University Hospital (Fukuoka)"
+        ],
+        "top_global_centers": [],
+        "contact_email": "murakami.yusuke.407@m.kyushu-u.ac.jp",
+        "contact_name": "Yusuke Murakami, MD, PhD",
+        "min_age": "18 Years",
+        "max_age": "70 Years",
+        "primary_completion": "2028-01-31",
+        "last_update": "2026-10-07",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT05926583",
+        "url": "https://clinicaltrials.gov/study/NCT05926583",
+        "title": "A Study of AAV5-hRKp.RPGR for the Treatment of Japanese Participants With X-linked Retinitis Pigmentosa",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE3",
+        "sponsor": "MeiraGTx Ocular UK Ltd",
+        "interventions": [
+          "AAV5-hRKp.RPGR",
+          "AAV5-hRKp.RPGR"
+        ],
+        "intervention_types": [
+          "GENETIC"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "RPGR"
+        ],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "Japan"
+        ],
+        "in_japan": true,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [
+          "National Hospital Organization Tokyo Medical Center (Meguro-ku)"
+        ],
+        "top_global_centers": [],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "5 Years",
+        "max_age": "",
+        "primary_completion": "2027-06-30",
+        "last_update": "2026-09-25",
+        "source": "ClinicalTrials.gov"
+      }
+    ],
+    "global_center_trials": [
+      {
+        "nct_id": "NCT06789445",
+        "url": "https://clinicaltrials.gov/study/NCT06789445",
+        "title": "A Study to Investigate the Safety of OpCT-001 in Adults Who Have Primary Photoreceptor Disease (CLARICO)",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "BlueRock Therapeutics",
+        "interventions": [
+          "OpCT-001",
+          "OpCT-001"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "UPenn Scheie / Wills Eye (Philadelphia, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "clinicaltrials@bluerocktx.com",
+        "contact_name": "Patient Engagement",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2029-10",
+        "last_update": "2026-11-20",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07408232",
+        "url": "https://clinicaltrials.gov/study/NCT07408232",
+        "title": "A Phase 1/2 Study in Healthy Volunteers and Participants With Autosomal Dominant Retinitis Pigmentosa (RHO-adRP)",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "Octant, Inc.",
+        "interventions": [
+          "Phase 1b/2: Cohort 1 - OCT-980 Tablet",
+          "Phase 1b/2: Cohort 2 - OCT-980 Tablet",
+          "Phase 1b/2: Cohort 3 - OCT-980 Tablet",
+          "Phase 1b/2: Cohort 4 - OCT-980 Tablet",
+          "Phase 1b/2: Cohort 5 - OCT-980 Tablet"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "RHO"
+        ],
+        "axis": "その他介入（デバイス・リハビリ等）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "adrpclinicaltrials@octant.bio",
+        "contact_name": "Octant adRP Clinical Operations",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2028-11-01",
+        "last_update": "2026-09-24",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07710196",
+        "url": "https://clinicaltrials.gov/study/NCT07710196",
+        "title": "A 24-Month Trial of NPI-001 for the Preservation of Photoreceptors in Retinitis Pigmentosa Associated With Usher Syndrome",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE3",
+        "sponsor": "Nacuity Pharmaceuticals, Inc.",
+        "interventions": [
+          "Placebo",
+          "NPI-001"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "info@nacuity.com",
+        "contact_name": "Nacuity Pharmaceuticals",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2029-04",
+        "last_update": "2026-11-10",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06891885",
+        "url": "https://clinicaltrials.gov/study/NCT06891885",
+        "title": "A Study to Investigate the Safety of DSP-3077 After a Unilateral Eye Injection in Male and Female Participants 18 Years of Age or Older With Retinitis Pigmentosa",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "Sumitomo Pharma America, Inc.",
+        "interventions": [
+          "DSP-3077 Retinal Sheet Cohort 1",
+          "DSP-3077 Retinal Sheet Cohort 2",
+          "DSP-3077 Retinal Sheet Cohort 3"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Mass Eye and Ear / Harvard (Boston, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2028-10-31",
+        "last_update": "2026-11-20",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07807111",
+        "url": "https://clinicaltrials.gov/study/NCT07807111",
+        "title": "Open-Label Study to Evaluate the Safety, Tolerability, and Efficacy of Gene Therapy (SPVN20) in Subjects With Rod-Cone Dystrophy",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "SparingVision",
+        "interventions": [
+          "SPVN20 (high dose)",
+          "SPVN20 (medium dose)",
+          "SPVN20 (low dose)"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "Belgium",
+          "France",
+          "Ireland"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Ghent University Hospital (Ghent, BE)"
+        ],
+        "contact_email": "info@sparingvision.com",
+        "contact_name": "Medical Director",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2032-03",
+        "last_update": "2026-09-08",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT03635645",
+        "url": "https://clinicaltrials.gov/study/NCT03635645",
+        "title": "Experimental and Clinical Studies of Retinal Stimulation",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "NA",
+        "sponsor": "University of Michigan",
+        "interventions": [
+          "New visual processing unit (VPU) with asymmetric waveforms",
+          "New VPU with bipolar stimulation"
+        ],
+        "intervention_types": [
+          "DEVICE"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "その他介入（デバイス・リハビリ等）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Kellogg Eye Center / U-Mich (Ann Arbor, US)"
+        ],
+        "contact_email": "weiland@umich.edu",
+        "contact_name": "James Weiland",
+        "min_age": "25 Years",
+        "max_age": "89 Years",
+        "primary_completion": "2023-10-30",
+        "last_update": "2022-12-14",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT04129021",
+        "url": "https://clinicaltrials.gov/study/NCT04129021",
+        "title": "High Resolution, High-speed Multimodal Ophthalmic Imaging",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "NA",
+        "sponsor": "Centre Hospitalier National d'Ophtalmologie des Quinze-Vingts",
+        "interventions": [
+          "High-resolution retinal imaging through adaptive optics",
+          "High-resolution retinal imaging through holographic systems"
+        ],
+        "intervention_types": [
+          "DEVICE"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "その他介入（デバイス・リハビリ等）",
+        "is_repurposing": false,
+        "countries": [
+          "France"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Quinze-Vingts / Institut de la Vision (Paris, FR)"
+        ],
+        "contact_email": "nbrouk@15-20.fr",
+        "contact_name": "Nabil BROUK",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2027-07",
+        "last_update": "2025-11-18",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06291935",
+        "url": "https://clinicaltrials.gov/study/NCT06291935",
+        "title": "Safety and Tolerability of Intravitreal Administration of VG901 in Patients With Retinitis Pigmentosa Due to Mutations in the CNGA1 Gene",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1",
+        "sponsor": "VeonGen Therapeutics GmbH",
+        "interventions": [
+          "VG901"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "CNGA1"
+        ],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "Germany"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "University Eye Hospital Tübingen (DE)"
+        ],
+        "contact_email": "andrea.rindtorff@med.uni-tuebingen.de",
+        "contact_name": "Andrea Rindtorff",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2026-04",
+        "last_update": "2025-03-28",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07292987",
+        "url": "https://clinicaltrials.gov/study/NCT07292987",
+        "title": "Implementation and Evaluation of a Post-Diagnostic Announcement Protocol at the CRMR RefeRet, Quinze-Vingts Hospital",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "NA",
+        "sponsor": "Centre Hospitalier National d'Ophtalmologie des Quinze-Vingts",
+        "interventions": [
+          "Enhanced post-diagnostic support",
+          "Usual Care"
+        ],
+        "intervention_types": [
+          "BEHAVIORAL"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "その他介入（デバイス・リハビリ等）",
+        "is_repurposing": false,
+        "countries": [
+          "France"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Quinze-Vingts / Institut de la Vision (Paris, FR)"
+        ],
+        "contact_email": "isabelle.audo@inserm.fr",
+        "contact_name": "Isabelle AUDO, Pr",
+        "min_age": "18 Years",
+        "max_age": "65 Years",
+        "primary_completion": "2028-01",
+        "last_update": "2026-02-10",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07854899",
+        "url": "https://clinicaltrials.gov/study/NCT07854899",
+        "title": "Natural History Study of Advanced RCD",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "NA",
+        "sponsor": "SparingVision",
+        "interventions": [
+          "Eye examinations",
+          "Questionnaire"
+        ],
+        "intervention_types": [
+          "OTHER"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "その他介入（デバイス・リハビリ等）",
+        "is_repurposing": false,
+        "countries": [
+          "Belgium",
+          "France",
+          "Ireland"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Ghent University Hospital (Ghent, BE)"
+        ],
+        "contact_email": "info@sparingvision.com",
+        "contact_name": "SparingVision",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2028-09",
+        "last_update": "2026-10-08",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06275620",
+        "url": "https://clinicaltrials.gov/study/NCT06275620",
+        "title": "A Study Comparing Two Doses of AGTC-501 in Male Participants With X-linked Retinitis Pigmentosa Caused by RPGR Mutations (DAWN)",
+        "status": "ENROLLING_BY_INVITATION",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE2",
+        "sponsor": "Beacon Therapeutics",
+        "interventions": [
+          "AGTC-501 (high dose and standard corticosteroid regimen)",
+          "AGTC-501 (low dose and standard corticosteroid regimen)",
+          "AGTC-501 (high dose and modified corticosteroid regimen)"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "RPGR"
+        ],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "12 Years",
+        "max_age": "",
+        "primary_completion": "2025-11",
+        "last_update": "2024-10-30",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06627179",
+        "url": "https://clinicaltrials.gov/study/NCT06627179",
+        "title": "Study to Evaluate Ultevursen in Subjects With Retinitis Pigmentosa (RP) Due to Mutations in Exon 13 of the USH2A Gene",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE2",
+        "sponsor": "Laboratoires Thea",
+        "interventions": [
+          "Intravitreal Injection of Ultevursen",
+          "No intervention, will not receive any active study intervention"
+        ],
+        "intervention_types": [
+          "DRUG",
+          "OTHER"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "USH2A"
+        ],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "Belgium",
+          "Brazil",
+          "Canada",
+          "Denmark",
+          "France",
+          "Germany",
+          "Italy",
+          "Netherlands",
+          "United Kingdom",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Mass Eye and Ear / Harvard (Boston, US)",
+          "Kellogg Eye Center / U-Mich (Ann Arbor, US)",
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "UPenn Scheie / Wills Eye (Philadelphia, US)",
+          "Retina Foundation of the Southwest (Dallas, US)",
+          "Ghent University Hospital (Ghent, BE)",
+          "University Eye Hospital Tübingen (DE)",
+          "Radboud University Medical Center (Nijmegen, NL)",
+          "Oxford Eye Hospital (Oxford, UK)",
+          "Moorfields Eye Hospital (London, UK)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "8 Years",
+        "max_age": "",
+        "primary_completion": "2028-07",
+        "last_update": "2026-07-09",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT05537220",
+        "url": "https://clinicaltrials.gov/study/NCT05537220",
+        "title": "Oral N-acetylcysteine for Retinitis Pigmentosa",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE3",
+        "sponsor": "Johns Hopkins University",
+        "interventions": [
+          "N-acetylcysteine",
+          "Placebo"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": true,
+        "countries": [
+          "Austria",
+          "Canada",
+          "Germany",
+          "Netherlands",
+          "Switzerland",
+          "United Kingdom",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Byers Eye Institute / Stanford (Palo Alto, US)",
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Wilmer Eye Institute / Johns Hopkins (Baltimore, US)",
+          "Kellogg Eye Center / U-Mich (Ann Arbor, US)",
+          "UPenn Scheie / Wills Eye (Philadelphia, US)",
+          "Retina Foundation of the Southwest (Dallas, US)",
+          "University Eye Hospital Tübingen (DE)",
+          "Radboud University Medical Center (Nijmegen, NL)",
+          "Moorfields Eye Hospital (London, UK)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "65 Years",
+        "primary_completion": "2029-05",
+        "last_update": "2026-06-15",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT04850118",
+        "url": "https://clinicaltrials.gov/study/NCT04850118",
+        "title": "A Clinical Trial Evaluating the Safety and Efficacy of a Single Subretinal Injection of AGTC-501 in Participants With XLRP",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE2, PHASE3",
+        "sponsor": "Beacon Therapeutics",
+        "interventions": [
+          "rAAV2tYF-GRK1-hRPGRco",
+          "Control"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL",
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "Australia",
+          "Canada",
+          "United Kingdom",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Wilmer Eye Institute / Johns Hopkins (Baltimore, US)",
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "UPenn Scheie / Wills Eye (Philadelphia, US)",
+          "Retina Foundation of the Southwest (Dallas, US)",
+          "Moorfields Eye Hospital (London, UK)",
+          "Oxford Eye Hospital (Oxford, UK)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "12 Years",
+        "max_age": "50 Years",
+        "primary_completion": "2026-06-30",
+        "last_update": "2026-04-07",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT04794101",
+        "url": "https://clinicaltrials.gov/study/NCT04794101",
+        "title": "Follow-up Gene Therapy Trial for the Treatment of X-linked Retinitis Pigmentosa Associated With Variants in the RPGR Gene",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE3",
+        "sponsor": "MeiraGTx Ocular UK Ltd",
+        "interventions": [
+          "Genetic: AAV5-hRKp.RPGR Intermediate Dose",
+          "Genetic: AAV5-hRKp.RPGR Low Dose"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "RPGR"
+        ],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "Belgium",
+          "Canada",
+          "Denmark",
+          "France",
+          "Israel",
+          "Italy",
+          "Netherlands",
+          "Spain",
+          "Switzerland",
+          "United Kingdom",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Byers Eye Institute / Stanford (Palo Alto, US)",
+          "Mass Eye and Ear / Harvard (Boston, US)",
+          "Ghent University Hospital (Ghent, BE)",
+          "Quinze-Vingts / Institut de la Vision (Paris, FR)",
+          "Radboud University Medical Center (Nijmegen, NL)",
+          "Moorfields Eye Hospital (London, UK)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "3 Years",
+        "max_age": "",
+        "primary_completion": "2029-09-20",
+        "last_update": "2026-09-25",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT04517149",
+        "url": "https://clinicaltrials.gov/study/NCT04517149",
+        "title": "4D-125 in Patients With X-Linked Retinitis Pigmentosa (XLRP)",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "4D Molecular Therapeutics",
+        "interventions": [
+          "4D-125 IVT Injection",
+          "Observational"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL",
+          "OTHER"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "RPGR"
+        ],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Kellogg Eye Center / U-Mich (Ann Arbor, US)",
+          "Columbia / Harkness Eye Institute (New York, US)",
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "12 Years",
+        "max_age": "",
+        "primary_completion": "2026-06",
+        "last_update": "2025-03-21",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT05203939",
+        "url": "https://clinicaltrials.gov/study/NCT05203939",
+        "title": "Study to Assess the Safety and Efficacy of OCU400 for Retinitis Pigmentosa and Leber Congenital Amaurosis",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "Ocugen",
+        "interventions": [
+          "OCU400 Low Dose",
+          "OCU400 Med Dose",
+          "OCU400 High Dose",
+          "OCU400 Second Eye Dosing"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "UPenn Scheie / Wills Eye (Philadelphia, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "6 Years",
+        "max_age": "",
+        "primary_completion": "2027-03",
+        "last_update": "2026-07-31",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT05748873",
+        "url": "https://clinicaltrials.gov/study/NCT05748873",
+        "title": "Promising ROd-cone DYstrophy Gene therapY",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "SparingVision",
+        "interventions": [
+          "SPVN06"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "France",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Mass Eye and Ear / Harvard (Boston, US)",
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2027-02",
+        "last_update": "2026-05-15",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06852963",
+        "url": "https://clinicaltrials.gov/study/NCT06852963",
+        "title": "A Repeat-Dose, Open-Label, Two Arm Safety and Efficacy Study of Two Doses of VP-001 Administered Intravitreally in Participants With Confirmed PRPF31 Mutation-Associated Retinal Dystrophy, Including Participants Previously Treated With VP001",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "PYC Therapeutics",
+        "interventions": [
+          "VP-001"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "PRPF31"
+        ],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Kellogg Eye Center / U-Mich (Ann Arbor, US)",
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2028-03-08",
+        "last_update": "2026-05-29",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06646289",
+        "url": "https://clinicaltrials.gov/study/NCT06646289",
+        "title": "A Follow-on Study for Second-Eye Treatment for Participants Previously Treated With Gene Therapy for X-Linked Retinitis Pigmentosa (XLRP)",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE2",
+        "sponsor": "MeiraGTx Ocular UK Ltd",
+        "interventions": [
+          "AAV5-hRKp.RPGR",
+          "No intervention (Follow-Up assessment)"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL",
+          "OTHER"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "RPGR"
+        ],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "United Kingdom",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Mass Eye and Ear / Harvard (Boston, US)",
+          "Kellogg Eye Center / U-Mich (Ann Arbor, US)",
+          "Moorfields Eye Hospital (London, UK)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "5 Years",
+        "max_age": "",
+        "primary_completion": "2030-10-24",
+        "last_update": "2026-09-25",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07174726",
+        "url": "https://clinicaltrials.gov/study/NCT07174726",
+        "title": "A Phase 2 Open-label Study to Evaluate the Safety of Laruparetigene Zovaparvovec Administered Bilaterally in Male Participants With X-Linked Retinitis Pigmentosa",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE2",
+        "sponsor": "Beacon Therapeutics",
+        "interventions": [
+          "Adeno-associated virus vector expressing a human RPGR gene"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "RPGR"
+        ],
+        "axis": "その他介入（デバイス・リハビリ等）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "12 Years",
+        "max_age": "50 Years",
+        "primary_completion": "2029-12-31",
+        "last_update": "2026-06-25",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06388200",
+        "url": "https://clinicaltrials.gov/study/NCT06388200",
+        "title": "A Phase 3 Study Of OCU400 Gene Therapy for the Treatment Of Retinitis Pigmentosa",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE3",
+        "sponsor": "Ocugen",
+        "interventions": [
+          "Sub-Retinal Administration of OCU400-301"
+        ],
+        "intervention_types": [
+          "GENETIC"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "Canada",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "3 Years",
+        "max_age": "",
+        "primary_completion": "2027-02-12",
+        "last_update": "2026-07-31",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT03316560",
+        "url": "https://clinicaltrials.gov/study/NCT03316560",
+        "title": "Safety and Efficacy of rAAV2tYF-GRK1-RPGR in Subjects With X-linked Retinitis Pigmentosa Caused by RPGR Mutations",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "Beacon Therapeutics",
+        "interventions": [
+          "rAAV2tYF-GRK1-RPGR"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "RPGR"
+        ],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "6 Years",
+        "max_age": "50 Years",
+        "primary_completion": "2023-11-09",
+        "last_update": "2024-05-20",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT03326336",
+        "url": "https://clinicaltrials.gov/study/NCT03326336",
+        "title": "Dose-escalation Study to Evaluate the Safety and Tolerability of GS030 in Subjects With Retinitis Pigmentosa",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "GenSight Biologics",
+        "interventions": [
+          "Gene therapy: GS030-DP AND Medical device: GS030-MD"
+        ],
+        "intervention_types": [
+          "COMBINATION_PRODUCT"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "France",
+          "United Kingdom",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Quinze-Vingts / Institut de la Vision (Paris, FR)",
+          "Moorfields Eye Hospital (London, UK)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "75 Years",
+        "primary_completion": "2027-10-26",
+        "last_update": "2026-03-02",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT04123626",
+        "url": "https://clinicaltrials.gov/study/NCT04123626",
+        "title": "A Study to Evaluate the Safety and Tolerability of QR-1123 in Subjects With Autosomal Dominant Retinitis Pigmentosa Due to the P23H Mutation in the RHO Gene",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "ProQR Therapeutics",
+        "interventions": [
+          "QR-1123",
+          "Sham procedure"
+        ],
+        "intervention_types": [
+          "DRUG",
+          "OTHER"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "RHO"
+        ],
+        "axis": "その他介入（デバイス・リハビリ等）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2022-06-07",
+        "last_update": "2022-05-06",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06333249",
+        "url": "https://clinicaltrials.gov/study/NCT06333249",
+        "title": "A Study Comparing Two Doses of AGTC-501 in Male Subjects With X-linked Retinitis Pigmentosa Caused by RPGR Mutations (SKYLINE)",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE2",
+        "sponsor": "Beacon Therapeutics",
+        "interventions": [
+          "rAAV2tYF-GRK1-RPGR"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "RPGR"
+        ],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "8 Years",
+        "max_age": "50 Years",
+        "primary_completion": "2023-04-11",
+        "last_update": "2024-08-12",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT02065011",
+        "url": "https://clinicaltrials.gov/study/NCT02065011",
+        "title": "A Study to Determine the Long-Term Safety, Tolerability and Biological Activity of SAR421869 in Patients With Usher Syndrome Type 1B",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE2",
+        "sponsor": "Sanofi",
+        "interventions": [
+          "Blood draw for the laboratory assessment"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "その他介入（デバイス・リハビリ等）",
+        "is_repurposing": false,
+        "countries": [
+          "France",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Casey Eye Institute / OHSU (Portland, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2031-06-13",
+        "last_update": "2026-01-13",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT03963154",
+        "url": "https://clinicaltrials.gov/study/NCT03963154",
+        "title": "Interventional Study of Implantation of hESC-derived RPE in Patients With RP Due to Monogenic Mutation",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "Centre d'Etude des Cellules Souches",
+        "interventions": [
+          "Human Embryonic Stem Cell Derived Retinal Pigment Epithelium (RPE)"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "France"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Quinze-Vingts / Institut de la Vision (Paris, FR)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "65 Years",
+        "primary_completion": "2023-06-22",
+        "last_update": "2023-11-28",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT04611503",
+        "url": "https://clinicaltrials.gov/study/NCT04611503",
+        "title": "PDE6A Gene Therapy for Retinitis Pigmentosa",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "STZ eyetrial",
+        "interventions": [
+          "subretinal injection of rAAV.hPDE6A"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "PDE6A"
+        ],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "Germany"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "University Eye Hospital Tübingen (DE)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2027-07",
+        "last_update": "2024-04-18",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06591793",
+        "url": "https://clinicaltrials.gov/study/NCT06591793",
+        "title": "Study of Subretinally Injected AAVB-081 in Patients With Usher Syndrome Type IB (USH1B) Retinitis Pigmentosa",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "AAVantgarde Bio Srl",
+        "interventions": [
+          "AAVB-081"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_specific",
+        "target_genes": [
+          "MYO7A"
+        ],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "Italy",
+          "United Kingdom"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Moorfields Eye Hospital (London, UK)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "60 Years",
+        "primary_completion": "2031-01",
+        "last_update": "2026-11-18",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT03999021",
+        "url": "https://clinicaltrials.gov/study/NCT03999021",
+        "title": "FIGHT-RP 1 Extension Study",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1",
+        "sponsor": "Johns Hopkins University",
+        "interventions": [
+          "NAC effervescent tablets"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": true,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Wilmer Eye Institute / Johns Hopkins (Baltimore, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2029-12",
+        "last_update": "2026-08-07",
+        "source": "ClinicalTrials.gov"
+      }
+    ],
+    "gene_specific_matches": [],
+    "agnostic_slow": [
+      {
+        "nct_id": "NCT07774975",
+        "url": "https://clinicaltrials.gov/study/NCT07774975",
+        "title": "Safety Evaluation Study of Pitavastatin PLGA Nano-particle for Retinitis Pigmentosa",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1",
+        "sponsor": "Kyushu University",
+        "interventions": [
+          "ULREA-PVS-NP"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": true,
+        "countries": [
+          "Japan"
+        ],
+        "in_japan": true,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [
+          "Kyushu University Hospital (Fukuoka)"
+        ],
+        "top_global_centers": [],
+        "contact_email": "murakami.yusuke.407@m.kyushu-u.ac.jp",
+        "contact_name": "Yusuke Murakami, MD, PhD",
+        "min_age": "18 Years",
+        "max_age": "70 Years",
+        "primary_completion": "2028-01-31",
+        "last_update": "2026-10-07",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07710196",
+        "url": "https://clinicaltrials.gov/study/NCT07710196",
+        "title": "A 24-Month Trial of NPI-001 for the Preservation of Photoreceptors in Retinitis Pigmentosa Associated With Usher Syndrome",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE3",
+        "sponsor": "Nacuity Pharmaceuticals, Inc.",
+        "interventions": [
+          "Placebo",
+          "NPI-001"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "info@nacuity.com",
+        "contact_name": "Nacuity Pharmaceuticals",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2029-04",
+        "last_update": "2026-11-10",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06292650",
+        "url": "https://clinicaltrials.gov/study/NCT06292650",
+        "title": "Safety and Efficacy Study of Novel Gene Therapy ZM-02 for Retinitis Pigmentosa Patients",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "EARLY_PHASE1",
+        "sponsor": "Augelux Therapeutics",
+        "interventions": [
+          "ZM-02-L",
+          "ZM-02-H",
+          "ZM-02-S"
+        ],
+        "intervention_types": [
+          "DRUG",
+          "PROCEDURE"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "China"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "zmt@zmtherapeutics.com",
+        "contact_name": "Windy Zhou",
+        "min_age": "18 Years",
+        "max_age": "65 Years",
+        "primary_completion": "2027-12-25",
+        "last_update": "2026-03-31",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07082855",
+        "url": "https://clinicaltrials.gov/study/NCT07082855",
+        "title": "A Multicenter, Randomized, Double-Blind, Controlled Clinical Study of Minocycline for the Treatment of Retinitis Pigmentosa",
+        "status": "NOT_YET_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE3",
+        "sponsor": "Zhongshan Ophthalmic Center, Sun Yat-sen University",
+        "interventions": [
+          "Minocycline 100mg",
+          "Minocycline 200mg",
+          "Placebo"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": true,
+        "countries": [
+          "China"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "liangdan@gzzoc.com",
+        "contact_name": "Dan Liang, Professor",
+        "min_age": "18 Years",
+        "max_age": "60 Years",
+        "primary_completion": "2028-02-28",
+        "last_update": "2025-07-24",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07290530",
+        "url": "https://clinicaltrials.gov/study/NCT07290530",
+        "title": "24-Month Trial of NPI-001 for the Preservation of Photoreceptors in Retinitis Pigmentosa Associated With Usher Syndrome",
+        "status": "NOT_YET_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE3",
+        "sponsor": "Nacuity Pharmaceuticals, Inc.",
+        "interventions": [
+          "N-acetylcysteine amide",
+          "Placebo"
+        ],
+        "intervention_types": [
+          "DRUG",
+          "OTHER"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": true,
+        "countries": [],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2029-07",
+        "last_update": "2026-07-01",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06565572",
+        "url": "https://clinicaltrials.gov/study/NCT06565572",
+        "title": "Antisense Oligonucleotide Treatment for PCARP Disease Due to Mutation in FLVCR1",
+        "status": "ENROLLING_BY_INVITATION",
+        "study_type": "INTERVENTIONAL",
+        "phase": "EARLY_PHASE1",
+        "sponsor": "University of Colorado, Denver",
+        "interventions": [
+          "nL-FLVC-001"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "",
+        "max_age": "",
+        "primary_completion": "2024-08-21",
+        "last_update": "2026-05-19",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT04850118",
+        "url": "https://clinicaltrials.gov/study/NCT04850118",
+        "title": "A Clinical Trial Evaluating the Safety and Efficacy of a Single Subretinal Injection of AGTC-501 in Participants With XLRP",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE2, PHASE3",
+        "sponsor": "Beacon Therapeutics",
+        "interventions": [
+          "rAAV2tYF-GRK1-hRPGRco",
+          "Control"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL",
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "Australia",
+          "Canada",
+          "United Kingdom",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Wilmer Eye Institute / Johns Hopkins (Baltimore, US)",
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "UPenn Scheie / Wills Eye (Philadelphia, US)",
+          "Retina Foundation of the Southwest (Dallas, US)",
+          "Moorfields Eye Hospital (London, UK)",
+          "Oxford Eye Hospital (Oxford, UK)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "12 Years",
+        "max_age": "50 Years",
+        "primary_completion": "2026-06-30",
+        "last_update": "2026-04-07",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT05537220",
+        "url": "https://clinicaltrials.gov/study/NCT05537220",
+        "title": "Oral N-acetylcysteine for Retinitis Pigmentosa",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE3",
+        "sponsor": "Johns Hopkins University",
+        "interventions": [
+          "N-acetylcysteine",
+          "Placebo"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": true,
+        "countries": [
+          "Austria",
+          "Canada",
+          "Germany",
+          "Netherlands",
+          "Switzerland",
+          "United Kingdom",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Byers Eye Institute / Stanford (Palo Alto, US)",
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Wilmer Eye Institute / Johns Hopkins (Baltimore, US)",
+          "Kellogg Eye Center / U-Mich (Ann Arbor, US)",
+          "UPenn Scheie / Wills Eye (Philadelphia, US)",
+          "Retina Foundation of the Southwest (Dallas, US)",
+          "University Eye Hospital Tübingen (DE)",
+          "Radboud University Medical Center (Nijmegen, NL)",
+          "Moorfields Eye Hospital (London, UK)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "65 Years",
+        "primary_completion": "2029-05",
+        "last_update": "2026-06-15",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06388200",
+        "url": "https://clinicaltrials.gov/study/NCT06388200",
+        "title": "A Phase 3 Study Of OCU400 Gene Therapy for the Treatment Of Retinitis Pigmentosa",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE3",
+        "sponsor": "Ocugen",
+        "interventions": [
+          "Sub-Retinal Administration of OCU400-301"
+        ],
+        "intervention_types": [
+          "GENETIC"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "Canada",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "3 Years",
+        "max_age": "",
+        "primary_completion": "2027-02-12",
+        "last_update": "2026-07-31",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT05203939",
+        "url": "https://clinicaltrials.gov/study/NCT05203939",
+        "title": "Study to Assess the Safety and Efficacy of OCU400 for Retinitis Pigmentosa and Leber Congenital Amaurosis",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "Ocugen",
+        "interventions": [
+          "OCU400 Low Dose",
+          "OCU400 Med Dose",
+          "OCU400 High Dose",
+          "OCU400 Second Eye Dosing"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "UPenn Scheie / Wills Eye (Philadelphia, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "6 Years",
+        "max_age": "",
+        "primary_completion": "2027-03",
+        "last_update": "2026-07-31",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT05748873",
+        "url": "https://clinicaltrials.gov/study/NCT05748873",
+        "title": "Promising ROd-cone DYstrophy Gene therapY",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "SparingVision",
+        "interventions": [
+          "SPVN06"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": false,
+        "countries": [
+          "France",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Mass Eye and Ear / Harvard (Boston, US)",
+          "Casey Eye Institute / OHSU (Portland, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2027-02",
+        "last_update": "2026-05-15",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT03999021",
+        "url": "https://clinicaltrials.gov/study/NCT03999021",
+        "title": "FIGHT-RP 1 Extension Study",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1",
+        "sponsor": "Johns Hopkins University",
+        "interventions": [
+          "NAC effervescent tablets"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": true,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Wilmer Eye Institute / Johns Hopkins (Baltimore, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2029-12",
+        "last_update": "2026-08-07",
+        "source": "ClinicalTrials.gov"
+      }
+    ],
+    "agnostic_restore": [
+      {
+        "nct_id": "NCT07901751",
+        "url": "https://clinicaltrials.gov/study/NCT07901751",
+        "title": "Study to Evaluate the Efficacy of a Single Intravitreal Injection of RTx-015 in Participants With Retinitis Pigmentosa (PERCEPT)",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE2, PHASE3",
+        "sponsor": "Ray Therapeutics, Inc.",
+        "interventions": [
+          "RTx-015",
+          "Sham Control"
+        ],
+        "intervention_types": [
+          "DRUG",
+          "OTHER"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "clinicaltrials@raytherapeutics.com",
+        "contact_name": "Executive Medical Director",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2028-10",
+        "last_update": "2026-10-28",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06242379",
+        "url": "https://clinicaltrials.gov/study/NCT06242379",
+        "title": "Safety and Efficacy of Stem Cell Small Extracellular Vesicles in Patients With Retinitis Pigmentosa",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "Mahidol University",
+        "interventions": [
+          "GMP compliant-BM-MSC derived sEVs"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "Thailand"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "atchanee@hotmail.com",
+        "contact_name": "Laongsri Atchaneeyasakul, Professor",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2027-05-31",
+        "last_update": "2026-11-12",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06789445",
+        "url": "https://clinicaltrials.gov/study/NCT06789445",
+        "title": "A Study to Investigate the Safety of OpCT-001 in Adults Who Have Primary Photoreceptor Disease (CLARICO)",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "BlueRock Therapeutics",
+        "interventions": [
+          "OpCT-001",
+          "OpCT-001"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "UPenn Scheie / Wills Eye (Philadelphia, US)",
+          "Retina Foundation of the Southwest (Dallas, US)"
+        ],
+        "contact_email": "clinicaltrials@bluerocktx.com",
+        "contact_name": "Patient Engagement",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2029-10",
+        "last_update": "2026-11-20",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06891885",
+        "url": "https://clinicaltrials.gov/study/NCT06891885",
+        "title": "A Study to Investigate the Safety of DSP-3077 After a Unilateral Eye Injection in Male and Female Participants 18 Years of Age or Older With Retinitis Pigmentosa",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "Sumitomo Pharma America, Inc.",
+        "interventions": [
+          "DSP-3077 Retinal Sheet Cohort 1",
+          "DSP-3077 Retinal Sheet Cohort 2",
+          "DSP-3077 Retinal Sheet Cohort 3"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Mass Eye and Ear / Harvard (Boston, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2028-10-31",
+        "last_update": "2026-11-20",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07807111",
+        "url": "https://clinicaltrials.gov/study/NCT07807111",
+        "title": "Open-Label Study to Evaluate the Safety, Tolerability, and Efficacy of Gene Therapy (SPVN20) in Subjects With Rod-Cone Dystrophy",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "SparingVision",
+        "interventions": [
+          "SPVN20 (high dose)",
+          "SPVN20 (medium dose)",
+          "SPVN20 (low dose)"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "Belgium",
+          "France",
+          "Ireland"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Ghent University Hospital (Ghent, BE)"
+        ],
+        "contact_email": "info@sparingvision.com",
+        "contact_name": "Medical Director",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2032-03",
+        "last_update": "2026-09-08",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT05147701",
+        "url": "https://clinicaltrials.gov/study/NCT05147701",
+        "title": "Safety of Cultured Allogeneic Adult Umbilical Cord or Placental Derived Mesenchymal Stem Cell Exosomes for NAION",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1",
+        "sponsor": "The Foundation for Orthopaedics and Regenerative Medicine",
+        "interventions": [
+          "cultured allogeneic adult umbilical cord or placental derived mesenchymal stem cell exosomes"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "Greece",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "care@thepsci.com",
+        "contact_name": "Chadwick Prodromos, MD",
+        "min_age": "",
+        "max_age": "",
+        "primary_completion": "2028-01",
+        "last_update": "2026-10-16",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT03011541",
+        "url": "https://clinicaltrials.gov/study/NCT03011541",
+        "title": "Stem Cell Ophthalmology Treatment Study II",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "NA",
+        "sponsor": "MD Stem Cells",
+        "interventions": [
+          "Arm 1"
+        ],
+        "intervention_types": [
+          "PROCEDURE"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "Austria",
+          "United Arab Emirates",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "stevenlevy@mdstemcells.com",
+        "contact_name": "Steven Levy, MD",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2027-07-31",
+        "last_update": "2026-06-29",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT05909488",
+        "url": "https://clinicaltrials.gov/study/NCT05909488",
+        "title": "Role of UC-MSC and CM to Inhibit Vision Loss in Retinitis Pigmentosa Phase I/II",
+        "status": "NOT_YET_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE2, PHASE3",
+        "sponsor": "PT. Prodia Stem Cell Indonesia",
+        "interventions": [
+          "1.5 x 10^6 UC-MSC + CM",
+          "5 x 10^6 UC-MSC + CM"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "Indonesia"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "mb.sasongko@ugm.ac.id",
+        "contact_name": "dr. Muhammad B Sasongko, Sp.M, M.Epid, PhD",
+        "min_age": "18 Years",
+        "max_age": "65 Years",
+        "primary_completion": "2027-07",
+        "last_update": "2026-02-25",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07282457",
+        "url": "https://clinicaltrials.gov/study/NCT07282457",
+        "title": "Prospective, Randomized, Sham-controlled, Dose-finding I/II Trial of Safety and Efficacy of Modified Optogenetic Gene Therapy (ZM-02 Injection)",
+        "status": "NOT_YET_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "Augelux Therapeutics",
+        "interventions": [
+          "ZM-02 (low dose)",
+          "ZM-02 (high dose)",
+          "ZM-02 (selected dose)",
+          "Sham injection"
+        ],
+        "intervention_types": [
+          "GENETIC",
+          "PROCEDURE"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "zmt@zmtherapeutics.com",
+        "contact_name": "Windy Zhou",
+        "min_age": "6 Years",
+        "max_age": "60 Years",
+        "primary_completion": "2029-12-25",
+        "last_update": "2026-04-13",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07960381",
+        "url": "https://clinicaltrials.gov/study/NCT07960381",
+        "title": "Early Feasibility Study of the HARP4K Retinal Prosthesis System in People With Advanced Retinal Degeneration.",
+        "status": "NOT_YET_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "NA",
+        "sponsor": "Iridium Medical Technology Co., Ltd.",
+        "interventions": [
+          "Subretinal implantation of HARP4K retinal prosthesis"
+        ],
+        "intervention_types": [
+          "DEVICE"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "mahi.muqit1@nhs.net",
+        "contact_name": "Mahi Muqit, MBChB Ph.D. FRCOphth",
+        "min_age": "25 Years",
+        "max_age": "90 Years",
+        "primary_completion": "2029-08-01",
+        "last_update": "2026-11-25",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT03326336",
+        "url": "https://clinicaltrials.gov/study/NCT03326336",
+        "title": "Dose-escalation Study to Evaluate the Safety and Tolerability of GS030 in Subjects With Retinitis Pigmentosa",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "GenSight Biologics",
+        "interventions": [
+          "Gene therapy: GS030-DP AND Medical device: GS030-MD"
+        ],
+        "intervention_types": [
+          "COMBINATION_PRODUCT"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "France",
+          "United Kingdom",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Quinze-Vingts / Institut de la Vision (Paris, FR)",
+          "Moorfields Eye Hospital (London, UK)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "75 Years",
+        "primary_completion": "2027-10-26",
+        "last_update": "2026-03-02",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT03963154",
+        "url": "https://clinicaltrials.gov/study/NCT03963154",
+        "title": "Interventional Study of Implantation of hESC-derived RPE in Patients With RP Due to Monogenic Mutation",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "Centre d'Etude des Cellules Souches",
+        "interventions": [
+          "Human Embryonic Stem Cell Derived Retinal Pigment Epithelium (RPE)"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "France"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Quinze-Vingts / Institut de la Vision (Paris, FR)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "65 Years",
+        "primary_completion": "2023-06-22",
+        "last_update": "2023-11-28",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06912633",
+        "url": "https://clinicaltrials.gov/study/NCT06912633",
+        "title": "Safety of a Single, Intravitreal Injection of 6.0M jCell (Famzeretcel) in Retinitis Pigmentosa (RP)",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE2",
+        "sponsor": "jCyte, Inc",
+        "interventions": [
+          "human retinal progenitor cells",
+          "Mock injection"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL",
+          "OTHER"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "60 Years",
+        "primary_completion": "2026-12",
+        "last_update": "2026-07-30",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT01736059",
+        "url": "https://clinicaltrials.gov/study/NCT01736059",
+        "title": "Clinical Trial of Autologous Intravitreal Bone-marrow CD34+ Stem Cells for Retinopathy",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1",
+        "sponsor": "University of California, Davis",
+        "interventions": [
+          "CD34+ bone marrow stem cells intravitreal"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "100 Years",
+        "primary_completion": "2026-10",
+        "last_update": "2026-01-29",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT03944239",
+        "url": "https://clinicaltrials.gov/study/NCT03944239",
+        "title": "Safety and Efficacy of Subretinal Transplantation of Clinical Human Embryonic Stem Cell Derived Retinal Pigment Epitheliums in Treatment of Retinitis Pigmentosa",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1",
+        "sponsor": "Qi Zhou",
+        "interventions": [
+          "Retinal pigment epitheliums transplantation"
+        ],
+        "intervention_types": [
+          "BIOLOGICAL"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "China"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "80 Years",
+        "primary_completion": "2026-12-31",
+        "last_update": "2026-07-06",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06460844",
+        "url": "https://clinicaltrials.gov/study/NCT06460844",
+        "title": "Study to Evaluate Safety of RTx-015 Injection in Retinitis Pigmentosa or Choroideremia Patients (ENVISION)",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1",
+        "sponsor": "Ray Therapeutics, Inc.",
+        "interventions": [
+          "RTx-015"
+        ],
+        "intervention_types": [
+          "GENETIC"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "B軸（視覚再建・再生）",
+        "is_repurposing": false,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2030-10",
+        "last_update": "2026-02-20",
+        "source": "ClinicalTrials.gov"
+      }
+    ],
+    "repurposing_trials": [
+      {
+        "nct_id": "NCT07774975",
+        "url": "https://clinicaltrials.gov/study/NCT07774975",
+        "title": "Safety Evaluation Study of Pitavastatin PLGA Nano-particle for Retinitis Pigmentosa",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1",
+        "sponsor": "Kyushu University",
+        "interventions": [
+          "ULREA-PVS-NP"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": true,
+        "countries": [
+          "Japan"
+        ],
+        "in_japan": true,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [
+          "Kyushu University Hospital (Fukuoka)"
+        ],
+        "top_global_centers": [],
+        "contact_email": "murakami.yusuke.407@m.kyushu-u.ac.jp",
+        "contact_name": "Yusuke Murakami, MD, PhD",
+        "min_age": "18 Years",
+        "max_age": "70 Years",
+        "primary_completion": "2028-01-31",
+        "last_update": "2026-10-07",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT06787482",
+        "url": "https://clinicaltrials.gov/study/NCT06787482",
+        "title": "Evaluating a New Peptide Therapy for Retinal Diseases: AMD, Diabetic Retinopathy, and Dystrophies",
+        "status": "RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "Ace Cells Lab Limited",
+        "interventions": [
+          "ACE Retino"
+        ],
+        "intervention_types": [
+          "DIETARY_SUPPLEMENT"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "その他介入（デバイス・リハビリ等）",
+        "is_repurposing": true,
+        "countries": [
+          "Egypt"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "dralaakarim@gmail.com",
+        "contact_name": "Dr. Alaa Abdelkairm Mohammed, MRCPUK Endocrinology",
+        "min_age": "",
+        "max_age": "",
+        "primary_completion": "2025-06",
+        "last_update": "2025-04-25",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07082855",
+        "url": "https://clinicaltrials.gov/study/NCT07082855",
+        "title": "A Multicenter, Randomized, Double-Blind, Controlled Clinical Study of Minocycline for the Treatment of Retinitis Pigmentosa",
+        "status": "NOT_YET_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE3",
+        "sponsor": "Zhongshan Ophthalmic Center, Sun Yat-sen University",
+        "interventions": [
+          "Minocycline 100mg",
+          "Minocycline 200mg",
+          "Placebo"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": true,
+        "countries": [
+          "China"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "liangdan@gzzoc.com",
+        "contact_name": "Dan Liang, Professor",
+        "min_age": "18 Years",
+        "max_age": "60 Years",
+        "primary_completion": "2028-02-28",
+        "last_update": "2025-07-24",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07290530",
+        "url": "https://clinicaltrials.gov/study/NCT07290530",
+        "title": "24-Month Trial of NPI-001 for the Preservation of Photoreceptors in Retinitis Pigmentosa Associated With Usher Syndrome",
+        "status": "NOT_YET_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE3",
+        "sponsor": "Nacuity Pharmaceuticals, Inc.",
+        "interventions": [
+          "N-acetylcysteine amide",
+          "Placebo"
+        ],
+        "intervention_types": [
+          "DRUG",
+          "OTHER"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": true,
+        "countries": [],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2029-07",
+        "last_update": "2026-07-01",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT02018692",
+        "url": "https://clinicaltrials.gov/study/NCT02018692",
+        "title": "The Effect of Oral Administration of 9-cis Rich Powder of the Alga Dunaliella Bardawil on Visual Functions in Adolescent Patients With Retinitis Pigmentosa",
+        "status": "NOT_YET_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "Sheba Medical Center",
+        "interventions": [
+          "Alga Dunaliella Bardawil powder",
+          "Placebo:Starch"
+        ],
+        "intervention_types": [
+          "DIETARY_SUPPLEMENT"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "その他介入（デバイス・リハビリ等）",
+        "is_repurposing": true,
+        "countries": [
+          "Israel"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "Ygal.Rotenstreich@sheba.health.gov.il",
+        "contact_name": "Ygal Rotenstreich, MD",
+        "min_age": "12 Years",
+        "max_age": "18 Years",
+        "primary_completion": "2028-12-31",
+        "last_update": "2026-11-25",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT07509229",
+        "url": "https://clinicaltrials.gov/study/NCT07509229",
+        "title": "9-cis Beta-Carotene-Rich Extract of Dunaliella Alga in Retinitis Pigmentosa Patients",
+        "status": "ENROLLING_BY_INVITATION",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1, PHASE2",
+        "sponsor": "Sheba Medical Center",
+        "interventions": [
+          "9-cis beta-Carotene-rich extract of Dunaliella alga",
+          "Placebo Corn Oil"
+        ],
+        "intervention_types": [
+          "DIETARY_SUPPLEMENT",
+          "OTHER"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "その他介入（デバイス・リハビリ等）",
+        "is_repurposing": true,
+        "countries": [
+          "Israel"
+        ],
+        "in_japan": false,
+        "in_us": false,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2028-11-30",
+        "last_update": "2026-11-25",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT05537220",
+        "url": "https://clinicaltrials.gov/study/NCT05537220",
+        "title": "Oral N-acetylcysteine for Retinitis Pigmentosa",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE3",
+        "sponsor": "Johns Hopkins University",
+        "interventions": [
+          "N-acetylcysteine",
+          "Placebo"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": true,
+        "countries": [
+          "Austria",
+          "Canada",
+          "Germany",
+          "Netherlands",
+          "Switzerland",
+          "United Kingdom",
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": true,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Byers Eye Institute / Stanford (Palo Alto, US)",
+          "Bascom Palmer Eye Institute (Miami, US)",
+          "Wilmer Eye Institute / Johns Hopkins (Baltimore, US)",
+          "Kellogg Eye Center / U-Mich (Ann Arbor, US)",
+          "UPenn Scheie / Wills Eye (Philadelphia, US)",
+          "Retina Foundation of the Southwest (Dallas, US)",
+          "University Eye Hospital Tübingen (DE)",
+          "Radboud University Medical Center (Nijmegen, NL)",
+          "Moorfields Eye Hospital (London, UK)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "65 Years",
+        "primary_completion": "2029-05",
+        "last_update": "2026-06-15",
+        "source": "ClinicalTrials.gov"
+      },
+      {
+        "nct_id": "NCT03999021",
+        "url": "https://clinicaltrials.gov/study/NCT03999021",
+        "title": "FIGHT-RP 1 Extension Study",
+        "status": "ACTIVE_NOT_RECRUITING",
+        "study_type": "INTERVENTIONAL",
+        "phase": "PHASE1",
+        "sponsor": "Johns Hopkins University",
+        "interventions": [
+          "NAC effervescent tablets"
+        ],
+        "intervention_types": [
+          "DRUG"
+        ],
+        "genotype_scope": "gene_agnostic",
+        "target_genes": [],
+        "axis": "A軸（進行抑制・保護）",
+        "is_repurposing": true,
+        "countries": [
+          "United States"
+        ],
+        "in_japan": false,
+        "in_us": true,
+        "in_eu": false,
+        "japan_sites": [],
+        "top_global_centers": [
+          "Wilmer Eye Institute / Johns Hopkins (Baltimore, US)"
+        ],
+        "contact_email": "",
+        "contact_name": "",
+        "min_age": "18 Years",
+        "max_age": "",
+        "primary_completion": "2029-12",
+        "last_update": "2026-08-07",
+        "source": "ClinicalTrials.gov"
+      }
+    ],
+    "japan_observational": [],
+    "top_genes": [
+      {
+        "gene": "RPGR",
+        "count": 9
+      },
+      {
+        "gene": "RHO",
+        "count": 5
+      },
+      {
+        "gene": "PDE6A",
+        "count": 2
+      },
+      {
+        "gene": "USH2A",
+        "count": 2
+      },
+      {
+        "gene": "CNGA1",
+        "count": 1
+      },
+      {
+        "gene": "MYO7A",
+        "count": 1
+      },
+      {
+        "gene": "PDE6B",
+        "count": 1
+      },
+      {
+        "gene": "PRPF31",
+        "count": 1
+      },
+      {
+        "gene": "RP2",
+        "count": 1
+      },
+      {
+        "gene": "RPE65",
+        "count": 1
+      }
+    ]
+  }
+}

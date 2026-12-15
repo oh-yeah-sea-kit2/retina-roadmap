@@ -1,0 +1,56 @@
+updated_at: "2026-12-01"
+categories:
+  - id: ai_glasses_consumer
+    title: "AIスマートグラス（汎用・手が届きやすい価格帯）"
+    stage_fit: "視野狭窄・読書困難〜重度低下（日常の文字読み・状況説明・遠隔支援）"
+    devices:
+      - name: "Ray-Ban Meta（Gen 3 等）+ Be My Eyes 連携"
+        price_range: "$449〜（約7万円〜、ベースモデルは$249〜）"
+        strengths: "普通のサングラス/メガネに近い見た目。ハンズフリーでMeta AIに周囲や文字を説明させられ、『Hey Meta, call a volunteer on Be My Eyes』で視覚支援ボランティアへビデオ通話可能。"
+        limitations: "連続ビデオ通話時のバッテリー持続時間、日本語対応・日本国内での正式サポート状況や機能制限（地域差）は購入前に確認が必要。"
+        url: "https://www.meta.com/smart-glasses/"
+      - name: "Ally / Solos（Envision Ally 搭載）"
+        price_range: "$699前後（約10〜11万円、Ally Pro 1年付属例あり）"
+        strengths: "軽量スマートグラス上で複数のLLM（ChatGPT / Gemini / Llama等）を切り替えて会話的に周囲の状況を聞ける。専用機より安価。"
+        limitations: "在庫・予約待ちになりやすい。日本語での精度や日本からの購入・保守条件を要確認。"
+        url: "https://www.letsenvision.com/"
+
+  - id: ai_glasses_dedicated
+    title: "AIスマートグラス（視覚障害専用・高精度OCR）"
+    stage_fit: "読書・書類処理・仕事・買い物など高い文字認識精度が必要な場面"
+    devices:
+      - name: "Envision Glasses"
+        price_range: "$1,899〜$3,499（約28〜52万円）"
+        strengths: "視覚障害者専用設計。60言語以上の高精度OCR、物体・人物探索、連続スキャン、遠隔ビデオ通話など実務特化機能が充実。"
+        limitations: "高価格帯で在庫変動が大きい。まずは国内代理店や視覚障害者向け展示会・支援センターでの試用を推奨。"
+        url: "https://www.letsenvision.com/glasses"
+
+  - id: dark_vision
+    title: "暗所支援眼鏡（夜盲・夕暮れ・暗い室内対策）"
+    stage_fit: "RP初期〜進行期の夜盲（暗い場所で見えなくなる段階）"
+    devices:
+      - name: "暗所支援眼鏡（HOYA MW10 / ナイトウォーカー系）"
+        price_range: "本体数十万円クラス（自治体の日常生活用具給付で原則1割負担の対象になりうる）"
+        strengths: "わずかな光を高感度センサーで増幅し、目の前のディスプレイに明るくカラー投影。夜間外出や暗い室内の自立移動を直接助ける。"
+        limitations: "装着感・視野角に慣れが必要。日常生活用具給付の対象可否・所得制限・基準額は市区町村ごとに異なるため福祉課へ事前確認が必須。"
+        url: "https://www.eyecare.hoya.co.jp/"
+
+  - id: mobility_nav
+    title: "単独歩行・移動支援デバイス（耳を塞がないナビ）"
+    stage_fit: "視野狭窄〜失明後の単独外出・駅/街中での移動"
+    devices:
+      - name: "あしらせ（Ashirase / あしらせ2）"
+        price_range: "本体＋月額サブスク型（無料貸出・一部自治体助成あり）"
+        strengths: "靴に装着し、足元の振動で右左折や直進をナビゲート。AIメガネの音声や周囲の車の音を邪魔しないため、AIメガネとの相性が非常に良い。"
+        limitations: "白杖の代替ではなく併用が前提。屋内・地下街などGPSが弱い場所では限界がある。"
+        url: "https://www.ashirase.com/"
+
+  - id: immediate_apps
+    title: "今すぐ試せるスマホAI支援アプリ（0円〜）"
+    stage_fit: "今すぐ練習・慣らし運用を始めるためのベース環境"
+    devices:
+      - name: "Be My Eyes（Be My AI）/ Seeing AI / マルチモーダルAIカメラ通話"
+        price_range: "無料〜（一部AIサブスク）"
+        strengths: "ハードウェア購入前に今日から試せる。書類・薬の説明書・家電の操作パネル・冷蔵庫の中身などをカメラ越しにリアルタイムで読み上げ・説明。"
+        limitations: "片手が塞がるため、外出時や両手作業ではAIメガネへの移行が快適。"
+        url: "https://www.bemyeyes.com/"
